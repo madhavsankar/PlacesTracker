@@ -22,41 +22,215 @@ function stripAccents(str) {
     .trim();
 }
 
+function normalizeBasePlaceName(name, category = "") {
+  let s = stripAccents(name);
+  if (category === "airport" && s.includes(" — ")) {
+    s = s.split(" — ").slice(1).join(" — ");
+  }
+  s = s.replace(/\s*\([^)]*\)/g, " ");
+  if (!category || category === "city") {
+    s = s.replace(/,\s*[a-z]{2,3}$/i, "");
+  }
+  return s.replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+const STATUS_PRIORITY = { unvisited: 0, bucket_list: 1, visited: 2 };
+
+function mergeTrackedRecord(existing, incoming) {
+  if (!incoming) return existing;
+  if (!existing) return { ...incoming };
+  const pExist = STATUS_PRIORITY[existing.status || "unvisited"] || 0;
+  const pInc = STATUS_PRIORITY[incoming.status || "unvisited"] || 0;
+  const bestStatus = pInc > pExist ? incoming.status : existing.status || "unvisited";
+  return {
+    status: bestStatus,
+    is_favorite: Boolean(existing.is_favorite || incoming.is_favorite),
+    visit_date: existing.visit_date || incoming.visit_date || "",
+    rating: Math.max(Number(existing.rating || 0), Number(incoming.rating || 0)),
+    trip_name: existing.trip_name || incoming.trip_name || "",
+    notes: existing.notes || incoming.notes || "",
+    updated_at:
+      String(incoming.updated_at || "") > String(existing.updated_at || "")
+        ? incoming.updated_at
+        : existing.updated_at || "",
+  };
+}
+
 export class CatalogService {
   constructor(storageRepo) {
     this.storageRepo = storageRepo;
   }
 
-  getMergedCatalog(userState) {
-    const tracked = { ...(userState.places || {}) };
-    const baseIds = new Set(BASE_CATALOG.map((b) => b.id));
-    for (const k of Object.keys(tracked)) {
-      if (k.startsWith("city:") && !baseIds.has(k)) {
-        const wonderId = "wonder:" + k.slice(5);
-        if (baseIds.has(wonderId) && !tracked[wonderId]) {
-          tracked[wonderId] = tracked[k];
+  _resolveCanonicalIdFromKey(rawId, byIdMap) {
+    if (!rawId) return null;
+    const kl = String(rawId).toLowerCase();
+    if (byIdMap.has(kl)) return byIdMap.get(kl).id;
+    if (ALIASES[kl] && byIdMap.has(ALIASES[kl].toLowerCase())) {
+      return byIdMap.get(ALIASES[kl].toLowerCase()).id;
+    }
+    const prefixes = [
+      ["city:", ["wonder:", "unesco:", "np:", "city:"]],
+      ["world_wonder:", ["wonder:", "unesco:"]],
+      ["national_park:", ["np:", "unesco:"]],
+    ];
+    for (const [srcPfx, dstPfxs] of prefixes) {
+      if (kl.startsWith(srcPfx)) {
+        const slug = kl.slice(srcPfx.length);
+        for (const dp of dstPfxs) {
+          if (byIdMap.has(dp + slug)) return byIdMap.get(dp + slug).id;
         }
       }
     }
-    const baseByNormKey = new Map();
-    for (const b of BASE_CATALOG) {
-      const key = `${stripAccents(b.name)}|${(b.country_code || "").toUpperCase()}`;
-      if (!baseByNormKey.has(key)) baseByNormKey.set(key, b.id);
+    return null;
+  }
+
+  _findExistingCatalogMatch(catalog, candidate, prebuiltIndex = null) {
+    if (!candidate) return null;
+    const byId = prebuiltIndex ? prebuiltIndex.byId : new Map(catalog.map((p) => [p.id.toLowerCase(), p]));
+    const directId = this._resolveCanonicalIdFromKey(candidate.id, byId);
+    if (directId) return byId.get(directId.toLowerCase()) || null;
+
+    const rawName = String(candidate.name || "").trim();
+    if (!rawName) return null;
+    const nl = stripAccents(rawName);
+    const nb = normalizeBasePlaceName(rawName, candidate.category);
+    const cc = String(candidate.country_code || "").toUpperCase();
+    const sc = String(candidate.state_code || "").toUpperCase();
+    const lat = Number(candidate.lat);
+    const lng = Number(candidate.lng);
+    const hasCoords = Number.isFinite(lat) && Number.isFinite(lng) && (lat !== 0 || lng !== 0);
+
+    for (const ak of [nl, nb]) {
+      if (ak && ALIASES[ak]) {
+        const aliased = byId.get(ALIASES[ak].toLowerCase());
+        if (aliased && (!cc || aliased.country_code === cc)) {
+          return aliased;
+        }
+      }
+    }
+
+    const byBase = prebuiltIndex ? prebuiltIndex.byBase : null;
+    const pool = byBase
+      ? [...(byBase.get(nb) || []), ...(nl !== nb ? byBase.get(nl) || [] : [])]
+      : catalog.filter(
+          (p) =>
+            !PARENT_CATEGORIES.has(p.category) &&
+            (normalizeBasePlaceName(p.name, p.category) === nb || stripAccents(p.name) === nl)
+        );
+
+    let filtered = pool;
+    if (cc) {
+      filtered = filtered.filter((p) => (p.country_code || "").toUpperCase() === cc);
+    }
+    if (!filtered.length) return null;
+
+    if (sc) {
+      const scMatches = filtered.filter((p) => {
+        const pSc = (p.state_code || "").toUpperCase();
+        return !pSc || pSc === sc;
+      });
+      if (scMatches.length) filtered = scMatches;
+      else return null;
+    }
+
+    if (hasCoords) {
+      let best = null;
+      let bestDistSq = 999999;
+      for (const p of filtered) {
+        if (Number.isFinite(p.lat) && Number.isFinite(p.lng)) {
+          const dSq = Math.pow(p.lat - lat, 2) + Math.pow(p.lng - lng, 2);
+          if (dSq < bestDistSq) {
+            bestDistSq = dSq;
+            best = p;
+          }
+        }
+      }
+      // Within ~38km (0.14 deg^2), or exact same US/IN/CA state_code
+      if (best && (bestDistSq < 0.14 || (sc && (best.state_code || "").toUpperCase() === sc))) {
+        return best;
+      }
+      return null;
+    }
+
+    return filtered[0] || null;
+  }
+
+  _buildBaseMatchIndex(items) {
+    const byId = new Map();
+    const byBase = new Map();
+    const addKey = (k, item) => {
+      if (!k) return;
+      let arr = byBase.get(k);
+      if (!arr) {
+        arr = [];
+        byBase.set(k, arr);
+      }
+      if (!arr.includes(item)) arr.push(item);
+    };
+    for (const p of items) {
+      byId.set(p.id.toLowerCase(), p);
+      if (PARENT_CATEGORIES.has(p.category)) continue;
+      addKey(stripAccents(p.name), p);
+      addKey(normalizeBasePlaceName(p.name, p.category), p);
+      const parenMatch = String(p.name || "").match(/\(([^)]+)\)/);
+      if (parenMatch && parenMatch[1]) {
+        addKey(stripAccents(parenMatch[1]), p);
+      }
+    }
+    return { byId, byBase };
+  }
+
+  getMergedCatalog(userState) {
+    const rawTracked = userState.places || {};
+    const tracked = {};
+    const baseIndex = this._buildBaseMatchIndex(BASE_CATALOG);
+
+    for (const [k, rec] of Object.entries(rawTracked)) {
+      const canonId = this._resolveCanonicalIdFromKey(k, baseIndex.byId) || k;
+      tracked[canonId] = mergeTrackedRecord(tracked[canonId], rec);
     }
 
     const extraCustom = [];
+    const customSeenKeys = new Map();
+
     for (const c of userState.custom_catalog || []) {
       if (!c || !c.id) continue;
-      if (baseIds.has(c.id)) continue;
-      const normKey = `${stripAccents(c.name)}|${(c.country_code || "").toUpperCase()}`;
-      const matchedBaseId = baseByNormKey.get(normKey);
-      if (matchedBaseId) {
-        if (tracked[c.id] && !tracked[matchedBaseId]) {
-          tracked[matchedBaseId] = tracked[c.id];
+      const matchedBase = this._findExistingCatalogMatch(BASE_CATALOG, c, baseIndex);
+      if (matchedBase) {
+        if (tracked[c.id]) {
+          tracked[matchedBase.id] = mergeTrackedRecord(tracked[matchedBase.id], tracked[c.id]);
+          if (matchedBase.id !== c.id) delete tracked[c.id];
         }
         continue;
       }
-      extraCustom.push(c);
+
+      const cc = String(c.country_code || "").toUpperCase();
+      const sc = String(c.state_code || "").toUpperCase();
+      let cleanName = String(c.name || "").trim();
+      if (
+        (c.category || "city") === "city" &&
+        cc === "US" &&
+        sc.length === 2 &&
+        cleanName !== "Washington, D.C." &&
+        !/,\s*[A-Z]{2}$/.test(cleanName)
+      ) {
+        cleanName = `${cleanName}, ${sc}`;
+      }
+      const normalizedItem = cleanName !== c.name ? { ...c, name: cleanName } : c;
+      const dedupKey = `${normalizedItem.category || "city"}|${cc}|${sc}|${normalizeBasePlaceName(
+        cleanName,
+        normalizedItem.category
+      )}`;
+      const priorCustom = customSeenKeys.get(dedupKey);
+      if (priorCustom) {
+        if (tracked[c.id]) {
+          tracked[priorCustom.id] = mergeTrackedRecord(tracked[priorCustom.id], tracked[c.id]);
+          if (priorCustom.id !== c.id) delete tracked[c.id];
+        }
+        continue;
+      }
+      customSeenKeys.set(dedupKey, normalizedItem);
+      extraCustom.push(normalizedItem);
     }
 
     const all = [...BASE_CATALOG, ...extraCustom];
@@ -171,7 +345,7 @@ export class CatalogService {
       if (found) return found;
     }
 
-    // 3. Exact name match (or diacritic-stripped / airport post-dash name match)
+    // 3. Exact name match (or diacritic-stripped / airport post-dash / city base-name match)
     if (categoryHint) {
       found = catalog.find(
         (p) =>
@@ -179,6 +353,17 @@ export class CatalogService {
           (p.name.toLowerCase() === ql || stripAccents(p.name) === qNorm)
       );
       if (found) return found;
+      if (categoryHint === "city" && !q.includes(",")) {
+        const baseCityMatches = catalog
+          .filter(
+            (p) =>
+              p.category === "city" &&
+              (p.name.toLowerCase().replace(/,\s*[a-z]{2}$/i, "") === ql ||
+                stripAccents(p.name).replace(/,\s*[a-z]{2}$/i, "") === qNorm)
+          )
+          .sort((a, b) => Number(b.population || 0) - Number(a.population || 0));
+        if (baseCityMatches.length > 0) return baseCityMatches[0];
+      }
     }
     // Prefer leaf places (city, national_park, unesco, world_wonder, airport) when a city-state
     // shares a name with a country/state (e.g. Singapore, Monaco, Luxembourg, New York)
@@ -192,6 +377,16 @@ export class CatalogService {
               p.name.includes(" — ") &&
               stripAccents(p.name.split(" — ")[1]) === qNorm))
       ) ||
+      (!q.includes(",")
+        ? catalog
+            .filter(
+              (p) =>
+                p.category === "city" &&
+                (p.name.toLowerCase().replace(/,\s*[a-z]{2}$/i, "") === ql ||
+                  stripAccents(p.name).replace(/,\s*[a-z]{2}$/i, "") === qNorm)
+            )
+            .sort((a, b) => Number(b.population || 0) - Number(a.population || 0))[0]
+        : null) ||
       catalog.find(
         (p) =>
           p.name.toLowerCase() === ql ||
@@ -367,23 +562,40 @@ export class CatalogService {
     for (const rawItem of args.places || []) {
       let resolved = this.resolvePlace(catalog, rawItem, args.category_hint);
       if (!resolved && args.place_meta && args.place_meta.id === rawItem) {
+        const metaSc = String(args.place_meta.state_code || "").toUpperCase();
+        const metaCc = String(args.place_meta.country_code || "").toUpperCase();
+        let metaName = String(args.place_meta.name || "").trim();
+        if (
+          (args.place_meta.category || "city") === "city" &&
+          metaCc === "US" &&
+          metaSc.length === 2 &&
+          metaName !== "Washington, D.C." &&
+          !/,\s*[A-Z]{2}$/.test(metaName)
+        ) {
+          metaName = `${metaName}, ${metaSc}`;
+        }
         const meta = {
           id: args.place_meta.id,
-          name: args.place_meta.name,
+          name: metaName,
           category: args.place_meta.category || "city",
-          country_code: args.place_meta.country_code || "",
-          state_code: args.place_meta.state_code || "",
+          country_code: metaCc,
+          state_code: metaSc,
           continent: args.place_meta.continent || "",
           subregion: args.place_meta.subregion || "",
           lat: Number(args.place_meta.lat || 0),
           lng: Number(args.place_meta.lng || 0),
-          flag_emoji: args.place_meta.flag_emoji || isoToFlag(args.place_meta.country_code || ""),
+          flag_emoji: args.place_meta.flag_emoji || isoToFlag(metaCc),
           description: args.place_meta.description || "",
         };
-        userState.custom_catalog = (userState.custom_catalog || []).filter((x) => x.id !== meta.id);
-        userState.custom_catalog.push(meta);
-        catalog.push(meta);
-        resolved = meta;
+        const existingCanon = this._findExistingCatalogMatch(catalog, meta);
+        if (existingCanon) {
+          resolved = existingCanon;
+        } else {
+          userState.custom_catalog = (userState.custom_catalog || []).filter((x) => x.id !== meta.id);
+          userState.custom_catalog.push(meta);
+          catalog.push(meta);
+          resolved = meta;
+        }
       }
       if (!resolved && status !== "unvisited") {
         resolved = await this._geocodeAndCreateCity(rawItem, userState, catalog);
@@ -574,6 +786,9 @@ export class CatalogService {
         description: `City in ${admin1 ? admin1 + ", " : ""}${cc}`,
       };
 
+      const existingCanon = this._findExistingCatalogMatch(catalog, customItem);
+      if (existingCanon) return existingCanon;
+
       userState.custom_catalog = (userState.custom_catalog || []).filter((x) => x.id !== pid);
       userState.custom_catalog.push(customItem);
       catalog.push(customItem);
@@ -653,29 +868,50 @@ export class CatalogService {
 
   async addCustomPlace(args) {
     const userState = await this.storageRepo.loadUserState();
+    const catalog = this.getMergedCatalog(userState);
     const slug = String(args.name || "custom")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "_");
     const cc = String(args.country_code || "").toUpperCase();
-    const pid = `custom:${args.category || "city"}:${slug}`;
-    const countryEntry = DEFAULT_CATALOG.find(
+    const sc = String(args.state_code || "").toUpperCase();
+    const cat = args.category || "city";
+    let cleanName = String(args.name || "").trim();
+    if (
+      cat === "city" &&
+      cc === "US" &&
+      sc.length === 2 &&
+      cleanName !== "Washington, D.C." &&
+      !/,\s*[A-Z]{2}$/.test(cleanName)
+    ) {
+      cleanName = `${cleanName}, ${sc}`;
+    }
+    const pid = `custom:${cat}:${slug}`;
+    const countryEntry = BASE_CATALOG.find(
       (p) => p.category === "country" && String(p.country_code || "").toUpperCase() === cc
     );
     const resolvedContinent =
       args.continent || (countryEntry && countryEntry.continent) || "North America";
     const customItem = {
       id: pid,
-      name: args.name,
-      category: args.category || "city",
+      name: cleanName,
+      category: cat,
       country_code: cc,
-      state_code: String(args.state_code || "").toUpperCase(),
+      state_code: sc,
       continent: resolvedContinent,
       subregion: (countryEntry && countryEntry.name) || "Custom Place",
       lat: Number(args.lat || 0),
       lng: Number(args.lng || 0),
       flag_emoji: (countryEntry && countryEntry.flag_emoji) || isoToFlag(cc),
-      description: args.description || `Custom ${args.category || "city"}`,
+      description: args.description || `Custom ${cat}`,
     };
+    const existingCanon = this._findExistingCatalogMatch(catalog, customItem);
+    if (existingCanon) {
+      return this.markPlaces({
+        places: [existingCanon.id],
+        status: args.status || "visited",
+        notes: args.notes || "",
+      });
+    }
     userState.custom_catalog = (userState.custom_catalog || []).filter((x) => x.id !== pid);
     userState.custom_catalog.push(customItem);
     await this.storageRepo.saveUserState(userState, [customItem]);

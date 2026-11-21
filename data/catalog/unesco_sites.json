@@ -572,32 +572,6 @@
     "description": "Spectacular ruins of the Vijayanagara Empire capital in Karnataka"
   },
   {
-    "id": "unesco:ajanta_ellora",
-    "name": "Ajanta and Ellora Caves",
-    "category": "unesco",
-    "country_code": "IN",
-    "state_code": "",
-    "continent": "Asia",
-    "subregion": "UNESCO (Cultural)",
-    "lat": 20.03,
-    "lng": 75.18,
-    "flag_emoji": "🇮🇳",
-    "description": "UNESCO Cultural Heritage · Rock-cut Buddhist, Hindu, and Jain cave temples and monasteries."
-  },
-  {
-    "id": "unesco:jaipur",
-    "name": "Jaipur City, Rajasthan",
-    "category": "unesco",
-    "country_code": "IN",
-    "state_code": "",
-    "continent": "Asia",
-    "subregion": "UNESCO (Cultural)",
-    "lat": 26.92,
-    "lng": 75.82,
-    "flag_emoji": "🇮🇳",
-    "description": "UNESCO Cultural Heritage · The Pink City and Amer Fort in Rajasthan."
-  },
-  {
     "id": "unesco:sigiriya",
     "name": "Ancient City of Sigiriya",
     "category": "unesco",
@@ -960,45 +934,6 @@
     "lng": 9.71,
     "flag_emoji": "🇮🇹",
     "description": "UNESCO Cultural Heritage · Ligurian coastal villages"
-  },
-  {
-    "id": "unesco:edinburgh_old_town",
-    "name": "Old and New Towns of Edinburgh",
-    "category": "unesco",
-    "country_code": "GB",
-    "state_code": "",
-    "continent": "Europe",
-    "subregion": "UNESCO World Heritage Site",
-    "lat": 55.95,
-    "lng": -3.19,
-    "flag_emoji": "🇬🇧",
-    "description": "UNESCO Cultural Heritage · Historic Scottish capital"
-  },
-  {
-    "id": "unesco:swiss_alps_jungfrau",
-    "name": "Swiss Alps Jungfrau-Aletsch",
-    "category": "unesco",
-    "country_code": "CH",
-    "state_code": "",
-    "continent": "Europe",
-    "subregion": "UNESCO World Heritage Site",
-    "lat": 46.5,
-    "lng": 8.03,
-    "flag_emoji": "🇨🇭",
-    "description": "UNESCO Natural Heritage · Glaciers and peaks of Eiger, Monch & Jungfrau"
-  },
-  {
-    "id": "unesco:nara_monuments",
-    "name": "Historic Monuments of Ancient Nara",
-    "category": "unesco",
-    "country_code": "JP",
-    "state_code": "",
-    "continent": "Asia",
-    "subregion": "UNESCO World Heritage Site",
-    "lat": 34.69,
-    "lng": 135.84,
-    "flag_emoji": "🇯🇵",
-    "description": "UNESCO Cultural Heritage · Todai-ji Great Buddha and deer park"
   },
   {
     "id": "unesco:gyeongju",
@@ -1480,19 +1415,6 @@
     "lng": 70.21,
     "flag_emoji": "🏛️",
     "description": "Ancient Indus Valley Civilization metropolis in the Rann of Kutch, Gujarat"
-  },
-  {
-    "id": "unesco:santinketan",
-    "name": "Santiniketan",
-    "category": "unesco",
-    "country_code": "IN",
-    "state_code": "IN-WB",
-    "continent": "Asia",
-    "subregion": "UNESCO World Heritage Site",
-    "lat": 23.68,
-    "lng": 87.68,
-    "flag_emoji": "🏛️",
-    "description": "Rabindranath Tagore's cultural and university town (Visva-Bharati) in West Bengal"
   },
   {
     "id": "unesco:hoysala_temples",

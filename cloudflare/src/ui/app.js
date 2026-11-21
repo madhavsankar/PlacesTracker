@@ -764,11 +764,16 @@ class PlacesTrackerClient {
           if (Array.isArray(parsedLocal)) {
             for (const lp of parsedLocal) {
               if (lp && lp.id) {
+                const aliasMap = (typeof window !== 'undefined' && window.__PLACE_ALIASES__) || {};
+                const mappedId = aliasMap[String(lp.id).toLowerCase()] || lp.id;
                 if (lp.status && lp.status !== 'unvisited') {
-                  localById[lp.id] = lp.status;
+                  const prevSt = localById[mappedId];
+                  if (!prevSt || lp.status === 'visited') {
+                    localById[mappedId] = lp.status;
+                  }
                 }
                 if (lp.is_favorite) {
-                  localFavById[lp.id] = true;
+                  localFavById[mappedId] = true;
                 }
               }
             }
@@ -837,7 +842,21 @@ class PlacesTrackerClient {
         this.clientGeo = data.client_geo;
       }
       if (this.extendedCitiesCache && this.extendedCitiesCache.length) {
-        this.mergeExtendedCitiesIntoPlaces(this.extendedCitiesCache, localById, localFavById);
+        const promoted = this.mergeExtendedCitiesIntoPlaces(
+          this.extendedCitiesCache,
+          localById,
+          localFavById
+        );
+        if (promoted && promoted.visited.length > 0) {
+          for (const id of promoted.visited) {
+            if (!toPushVisited.includes(id)) toPushVisited.push(id);
+          }
+        }
+        if (promoted && promoted.dream.length > 0) {
+          for (const id of promoted.dream) {
+            if (!toPushDream.includes(id)) toPushDream.push(id);
+          }
+        }
       }
       this.recomputeParentRegionsLocal();
       this.saveLocalBackup();
@@ -978,7 +997,21 @@ class PlacesTrackerClient {
       const rows = await res.json();
       if (!Array.isArray(rows) || !rows.length) return;
       this.extendedCitiesCache = rows;
-      this.mergeExtendedCitiesIntoPlaces(rows, {}, {});
+      const promoted = this.mergeExtendedCitiesIntoPlaces(rows, {}, {});
+      if (promoted && promoted.visited.length > 0) {
+        fetch('/api/mark', {
+          method: 'POST',
+          headers: this.getHeaders(),
+          body: JSON.stringify({ places: promoted.visited, status: 'visited' }),
+        }).catch(() => {});
+      }
+      if (promoted && promoted.dream.length > 0) {
+        fetch('/api/mark', {
+          method: 'POST',
+          headers: this.getHeaders(),
+          body: JSON.stringify({ places: promoted.dream, status: 'bucket_list' }),
+        }).catch(() => {});
+      }
       this.recomputeParentRegionsLocal();
       this.renderHomeTopBar();
       this.renderViewportPlacesList();
@@ -990,9 +1023,53 @@ class PlacesTrackerClient {
     } catch (_) { }
   }
 
+  normalizeCityBaseKey(rawName) {
+    return String(rawName || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/\s*\([^)]*\)/g, ' ')
+      .replace(/,\s*[a-z]{2,3}$/i, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+
   mergeExtendedCitiesIntoPlaces(rows, localById = {}, localFavById = {}) {
-    if (!Array.isArray(rows) || !rows.length) return;
+    const promoted = { visited: [], dream: [] };
+    if (!Array.isArray(rows) || !rows.length) return promoted;
     const existingById = new Map(this.places.map((p) => [p.id, p]));
+    const existingByStateKey = new Map();
+    const existingByCountryBase = new Map();
+
+    const registerCityKeys = (p) => {
+      if (!p || p.category !== 'city') return;
+      const cc = String(p.country_code || '').toUpperCase();
+      const sc = String(p.state_code || '').toUpperCase();
+      const baseKeys = new Set([this.normalizeCityBaseKey(p.name)]);
+      const parenMatch = String(p.name || '').match(/\(([^)]+)\)/);
+      if (parenMatch && parenMatch[1]) {
+        baseKeys.add(this.normalizeCityBaseKey(parenMatch[1]));
+      }
+      for (const bk of baseKeys) {
+        if (!bk) continue;
+        if (sc) {
+          const sk = cc + '|' + sc + '|' + bk;
+          if (!existingByStateKey.has(sk)) existingByStateKey.set(sk, p);
+        }
+        const ck = cc + '|' + bk;
+        let list = existingByCountryBase.get(ck);
+        if (!list) {
+          list = [];
+          existingByCountryBase.set(ck, list);
+        }
+        list.push(p);
+      }
+    };
+
+    for (const p of this.places) {
+      registerCityKeys(p);
+    }
+
     const countryByCode = {};
     this.places
       .filter((p) => p.category === 'country')
@@ -1000,34 +1077,98 @@ class PlacesTrackerClient {
         countryByCode[c.country_code] = c;
       });
 
+    const promoteCanonicalFromExtended = (canon, extId, pop) => {
+      if (!canon.population && pop > 0) canon.population = pop;
+      const extStatus = localById[extId];
+      if (extStatus === 'visited' && canon.status !== 'visited') {
+        canon.status = 'visited';
+        promoted.visited.push(canon.id);
+      } else if (extStatus === 'bucket_list' && (!canon.status || canon.status === 'unvisited')) {
+        canon.status = 'bucket_list';
+        promoted.dream.push(canon.id);
+      }
+      if (localFavById[extId] && !canon.is_favorite) {
+        canon.is_favorite = true;
+      }
+    };
+
+    const aliasMap = (typeof window !== 'undefined' && window.__PLACE_ALIASES__) || {};
+
     for (let i = 0; i < rows.length; i++) {
       const r = rows[i];
       if (!r || r.length < 6) continue;
       const pid = 'city:sm_' + r[0];
       const pop = r[6] || 0;
-      const existing = existingById.get(pid);
-      if (existing) {
-        if (!existing.population && pop > 0) existing.population = pop;
+      const redirectedId = aliasMap[pid.toLowerCase()];
+      if (redirectedId && existingById.has(redirectedId)) {
+        promoteCanonicalFromExtended(existingById.get(redirectedId), pid, pop);
         continue;
       }
-      const name = r[1];
-      const cc = r[2];
+      const existing = existingById.get(pid);
+      if (existing) {
+        promoteCanonicalFromExtended(existing, pid, pop);
+        continue;
+      }
+      const rawName = r[1];
+      const cc = String(r[2] || '').toUpperCase();
       const reg = r[3] || '';
       const lat = r[4];
       const lng = r[5];
-      const co = countryByCode[cc];
       const isStateCode =
         (cc === 'US' && reg.length === 2 && reg === reg.toUpperCase()) ||
         reg.startsWith('IN-') ||
         reg.startsWith('CA-');
       const stateCode = isStateCode ? reg : '';
+      const baseKey = this.normalizeCityBaseKey(rawName);
+      const aliasTargetId = baseKey ? aliasMap[baseKey] : null;
+      if (aliasTargetId && existingById.has(aliasTargetId)) {
+        const aliasCand = existingById.get(aliasTargetId);
+        if (
+          aliasCand.category === 'city' &&
+          String(aliasCand.country_code || '').toUpperCase() === cc &&
+          Math.pow((aliasCand.lat || 0) - lat, 2) + Math.pow((aliasCand.lng || 0) - lng, 2) < 0.14
+        ) {
+          promoteCanonicalFromExtended(aliasCand, pid, pop);
+          continue;
+        }
+      }
+
+      // Deduplicate against canonical cities by (country, state, baseName) or nearby (country, baseName)
+      let matchedCanon = stateCode ? existingByStateKey.get(cc + '|' + stateCode + '|' + baseKey) : null;
+      if (!matchedCanon && baseKey) {
+        const candidates = existingByCountryBase.get(cc + '|' + baseKey);
+        if (candidates && candidates.length) {
+          for (const cand of candidates) {
+            const candSc = String(cand.state_code || '').toUpperCase();
+            if (stateCode && candSc && candSc !== stateCode) continue;
+            const dSq = Math.pow((cand.lat || 0) - lat, 2) + Math.pow((cand.lng || 0) - lng, 2);
+            if (dSq < 0.14) {
+              matchedCanon = cand;
+              break;
+            }
+          }
+        }
+      }
+      if (matchedCanon) {
+        promoteCanonicalFromExtended(matchedCanon, pid, pop);
+        continue;
+      }
+
+      const co = countryByCode[cc];
       const coName = co ? co.name : cc;
       const status = localById[pid] || 'unvisited';
       const isFav = !!localFavById[pid];
+      const displayName =
+        cc === 'US' &&
+        stateCode.length === 2 &&
+        rawName !== 'Washington, D.C.' &&
+        !/,\s*[A-Z]{2}$/.test(rawName)
+          ? rawName + ', ' + stateCode
+          : rawName;
 
-      this.places.push({
+      const newPlace = {
         id: pid,
-        name,
+        name: displayName,
         category: 'city',
         country_code: cc,
         state_code: stateCode,
@@ -1041,8 +1182,12 @@ class PlacesTrackerClient {
         status,
         is_favorite: isFav,
         is_extended: true,
-      });
+      };
+      this.places.push(newPlace);
+      existingById.set(pid, newPlace);
+      registerCityKeys(newPlace);
     }
+    return promoted;
   }
 
   isOfficialUSNationalPark(p) {

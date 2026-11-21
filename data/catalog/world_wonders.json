@@ -1768,19 +1768,6 @@
     "description": "1933 Art Deco tower atop Telegraph Hill in San Francisco, California"
   },
   {
-    "id": "wonder:disneyland_resort",
-    "name": "Disneyland Resort, CA",
-    "category": "world_wonder",
-    "country_code": "US",
-    "state_code": "CA",
-    "continent": "North America",
-    "subregion": "California",
-    "lat": 33.8121,
-    "lng": -117.919,
-    "flag_emoji": "🇺🇸",
-    "description": "Walt Disney's original theme park in Anaheim, California"
-  },
-  {
     "id": "wonder:universal_studios_hollywood",
     "name": "Universal Studios Hollywood, CA",
     "category": "world_wonder",
@@ -1872,19 +1859,6 @@
     "description": "3,300-foot pier on the shoreline of Lake Michigan in Chicago, IL"
   },
   {
-    "id": "wonder:the_alamo",
-    "name": "The Alamo",
-    "category": "world_wonder",
-    "country_code": "US",
-    "state_code": "TX",
-    "continent": "North America",
-    "subregion": "Texas",
-    "lat": 29.426,
-    "lng": -98.4861,
-    "flag_emoji": "🇺🇸",
-    "description": "Historic 18th-century Spanish mission and fortress in San Antonio, TX"
-  },
-  {
     "id": "wonder:san_antonio_river_walk",
     "name": "San Antonio River Walk, TX",
     "category": "world_wonder",
@@ -1974,19 +1948,6 @@
     "lng": -82.5523,
     "flag_emoji": "🇺🇸",
     "description": "America's largest privately owned house (Châteauesque mansion) in Asheville, NC"
-  },
-  {
-    "id": "wonder:marina_beach",
-    "name": "Marina Beach",
-    "category": "world_wonder",
-    "country_code": "IN",
-    "state_code": "IN-TN",
-    "continent": "Asia",
-    "subregion": "Tamil Nadu",
-    "lat": 13.05,
-    "lng": 80.2824,
-    "flag_emoji": "🇮🇳",
-    "description": "India's longest natural urban beach along the Bay of Bengal in Chennai, TN"
   },
   {
     "id": "wonder:kapaleeshwarar_temple",
@@ -2145,19 +2106,6 @@
     "description": "Chera & Dravidian architectural shrine of Lord Vishnu in Thiruvananthapuram, Kerala"
   },
   {
-    "id": "wonder:marine_drive",
-    "name": "Marine Drive",
-    "category": "world_wonder",
-    "country_code": "IN",
-    "state_code": "IN-MH",
-    "continent": "Asia",
-    "subregion": "Maharashtra",
-    "lat": 18.9432,
-    "lng": 72.8235,
-    "flag_emoji": "🇮🇳",
-    "description": "'Queen's Necklace' 3.6 km promenade along the Arabian Sea in South Mumbai"
-  },
-  {
     "id": "wonder:swaminarayan_akshardham_delhi",
     "name": "Swaminarayan Akshardham (Delhi)",
     "category": "world_wonder",
@@ -2169,19 +2117,6 @@
     "lng": 77.2773,
     "flag_emoji": "🇮🇳",
     "description": "Carved pink sandstone Hindu temple & cultural complex in New Delhi"
-  },
-  {
-    "id": "wonder:amber_fort_amer_fort",
-    "name": "Amber Fort (Amer Fort)",
-    "category": "world_wonder",
-    "country_code": "IN",
-    "state_code": "IN-RJ",
-    "continent": "Asia",
-    "subregion": "Rajasthan",
-    "lat": 26.9855,
-    "lng": 75.8513,
-    "flag_emoji": "🇮🇳",
-    "description": "Majestic Rajput hilltop palace fort overlooking Maota Lake in Jaipur, Rajasthan"
   },
   {
     "id": "wonder:mehrangarh_fort",

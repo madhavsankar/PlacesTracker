@@ -1,7 +1,7 @@
 [
   {
     "id": "city:new_york",
-    "name": "New York City",
+    "name": "New York City, NY",
     "category": "city",
     "country_code": "US",
     "state_code": "NY",
@@ -15,7 +15,7 @@
   },
   {
     "id": "city:san_francisco",
-    "name": "San Francisco",
+    "name": "San Francisco, CA",
     "category": "city",
     "country_code": "US",
     "state_code": "CA",
@@ -29,7 +29,7 @@
   },
   {
     "id": "city:los_angeles",
-    "name": "Los Angeles",
+    "name": "Los Angeles, CA",
     "category": "city",
     "country_code": "US",
     "state_code": "CA",
@@ -43,7 +43,7 @@
   },
   {
     "id": "city:san_diego",
-    "name": "San Diego",
+    "name": "San Diego, CA",
     "category": "city",
     "country_code": "US",
     "state_code": "CA",
@@ -57,7 +57,7 @@
   },
   {
     "id": "city:chicago",
-    "name": "Chicago",
+    "name": "Chicago, IL",
     "category": "city",
     "country_code": "US",
     "state_code": "IL",
@@ -71,7 +71,7 @@
   },
   {
     "id": "city:seattle",
-    "name": "Seattle",
+    "name": "Seattle, WA",
     "category": "city",
     "country_code": "US",
     "state_code": "WA",
@@ -85,7 +85,7 @@
   },
   {
     "id": "city:boston",
-    "name": "Boston",
+    "name": "Boston, MA",
     "category": "city",
     "country_code": "US",
     "state_code": "MA",
@@ -99,7 +99,7 @@
   },
   {
     "id": "city:miami",
-    "name": "Miami",
+    "name": "Miami, FL",
     "category": "city",
     "country_code": "US",
     "state_code": "FL",
@@ -113,7 +113,7 @@
   },
   {
     "id": "city:orlando",
-    "name": "Orlando",
+    "name": "Orlando, FL",
     "category": "city",
     "country_code": "US",
     "state_code": "FL",
@@ -127,7 +127,7 @@
   },
   {
     "id": "city:las_vegas",
-    "name": "Las Vegas",
+    "name": "Las Vegas, NV",
     "category": "city",
     "country_code": "US",
     "state_code": "NV",
@@ -141,7 +141,7 @@
   },
   {
     "id": "city:new_orleans",
-    "name": "New Orleans",
+    "name": "New Orleans, LA",
     "category": "city",
     "country_code": "US",
     "state_code": "LA",
@@ -155,7 +155,7 @@
   },
   {
     "id": "city:austin",
-    "name": "Austin",
+    "name": "Austin, TX",
     "category": "city",
     "country_code": "US",
     "state_code": "TX",
@@ -169,7 +169,7 @@
   },
   {
     "id": "city:denver",
-    "name": "Denver",
+    "name": "Denver, CO",
     "category": "city",
     "country_code": "US",
     "state_code": "CO",
@@ -197,7 +197,7 @@
   },
   {
     "id": "city:honolulu",
-    "name": "Honolulu",
+    "name": "Honolulu, HI",
     "category": "city",
     "country_code": "US",
     "state_code": "HI",
@@ -854,20 +854,6 @@
     "population": 1198000
   },
   {
-    "id": "city:bali_ubud",
-    "name": "Ubud (Bali)",
-    "category": "city",
-    "country_code": "ID",
-    "state_code": "",
-    "continent": "Asia",
-    "subregion": "Bali",
-    "lat": -8.51,
-    "lng": 115.26,
-    "flag_emoji": "🇮🇩",
-    "description": "City in Bali, ID",
-    "population": 74800
-  },
-  {
     "id": "city:kuala_lumpur",
     "name": "Kuala Lumpur",
     "category": "city",
@@ -1415,7 +1401,7 @@
   },
   {
     "id": "city:san_jose",
-    "name": "San Jose",
+    "name": "San Jose, CA",
     "category": "city",
     "country_code": "US",
     "state_code": "CA",
@@ -1429,7 +1415,7 @@
   },
   {
     "id": "city:dallas",
-    "name": "Dallas",
+    "name": "Dallas, TX",
     "category": "city",
     "country_code": "US",
     "state_code": "TX",
@@ -1443,7 +1429,7 @@
   },
   {
     "id": "city:houston",
-    "name": "Houston",
+    "name": "Houston, TX",
     "category": "city",
     "country_code": "US",
     "state_code": "TX",
@@ -1457,7 +1443,7 @@
   },
   {
     "id": "city:atlanta",
-    "name": "Atlanta",
+    "name": "Atlanta, GA",
     "category": "city",
     "country_code": "US",
     "state_code": "GA",
@@ -1471,7 +1457,7 @@
   },
   {
     "id": "city:philadelphia",
-    "name": "Philadelphia",
+    "name": "Philadelphia, PA",
     "category": "city",
     "country_code": "US",
     "state_code": "PA",
@@ -1485,7 +1471,7 @@
   },
   {
     "id": "city:phoenix",
-    "name": "Phoenix",
+    "name": "Phoenix, AZ",
     "category": "city",
     "country_code": "US",
     "state_code": "AZ",
@@ -1499,7 +1485,7 @@
   },
   {
     "id": "city:anchorage",
-    "name": "Anchorage",
+    "name": "Anchorage, AK",
     "category": "city",
     "country_code": "US",
     "state_code": "AK",
@@ -17263,7 +17249,7 @@
   },
   {
     "id": "city:staten_island",
-    "name": "Staten Island",
+    "name": "Staten Island, NY",
     "category": "city",
     "country_code": "US",
     "state_code": "NY",
@@ -17585,7 +17571,7 @@
   },
   {
     "id": "city:menlo_park",
-    "name": "Menlo Park",
+    "name": "Menlo Park, CA",
     "category": "city",
     "country_code": "US",
     "state_code": "CA",
@@ -18341,7 +18327,7 @@
   },
   {
     "id": "city:avalon_catalina_island",
-    "name": "Avalon (Catalina Island)",
+    "name": "Avalon (Catalina Island), CA",
     "category": "city",
     "country_code": "US",
     "state_code": "CA",
@@ -18355,7 +18341,7 @@
   },
   {
     "id": "city:mercer_island",
-    "name": "Mercer Island",
+    "name": "Mercer Island, WA",
     "category": "city",
     "country_code": "US",
     "state_code": "WA",
@@ -19190,7 +19176,7 @@
     "lat": -8.5069,
     "lng": 115.2625,
     "flag_emoji": "🇮🇩",
-    "description": "Southeast Asia, ID",
+    "description": "Cultural heart of Bali, Indonesia",
     "population": 74800
   },
   {
@@ -20343,7 +20329,7 @@
   },
   {
     "id": "city:sm_1840034016",
-    "name": "New York",
+    "name": "New York, NY",
     "category": "city",
     "country_code": "US",
     "state_code": "NY",
@@ -20382,20 +20368,6 @@
     "flag_emoji": "🇳🇬",
     "description": "City in Lagos, Nigeria",
     "population": 16637000
-  },
-  {
-    "id": "city:sm_1356872604",
-    "name": "Delhi",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-DL",
-    "continent": "Asia",
-    "subregion": "Delhi",
-    "lat": 28.66,
-    "lng": 77.23,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Delhi, India",
-    "population": 16349831
   },
   {
     "id": "city:sm_1180000363",
@@ -20482,20 +20454,6 @@
     "population": 12447718
   },
   {
-    "id": "city:sm_1156244079",
-    "name": "Xi’an",
-    "category": "city",
-    "country_code": "CN",
-    "state_code": "",
-    "continent": "Asia",
-    "subregion": "Shaanxi",
-    "lat": 34.26,
-    "lng": 108.94,
-    "flag_emoji": "🇨🇳",
-    "description": "City in Shaanxi, China",
-    "population": 11904805
-  },
-  {
     "id": "city:sm_1156478242",
     "name": "Dongguan",
     "category": "city",
@@ -20508,20 +20466,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Guangdong, China",
     "population": 10570800
-  },
-  {
-    "id": "city:sm_1356410365",
-    "name": "Bangalore",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-KA",
-    "continent": "Asia",
-    "subregion": "Karnātaka",
-    "lat": 12.98,
-    "lng": 77.59,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Karnātaka, India",
-    "population": 10456000
   },
   {
     "id": "city:sm_1156644065",
@@ -21000,20 +20944,6 @@
     "population": 5253312
   },
   {
-    "id": "city:sm_1840006060",
-    "name": "Washington",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "DC",
-    "continent": "North America",
-    "subregion": "District of Columbia",
-    "lat": 38.9,
-    "lng": -77.02,
-    "flag_emoji": "🇺🇸",
-    "description": "City in District of Columbia, United States",
-    "population": 5230370
-  },
-  {
     "id": "city:sm_1104616656",
     "name": "Rangoon",
     "category": "city",
@@ -21180,20 +21110,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Guangdong, China",
     "population": 4418060
-  },
-  {
-    "id": "city:sm_1704442748",
-    "name": "Ninh Bình",
-    "category": "city",
-    "country_code": "VN",
-    "state_code": "",
-    "continent": "Asia",
-    "subregion": "Ninh Bình",
-    "lat": 20.26,
-    "lng": 105.98,
-    "flag_emoji": "🇻🇳",
-    "description": "City in Ninh Bình, Vietnam",
-    "population": 4412264
   },
   {
     "id": "city:sm_1404500326",
@@ -21404,20 +21320,6 @@
     "flag_emoji": "🇳🇬",
     "description": "City in Oyo, Nigeria",
     "population": 3861000
-  },
-  {
-    "id": "city:sm_1840003971",
-    "name": "Detroit",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "MI",
-    "continent": "North America",
-    "subregion": "Michigan",
-    "lat": 42.38,
-    "lng": -83.1,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Michigan, United States",
-    "population": 3773725
   },
   {
     "id": "city:sm_1566342270",
@@ -21882,20 +21784,6 @@
     "population": 2989000
   },
   {
-    "id": "city:sm_1840015982",
-    "name": "Tampa",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "FL",
-    "continent": "North America",
-    "subregion": "Florida",
-    "lat": 27.99,
-    "lng": -82.44,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Florida, United States",
-    "population": 2957531
-  },
-  {
     "id": "city:sm_1887750814",
     "name": "Sanaa",
     "category": "city",
@@ -21936,20 +21824,6 @@
     "flag_emoji": "🇮🇳",
     "description": "City in Kerala, India",
     "population": 2952254
-  },
-  {
-    "id": "city:sm_1840007830",
-    "name": "Minneapolis",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "MN",
-    "continent": "North America",
-    "subregion": "Minnesota",
-    "lat": 44.96,
-    "lng": -93.27,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Minnesota, United States",
-    "population": 2937866
   },
   {
     "id": "city:sm_1170417589",
@@ -22314,20 +22188,6 @@
     "flag_emoji": "🇵🇱",
     "description": "City in Śląskie, Poland",
     "population": 2746000
-  },
-  {
-    "id": "city:sm_1840034030",
-    "name": "Brooklyn",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NY",
-    "continent": "North America",
-    "subregion": "New York",
-    "lat": 40.65,
-    "lng": -73.95,
-    "flag_emoji": "🇺🇸",
-    "description": "City in New York, United States",
-    "population": 2736074
   },
   {
     "id": "city:sm_1076727667",
@@ -22750,20 +22610,6 @@
     "population": 2412530
   },
   {
-    "id": "city:sm_1840034002",
-    "name": "Queens",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NY",
-    "continent": "North America",
-    "subregion": "New York",
-    "lat": 40.75,
-    "lng": -73.8,
-    "flag_emoji": "🇺🇸",
-    "description": "City in New York, United States",
-    "population": 2405464
-  },
-  {
     "id": "city:sm_1360673840",
     "name": "Bekasi",
     "category": "city",
@@ -22804,20 +22650,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Guizhou, China",
     "population": 2360549
-  },
-  {
-    "id": "city:sm_1840020551",
-    "name": "Riverside",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "CA",
-    "continent": "North America",
-    "subregion": "California",
-    "lat": 33.94,
-    "lng": -117.39,
-    "flag_emoji": "🇺🇸",
-    "description": "City in California, United States",
-    "population": 2333040
   },
   {
     "id": "city:sm_1360962899",
@@ -23114,20 +22946,6 @@
     "population": 2213000
   },
   {
-    "id": "city:sm_1840001592",
-    "name": "Baltimore",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "MD",
-    "continent": "North America",
-    "subregion": "Maryland",
-    "lat": 39.31,
-    "lng": -76.61,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Maryland, United States",
-    "population": 2201673
-  },
-  {
     "id": "city:sm_1768409132",
     "name": "Lomé",
     "category": "city",
@@ -23240,20 +23058,6 @@
     "population": 2141834
   },
   {
-    "id": "city:sm_1840001651",
-    "name": "St. Louis",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "MO",
-    "continent": "North America",
-    "subregion": "Missouri",
-    "lat": 38.64,
-    "lng": -90.25,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Missouri, United States",
-    "population": 2129918
-  },
-  {
     "id": "city:sm_1156248008",
     "name": "Fuyang",
     "category": "city",
@@ -23310,20 +23114,6 @@
     "population": 2118200
   },
   {
-    "id": "city:sm_1840019941",
-    "name": "Portland",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "OR",
-    "continent": "North America",
-    "subregion": "Oregon",
-    "lat": 45.54,
-    "lng": -122.65,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Oregon, United States",
-    "population": 2115140
-  },
-  {
     "id": "city:sm_1591672475",
     "name": "Panama City",
     "category": "city",
@@ -23378,20 +23168,6 @@
     "flag_emoji": "🇵🇰",
     "description": "City in Punjab, Pakistan",
     "population": 2098231
-  },
-  {
-    "id": "city:sm_1840022220",
-    "name": "San Antonio",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "TX",
-    "continent": "North America",
-    "subregion": "Texas",
-    "lat": 29.46,
-    "lng": -98.52,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Texas, United States",
-    "population": 2096390
   },
   {
     "id": "city:sm_1156192287",
@@ -23546,20 +23322,6 @@
     "flag_emoji": "🇵🇱",
     "description": "City in Śląskie, Poland",
     "population": 1991000
-  },
-  {
-    "id": "city:sm_1840021491",
-    "name": "Sacramento",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "CA",
-    "continent": "North America",
-    "subregion": "California",
-    "lat": 38.57,
-    "lng": -121.47,
-    "flag_emoji": "🇺🇸",
-    "description": "City in California, United States",
-    "population": 1975489
   },
   {
     "id": "city:sm_1364258511",
@@ -23940,20 +23702,6 @@
     "population": 1770000
   },
   {
-    "id": "city:sm_1840030084",
-    "name": "Indianapolis",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "IN",
-    "continent": "North America",
-    "subregion": "Indiana",
-    "lat": 39.78,
-    "lng": -86.15,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Indiana, United States",
-    "population": 1767321
-  },
-  {
     "id": "city:sm_1218441993",
     "name": "Quito",
     "category": "city",
@@ -24066,20 +23814,6 @@
     "population": 1732693
   },
   {
-    "id": "city:sm_1840001254",
-    "name": "Pittsburgh",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "PA",
-    "continent": "North America",
-    "subregion": "Pennsylvania",
-    "lat": 40.44,
-    "lng": -79.98,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Pennsylvania, United States",
-    "population": 1729616
-  },
-  {
     "id": "city:sm_1156829655",
     "name": "Quanzhou",
     "category": "city",
@@ -24108,20 +23842,6 @@
     "population": 1728259
   },
   {
-    "id": "city:sm_1840003814",
-    "name": "Cincinnati",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "OH",
-    "continent": "North America",
-    "subregion": "Ohio",
-    "lat": 39.14,
-    "lng": -84.51,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Ohio, United States",
-    "population": 1726642
-  },
-  {
     "id": "city:sm_1156235364",
     "name": "Guilin",
     "category": "city",
@@ -24148,20 +23868,6 @@
     "flag_emoji": "🇴🇲",
     "description": "City in Masqaţ, Oman",
     "population": 1720000
-  },
-  {
-    "id": "city:sm_1840008535",
-    "name": "Kansas City",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "MO",
-    "continent": "North America",
-    "subregion": "Missouri",
-    "lat": 39.12,
-    "lng": -94.55,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Missouri, United States",
-    "population": 1714910
   },
   {
     "id": "city:sm_1608897690",
@@ -24246,34 +23952,6 @@
     "flag_emoji": "🇮🇳",
     "description": "City in Uttarākhand, India",
     "population": 1696694
-  },
-  {
-    "id": "city:sm_1840000596",
-    "name": "Cleveland",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "OH",
-    "continent": "North America",
-    "subregion": "Ohio",
-    "lat": 41.48,
-    "lng": -81.68,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Ohio, United States",
-    "population": 1695555
-  },
-  {
-    "id": "city:sm_1840034000",
-    "name": "Manhattan",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NY",
-    "continent": "North America",
-    "subregion": "New York",
-    "lat": 40.78,
-    "lng": -73.97,
-    "flag_emoji": "🇺🇸",
-    "description": "City in New York, United States",
-    "population": 1694263
   },
   {
     "id": "city:sm_1404457234",
@@ -24442,20 +24120,6 @@
     "flag_emoji": "🇷🇺",
     "description": "City in Novosibirskaya Oblast’, Russia",
     "population": 1637266
-  },
-  {
-    "id": "city:sm_1840003760",
-    "name": "Columbus",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "OH",
-    "continent": "North America",
-    "subregion": "Ohio",
-    "lat": 39.99,
-    "lng": -82.99,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Ohio, United States",
-    "population": 1635039
   },
   {
     "id": "city:sm_1156212349",
@@ -25018,34 +24682,6 @@
     "population": 1488920
   },
   {
-    "id": "city:sm_1840014557",
-    "name": "Charlotte",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NC",
-    "continent": "North America",
-    "subregion": "North Carolina",
-    "lat": 35.21,
-    "lng": -80.83,
-    "flag_emoji": "🇺🇸",
-    "description": "City in North Carolina, United States",
-    "population": 1488249
-  },
-  {
-    "id": "city:sm_1356562598",
-    "name": "Nāsik",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-MH",
-    "continent": "Asia",
-    "subregion": "Mahārāshtra",
-    "lat": 20.0,
-    "lng": 73.78,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Mahārāshtra, India",
-    "population": 1486053
-  },
-  {
     "id": "city:sm_1566593483",
     "name": "Onitsha",
     "category": "city",
@@ -25072,20 +24708,6 @@
     "flag_emoji": "🇰🇷",
     "description": "City in Daejeon, South Korea",
     "population": 1475221
-  },
-  {
-    "id": "city:sm_1840033999",
-    "name": "Bronx",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NY",
-    "continent": "North America",
-    "subregion": "New York",
-    "lat": 40.85,
-    "lng": -73.87,
-    "flag_emoji": "🇺🇸",
-    "description": "City in New York, United States",
-    "population": 1472654
   },
   {
     "id": "city:sm_1156449091",
@@ -25142,20 +24764,6 @@
     "flag_emoji": "🇲🇷",
     "description": "City in Nouakchott Ouest, Mauritania",
     "population": 1446761
-  },
-  {
-    "id": "city:sm_1840003871",
-    "name": "Virginia Beach",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "VA",
-    "continent": "North America",
-    "subregion": "Virginia",
-    "lat": 36.73,
-    "lng": -76.04,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Virginia, United States",
-    "population": 1441893
   },
   {
     "id": "city:sm_1686604760",
@@ -25634,20 +25242,6 @@
     "population": 1335900
   },
   {
-    "id": "city:sm_1840015031",
-    "name": "Jacksonville",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "FL",
-    "continent": "North America",
-    "subregion": "Florida",
-    "lat": 30.33,
-    "lng": -81.67,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Florida, United States",
-    "population": 1335714
-  },
-  {
     "id": "city:sm_1156586314",
     "name": "Yueyang",
     "category": "city",
@@ -25956,34 +25550,6 @@
     "population": 1292987
   },
   {
-    "id": "city:sm_1840003289",
-    "name": "Providence",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "RI",
-    "continent": "North America",
-    "subregion": "Rhode Island",
-    "lat": 41.82,
-    "lng": -71.42,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Rhode Island, United States",
-    "population": 1292041
-  },
-  {
-    "id": "city:sm_1840003046",
-    "name": "Milwaukee",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "WI",
-    "continent": "North America",
-    "subregion": "Wisconsin",
-    "lat": 43.06,
-    "lng": -87.97,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Wisconsin, United States",
-    "population": 1291752
-  },
-  {
     "id": "city:sm_1156105613",
     "name": "Jiangmen",
     "category": "city",
@@ -26222,20 +25788,6 @@
     "population": 1247749
   },
   {
-    "id": "city:sm_1356172246",
-    "name": "Kalyān",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-MH",
-    "continent": "Asia",
-    "subregion": "Mahārāshtra",
-    "lat": 19.25,
-    "lng": 73.15,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Mahārāshtra, India",
-    "population": 1246381
-  },
-  {
     "id": "city:sm_1156255711",
     "name": "Ankang",
     "category": "city",
@@ -26334,20 +25886,6 @@
     "population": 1230599
   },
   {
-    "id": "city:sm_1356807575",
-    "name": "Vijayavāda",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-AP",
-    "continent": "Asia",
-    "subregion": "Andhra Pradesh",
-    "lat": 16.52,
-    "lng": 80.62,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Andhra Pradesh, India",
-    "population": 1230000
-  },
-  {
     "id": "city:sm_1156006600",
     "name": "Liaocheng",
     "category": "city",
@@ -26416,20 +25954,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Guangxi, China",
     "population": 1211637
-  },
-  {
-    "id": "city:sm_1840036155",
-    "name": "Nashville",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "TN",
-    "continent": "North America",
-    "subregion": "Tennessee",
-    "lat": 36.17,
-    "lng": -86.78,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Tennessee, United States",
-    "population": 1201962
   },
   {
     "id": "city:sm_1364701633",
@@ -26642,20 +26166,6 @@
     "population": 1188597
   },
   {
-    "id": "city:sm_1840021383",
-    "name": "Salt Lake City",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "UT",
-    "continent": "North America",
-    "subregion": "Utah",
-    "lat": 40.78,
-    "lng": -111.93,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Utah, United States",
-    "population": 1183003
-  },
-  {
     "id": "city:sm_1156127660",
     "name": "Nangandao",
     "category": "city",
@@ -26682,20 +26192,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Sichuan, China",
     "population": 1179140
-  },
-  {
-    "id": "city:sm_1840014497",
-    "name": "Raleigh",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NC",
-    "continent": "North America",
-    "subregion": "North Carolina",
-    "lat": 35.83,
-    "lng": -78.64,
-    "flag_emoji": "🇺🇸",
-    "description": "City in North Carolina, United States",
-    "population": 1179118
   },
   {
     "id": "city:sm_1643224011",
@@ -26738,20 +26234,6 @@
     "flag_emoji": "🇮🇩",
     "description": "City in Jawa Timur, Indonesia",
     "population": 1175282
-  },
-  {
-    "id": "city:sm_1356840670",
-    "name": "Aurangābād",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-MH",
-    "continent": "Asia",
-    "subregion": "Mahārāshtra",
-    "lat": 19.88,
-    "lng": 75.32,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Mahārāshtra, India",
-    "population": 1175116
   },
   {
     "id": "city:sm_1156301061",
@@ -27244,34 +26726,6 @@
     "population": 1101367
   },
   {
-    "id": "city:sm_1724991838",
-    "name": "Sevilla",
-    "category": "city",
-    "country_code": "ES",
-    "state_code": "",
-    "continent": "Europe",
-    "subregion": "Andalusia",
-    "lat": 37.39,
-    "lng": -6.0,
-    "flag_emoji": "🇪🇸",
-    "description": "City in Andalusia, Spain",
-    "population": 1100000
-  },
-  {
-    "id": "city:sm_1840001698",
-    "name": "Richmond",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "VA",
-    "continent": "North America",
-    "subregion": "Virginia",
-    "lat": 37.53,
-    "lng": -77.48,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Virginia, United States",
-    "population": 1098457
-  },
-  {
     "id": "city:sm_1288890688",
     "name": "Tamale",
     "category": "city",
@@ -27326,20 +26780,6 @@
     "flag_emoji": "🇹🇿",
     "description": "City in Dar es Salaam, Tanzania",
     "population": 1086912
-  },
-  {
-    "id": "city:sm_1504172585",
-    "name": "Marrakech",
-    "category": "city",
-    "country_code": "MA",
-    "state_code": "",
-    "continent": "Africa",
-    "subregion": "Marrakech-Safi",
-    "lat": 31.63,
-    "lng": -7.98,
-    "flag_emoji": "🇲🇦",
-    "description": "City in Marrakech-Safi, Morocco",
-    "population": 1085330
   },
   {
     "id": "city:sm_1410160862",
@@ -27734,20 +27174,6 @@
     "population": 1037775
   },
   {
-    "id": "city:sm_1840015457",
-    "name": "Memphis",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "TN",
-    "continent": "North America",
-    "subregion": "Tennessee",
-    "lat": 35.11,
-    "lng": -89.97,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Tennessee, United States",
-    "population": 1037125
-  },
-  {
     "id": "city:sm_1508768577",
     "name": "Matola",
     "category": "city",
@@ -27914,20 +27340,6 @@
     "flag_emoji": "🇱🇷",
     "description": "City in Montserrado, Liberia",
     "population": 1021762
-  },
-  {
-    "id": "city:sm_1840020428",
-    "name": "Oklahoma City",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "OK",
-    "continent": "North America",
-    "subregion": "Oklahoma",
-    "lat": 35.47,
-    "lng": -97.51,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Oklahoma, United States",
-    "population": 1017828
   },
   {
     "id": "city:sm_1484107245",
@@ -28154,20 +27566,6 @@
     "population": 992351
   },
   {
-    "id": "city:sm_1840004773",
-    "name": "Hartford",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "CT",
-    "continent": "North America",
-    "subregion": "Connecticut",
-    "lat": 41.77,
-    "lng": -72.68,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Connecticut, United States",
-    "population": 990793
-  },
-  {
     "id": "city:sm_1454688499",
     "name": "Lilongwe",
     "category": "city",
@@ -28194,20 +27592,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Hubei, China",
     "population": 988479
-  },
-  {
-    "id": "city:sm_1840030815",
-    "name": "Louisville",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "KY",
-    "continent": "North America",
-    "subregion": "Kentucky",
-    "lat": 38.17,
-    "lng": -85.65,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Kentucky, United States",
-    "population": 988018
   },
   {
     "id": "city:sm_1156752602",
@@ -28504,20 +27888,6 @@
     "population": 963512
   },
   {
-    "id": "city:sm_1840020696",
-    "name": "Fort Worth",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "TX",
-    "continent": "North America",
-    "subregion": "Texas",
-    "lat": 32.78,
-    "lng": -97.35,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Texas, United States",
-    "population": 963194
-  },
-  {
     "id": "city:sm_1232791236",
     "name": "Asmara",
     "category": "city",
@@ -28784,20 +28154,6 @@
     "population": 946372
   },
   {
-    "id": "city:sm_1840004836",
-    "name": "Bridgeport",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "CT",
-    "continent": "North America",
-    "subregion": "Connecticut",
-    "lat": 41.19,
-    "lng": -73.2,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Connecticut, United States",
-    "population": 945974
-  },
-  {
     "id": "city:sm_1156120117",
     "name": "Xianyang",
     "category": "city",
@@ -28838,20 +28194,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Liaoning, China",
     "population": 944495
-  },
-  {
-    "id": "city:sm_1356422270",
-    "name": "Hubli",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-KA",
-    "continent": "Asia",
-    "subregion": "Karnātaka",
-    "lat": 15.31,
-    "lng": 75.09,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Karnātaka, India",
-    "population": 943788
   },
   {
     "id": "city:sm_1792458894",
@@ -28938,20 +28280,6 @@
     "population": 935084
   },
   {
-    "id": "city:sm_1840000386",
-    "name": "Buffalo",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NY",
-    "continent": "North America",
-    "subregion": "New York",
-    "lat": 42.9,
-    "lng": -78.85,
-    "flag_emoji": "🇺🇸",
-    "description": "City in New York, United States",
-    "population": 934832
-  },
-  {
     "id": "city:sm_1484666646",
     "name": "Aguascalientes",
     "category": "city",
@@ -29036,20 +28364,6 @@
     "population": 924531
   },
   {
-    "id": "city:sm_1356779323",
-    "name": "Mysore",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-KA",
-    "continent": "Asia",
-    "subregion": "Karnātaka",
-    "lat": 12.31,
-    "lng": 76.65,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Karnātaka, India",
-    "population": 920550
-  },
-  {
     "id": "city:sm_1156000007",
     "name": "Chengde",
     "category": "city",
@@ -29104,20 +28418,6 @@
     "flag_emoji": "🇵🇱",
     "description": "City in Pomorskie, Poland",
     "population": 920000
-  },
-  {
-    "id": "city:sm_1356884472",
-    "name": "Trichinopoly",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-TN",
-    "continent": "Asia",
-    "subregion": "Tamil Nādu",
-    "lat": 10.83,
-    "lng": 78.69,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Tamil Nādu, India",
-    "population": 916857
   },
   {
     "id": "city:sm_1170886102",
@@ -29386,20 +28686,6 @@
     "population": 891440
   },
   {
-    "id": "city:sm_1840022101",
-    "name": "Tucson",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "AZ",
-    "continent": "North America",
-    "subregion": "Arizona",
-    "lat": 32.15,
-    "lng": -110.88,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Arizona, United States",
-    "population": 890860
-  },
-  {
     "id": "city:sm_1140080881",
     "name": "Bangui",
     "category": "city",
@@ -29554,20 +28840,6 @@
     "population": 877393
   },
   {
-    "id": "city:sm_1356836043",
-    "name": "Gurgaon",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-HR",
-    "continent": "Asia",
-    "subregion": "Haryāna",
-    "lat": 28.47,
-    "lng": 77.03,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Haryāna, India",
-    "population": 876824
-  },
-  {
     "id": "city:sm_1368838855",
     "name": "Ar Ramādī",
     "category": "city",
@@ -29650,34 +28922,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Sichuan, China",
     "population": 867119
-  },
-  {
-    "id": "city:sm_1458423505",
-    "name": "Ipoh",
-    "category": "city",
-    "country_code": "MY",
-    "state_code": "",
-    "continent": "Asia",
-    "subregion": "Perak",
-    "lat": 4.6,
-    "lng": 101.07,
-    "flag_emoji": "🇲🇾",
-    "description": "City in Perak, Malaysia",
-    "population": 866772
-  },
-  {
-    "id": "city:sm_1840023252",
-    "name": "El Paso",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "TX",
-    "continent": "North America",
-    "subregion": "Texas",
-    "lat": 31.85,
-    "lng": -106.43,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Texas, United States",
-    "population": 866309
   },
   {
     "id": "city:sm_1024404698",
@@ -30044,20 +29288,6 @@
     "population": 838042
   },
   {
-    "id": "city:sm_1356140143",
-    "name": "Bhubaneshwar",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-OR",
-    "continent": "Asia",
-    "subregion": "Odisha",
-    "lat": 20.3,
-    "lng": 85.83,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Odisha, India",
-    "population": 837737
-  },
-  {
     "id": "city:sm_1360355959",
     "name": "Cikarang",
     "category": "city",
@@ -30070,20 +29300,6 @@
     "flag_emoji": "🇮🇩",
     "description": "City in Jawa Barat, Indonesia",
     "population": 837469
-  },
-  {
-    "id": "city:sm_1840009315",
-    "name": "Omaha",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NE",
-    "continent": "North America",
-    "subregion": "Nebraska",
-    "lat": 41.26,
-    "lng": -96.05,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Nebraska, United States",
-    "population": 836740
   },
   {
     "id": "city:sm_1024079828",
@@ -30199,7 +29415,7 @@
   },
   {
     "id": "city:sm_1840021024",
-    "name": "McAllen",
+    "name": "McAllen, TX",
     "category": "city",
     "country_code": "US",
     "state_code": "TX",
@@ -30520,20 +29736,6 @@
     "population": 794529
   },
   {
-    "id": "city:sm_1458236750",
-    "name": "George Town",
-    "category": "city",
-    "country_code": "MY",
-    "state_code": "",
-    "continent": "Asia",
-    "subregion": "Pulau Pinang",
-    "lat": 5.41,
-    "lng": 100.34,
-    "flag_emoji": "🇲🇾",
-    "description": "City in Pulau Pinang, Malaysia",
-    "population": 794313
-  },
-  {
     "id": "city:sm_1340568412",
     "name": "San Pedro Sula",
     "category": "city",
@@ -30605,7 +29807,7 @@
   },
   {
     "id": "city:sm_1840005293",
-    "name": "Hempstead",
+    "name": "Hempstead, NY",
     "category": "city",
     "country_code": "US",
     "state_code": "NY",
@@ -30744,20 +29946,6 @@
     "population": 774332
   },
   {
-    "id": "city:sm_1840006507",
-    "name": "Birmingham",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "AL",
-    "continent": "North America",
-    "subregion": "Alabama",
-    "lat": 33.53,
-    "lng": -86.8,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Alabama, United States",
-    "population": 773997
-  },
-  {
     "id": "city:sm_1410428222",
     "name": "Bucheon",
     "category": "city",
@@ -30868,20 +30056,6 @@
     "flag_emoji": "🇳🇬",
     "description": "City in Kaduna, Nigeria",
     "population": 766007
-  },
-  {
-    "id": "city:sm_1840019176",
-    "name": "Albuquerque",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NM",
-    "continent": "North America",
-    "subregion": "New Mexico",
-    "lat": 35.11,
-    "lng": -106.65,
-    "flag_emoji": "🇺🇸",
-    "description": "City in New Mexico, United States",
-    "population": 765360
   },
   {
     "id": "city:sm_1156415948",
@@ -31148,20 +30322,6 @@
     "flag_emoji": "🇧🇷",
     "description": "City in São Paulo, Brazil",
     "population": 748919
-  },
-  {
-    "id": "city:sm_1840021672",
-    "name": "Tulsa",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "OK",
-    "continent": "North America",
-    "subregion": "Oklahoma",
-    "lat": 36.13,
-    "lng": -95.9,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Oklahoma, United States",
-    "population": 747529
   },
   {
     "id": "city:sm_1706067930",
@@ -31458,20 +30618,6 @@
     "population": 736224
   },
   {
-    "id": "city:sm_1840015163",
-    "name": "Charleston",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "SC",
-    "continent": "North America",
-    "subregion": "South Carolina",
-    "lat": 32.82,
-    "lng": -79.97,
-    "flag_emoji": "🇺🇸",
-    "description": "City in South Carolina, United States",
-    "population": 734681
-  },
-  {
     "id": "city:sm_1356960169",
     "name": "Dispur",
     "category": "city",
@@ -31498,20 +30644,6 @@
     "flag_emoji": "🇰🇷",
     "description": "City in Gyeonggi, South Korea",
     "population": 732376
-  },
-  {
-    "id": "city:sm_1840020319",
-    "name": "Fresno",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "CA",
-    "continent": "North America",
-    "subregion": "California",
-    "lat": 36.78,
-    "lng": -119.79,
-    "flag_emoji": "🇺🇸",
-    "description": "City in California, United States",
-    "population": 732197
   },
   {
     "id": "city:sm_1180581239",
@@ -32158,20 +31290,6 @@
     "population": 703317
   },
   {
-    "id": "city:sm_1356724691",
-    "name": "Shiliguri",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-WB",
-    "continent": "Asia",
-    "subregion": "West Bengal",
-    "lat": 26.72,
-    "lng": 88.42,
-    "flag_emoji": "🇮🇳",
-    "description": "City in West Bengal, India",
-    "population": 701489
-  },
-  {
     "id": "city:sm_1586337795",
     "name": "Parachinar",
     "category": "city",
@@ -32184,20 +31302,6 @@
     "flag_emoji": "🇵🇰",
     "description": "City in Khyber Pakhtunkhwa, Pakistan",
     "population": 700000
-  },
-  {
-    "id": "city:sm_1410364424",
-    "name": "Jeju",
-    "category": "city",
-    "country_code": "KR",
-    "state_code": "",
-    "continent": "Asia",
-    "subregion": "Jeju",
-    "lat": 33.51,
-    "lng": 126.52,
-    "flag_emoji": "🇰🇷",
-    "description": "City in Jeju, South Korea",
-    "population": 698358
   },
   {
     "id": "city:sm_1156235493",
@@ -32226,20 +31330,6 @@
     "flag_emoji": "🇯🇵",
     "description": "City in Chiba, Japan",
     "population": 697932
-  },
-  {
-    "id": "city:sm_1840000373",
-    "name": "Rochester",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NY",
-    "continent": "North America",
-    "subregion": "New York",
-    "lat": 43.17,
-    "lng": -77.62,
-    "flag_emoji": "🇺🇸",
-    "description": "City in New York, United States",
-    "population": 697898
   },
   {
     "id": "city:sm_1760197502",
@@ -32677,7 +31767,7 @@
   },
   {
     "id": "city:sm_1840015130",
-    "name": "Cape Coral",
+    "name": "Cape Coral, FL",
     "category": "city",
     "country_code": "US",
     "state_code": "FL",
@@ -32772,20 +31862,6 @@
     "flag_emoji": "🇪🇸",
     "description": "City in Murcia, Spain",
     "population": 672773
-  },
-  {
-    "id": "city:sm_1840034249",
-    "name": "Dayton",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "OH",
-    "continent": "North America",
-    "subregion": "Ohio",
-    "lat": 39.78,
-    "lng": -84.2,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Ohio, United States",
-    "population": 672634
   },
   {
     "id": "city:sm_1408498177",
@@ -33124,20 +32200,6 @@
     "population": 655025
   },
   {
-    "id": "city:sm_1840013941",
-    "name": "Baton Rouge",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "LA",
-    "continent": "North America",
-    "subregion": "Louisiana",
-    "lat": 30.44,
-    "lng": -91.13,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Louisiana, United States",
-    "population": 654357
-  },
-  {
     "id": "city:sm_1484861603",
     "name": "Tlalnepantla",
     "category": "city",
@@ -33251,7 +32313,7 @@
   },
   {
     "id": "city:sm_1840020580",
-    "name": "Mission Viejo",
+    "name": "Mission Viejo, CA",
     "category": "city",
     "country_code": "US",
     "state_code": "CA",
@@ -33276,20 +32338,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Jiangxi, China",
     "population": 647240
-  },
-  {
-    "id": "city:sm_1840001044",
-    "name": "Allentown",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "PA",
-    "continent": "North America",
-    "subregion": "Pennsylvania",
-    "lat": 40.6,
-    "lng": -75.48,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Pennsylvania, United States",
-    "population": 644758
   },
   {
     "id": "city:sm_1392505502",
@@ -33332,20 +32380,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Jiangxi, China",
     "population": 643399
-  },
-  {
-    "id": "city:sm_1840018825",
-    "name": "Colorado Springs",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "CO",
-    "continent": "North America",
-    "subregion": "Colorado",
-    "lat": 38.87,
-    "lng": -104.76,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Colorado, United States",
-    "population": 643336
   },
   {
     "id": "city:sm_1156181533",
@@ -33402,20 +32436,6 @@
     "flag_emoji": "🇵🇰",
     "description": "City in Sindh, Pakistan",
     "population": 641894
-  },
-  {
-    "id": "city:sm_1840020174",
-    "name": "Provo",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "UT",
-    "continent": "North America",
-    "subregion": "Utah",
-    "lat": 40.25,
-    "lng": -111.65,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Utah, United States",
-    "population": 641732
   },
   {
     "id": "city:sm_1156609451",
@@ -33614,20 +32634,6 @@
     "population": 630932
   },
   {
-    "id": "city:sm_1840020135",
-    "name": "Ogden",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "UT",
-    "continent": "North America",
-    "subregion": "Utah",
-    "lat": 41.23,
-    "lng": -111.97,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Utah, United States",
-    "population": 630643
-  },
-  {
     "id": "city:sm_1156587033",
     "name": "Qingzhen",
     "category": "city",
@@ -33682,20 +32688,6 @@
     "flag_emoji": "🇦🇷",
     "description": "City in Salta, Argentina",
     "population": 627704
-  },
-  {
-    "id": "city:sm_1840014486",
-    "name": "Knoxville",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "TN",
-    "continent": "North America",
-    "subregion": "Tennessee",
-    "lat": 35.97,
-    "lng": -83.95,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Tennessee, United States",
-    "population": 627090
   },
   {
     "id": "city:sm_1860894033",
@@ -33766,20 +32758,6 @@
     "flag_emoji": "🇿🇲",
     "description": "City in Copperbelt, Zambia",
     "population": 625000
-  },
-  {
-    "id": "city:sm_1356972351",
-    "name": "Mangalore",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-KA",
-    "continent": "Asia",
-    "subregion": "Karnātaka",
-    "lat": 12.87,
-    "lng": 74.84,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Karnātaka, India",
-    "population": 623841
   },
   {
     "id": "city:sm_1156353465",
@@ -33878,20 +32856,6 @@
     "flag_emoji": "🇮🇳",
     "description": "City in Uttarākhand, India",
     "population": 622506
-  },
-  {
-    "id": "city:sm_1840002928",
-    "name": "Grand Rapids",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "MI",
-    "continent": "North America",
-    "subregion": "Michigan",
-    "lat": 42.96,
-    "lng": -85.66,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Michigan, United States",
-    "population": 622168
   },
   {
     "id": "city:sm_1818255319",
@@ -34202,20 +33166,6 @@
     "population": 612162
   },
   {
-    "id": "city:sm_1840014730",
-    "name": "Columbia",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "SC",
-    "continent": "North America",
-    "subregion": "South Carolina",
-    "lat": 34.04,
-    "lng": -80.9,
-    "flag_emoji": "🇺🇸",
-    "description": "City in South Carolina, United States",
-    "population": 610536
-  },
-  {
     "id": "city:sm_1156996913",
     "name": "Zhangshu",
     "category": "city",
@@ -34228,20 +33178,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Jiangxi, China",
     "population": 610424
-  },
-  {
-    "id": "city:sm_1356010401",
-    "name": "Calicut",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-KL",
-    "continent": "Asia",
-    "subregion": "Kerala",
-    "lat": 11.25,
-    "lng": 75.78,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Kerala, India",
-    "population": 609224
   },
   {
     "id": "city:sm_1276004611",
@@ -34312,20 +33248,6 @@
     "flag_emoji": "🇰🇷",
     "description": "City in Gyeonggi, South Korea",
     "population": 607435
-  },
-  {
-    "id": "city:sm_1840000417",
-    "name": "Albany",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NY",
-    "continent": "North America",
-    "subregion": "New York",
-    "lat": 42.67,
-    "lng": -73.8,
-    "flag_emoji": "🇺🇸",
-    "description": "City in New York, United States",
-    "population": 607238
   },
   {
     "id": "city:sm_1634097551",
@@ -34494,20 +33416,6 @@
     "flag_emoji": "🇮🇱",
     "description": "City in Haifa, Israel",
     "population": 600000
-  },
-  {
-    "id": "city:sm_1356033724",
-    "name": "Tumkūr",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-KA",
-    "continent": "Asia",
-    "subregion": "Karnātaka",
-    "lat": 13.34,
-    "lng": 77.1,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Karnātaka, India",
-    "population": 599078
   },
   {
     "id": "city:sm_1024666275",
@@ -34958,20 +33866,6 @@
     "population": 578600
   },
   {
-    "id": "city:sm_1356970407",
-    "name": "Dehra Dūn",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-UT",
-    "continent": "Asia",
-    "subregion": "Uttarākhand",
-    "lat": 30.32,
-    "lng": 78.03,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Uttarākhand, India",
-    "population": 578420
-  },
-  {
     "id": "city:sm_1156656582",
     "name": "Dingzhou",
     "category": "city",
@@ -35196,20 +34090,6 @@
     "population": 570674
   },
   {
-    "id": "city:sm_1840007069",
-    "name": "Des Moines",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "IA",
-    "continent": "North America",
-    "subregion": "Iowa",
-    "lat": 41.57,
-    "lng": -93.61,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Iowa, United States",
-    "population": 570091
-  },
-  {
     "id": "city:sm_1484750897",
     "name": "Tonalá",
     "category": "city",
@@ -35336,20 +34216,6 @@
     "population": 567443
   },
   {
-    "id": "city:sm_1840004850",
-    "name": "New Haven",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "CT",
-    "continent": "North America",
-    "subregion": "Connecticut",
-    "lat": 41.31,
-    "lng": -72.92,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Connecticut, United States",
-    "population": 567250
-  },
-  {
     "id": "city:sm_1498011437",
     "name": "Chisinau",
     "category": "city",
@@ -35362,20 +34228,6 @@
     "flag_emoji": "🇲🇩",
     "description": "City in Chişinău, Moldova",
     "population": 567038
-  },
-  {
-    "id": "city:sm_1840019148",
-    "name": "Bakersfield",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "CA",
-    "continent": "North America",
-    "subregion": "California",
-    "lat": 35.35,
-    "lng": -119.04,
-    "flag_emoji": "🇺🇸",
-    "description": "City in California, United States",
-    "population": 566351
   },
   {
     "id": "city:sm_1056168623",
@@ -35561,7 +34413,7 @@
   },
   {
     "id": "city:sm_1840015094",
-    "name": "Palm Bay",
+    "name": "Palm Bay, FL",
     "category": "city",
     "country_code": "US",
     "state_code": "FL",
@@ -35586,20 +34438,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Fujian, China",
     "population": 553132
-  },
-  {
-    "id": "city:sm_1356096816",
-    "name": "Raurkela",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-OR",
-    "continent": "Asia",
-    "subregion": "Odisha",
-    "lat": 22.25,
-    "lng": 84.88,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Odisha, India",
-    "population": 552970
   },
   {
     "id": "city:sm_1050547831",
@@ -36106,20 +34944,6 @@
     "population": 537800
   },
   {
-    "id": "city:sm_1840000791",
-    "name": "Akron",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "OH",
-    "continent": "North America",
-    "subregion": "Ohio",
-    "lat": 41.08,
-    "lng": -81.52,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Ohio, United States",
-    "population": 537241
-  },
-  {
     "id": "city:sm_1156933354",
     "name": "Licheng",
     "category": "city",
@@ -36202,34 +35026,6 @@
     "flag_emoji": "🇰🇷",
     "description": "City in Gyeongnam, South Korea",
     "population": 534124
-  },
-  {
-    "id": "city:sm_1356091187",
-    "name": "Gulbarga",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-KA",
-    "continent": "Asia",
-    "subregion": "Karnātaka",
-    "lat": 17.33,
-    "lng": 76.83,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Karnātaka, India",
-    "population": 533587
-  },
-  {
-    "id": "city:sm_1840018905",
-    "name": "Concord",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "CA",
-    "continent": "North America",
-    "subregion": "California",
-    "lat": 37.97,
-    "lng": -122.0,
-    "flag_emoji": "🇺🇸",
-    "description": "City in California, United States",
-    "population": 531305
   },
   {
     "id": "city:sm_1156013872",
@@ -36750,20 +35546,6 @@
     "population": 519047
   },
   {
-    "id": "city:sm_1840001686",
-    "name": "Wichita",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "KS",
-    "continent": "North America",
-    "subregion": "Kansas",
-    "lat": 37.69,
-    "lng": -97.34,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Kansas, United States",
-    "population": 519036
-  },
-  {
     "id": "city:sm_1392506125",
     "name": "Utsunomiya",
     "category": "city",
@@ -36790,20 +35572,6 @@
     "flag_emoji": "🇬🇧",
     "description": "City in Sheffield, United Kingdom",
     "population": 518090
-  },
-  {
-    "id": "city:sm_1356592607",
-    "name": "Chandrapur",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-MH",
-    "continent": "Asia",
-    "subregion": "Mahārāshtra",
-    "lat": 19.95,
-    "lng": 79.3,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Mahārāshtra, India",
-    "population": 518000
   },
   {
     "id": "city:sm_1076045591",
@@ -36960,20 +35728,6 @@
     "population": 512498
   },
   {
-    "id": "city:sm_1840020566",
-    "name": "Mesa",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "AZ",
-    "continent": "North America",
-    "subregion": "Arizona",
-    "lat": 33.4,
-    "lng": -111.72,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Arizona, United States",
-    "population": 511764
-  },
-  {
     "id": "city:sm_1368336235",
     "name": "Al ‘Amārah",
     "category": "city",
@@ -37000,20 +35754,6 @@
     "flag_emoji": "🇭🇹",
     "description": "City in Ouest, Haiti",
     "population": 511345
-  },
-  {
-    "id": "city:sm_1840001288",
-    "name": "Harrisburg",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "PA",
-    "continent": "North America",
-    "subregion": "Pennsylvania",
-    "lat": 40.28,
-    "lng": -76.88,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Pennsylvania, United States",
-    "population": 510827
   },
   {
     "id": "city:sm_1156653230",
@@ -37310,20 +36050,6 @@
     "population": 500000
   },
   {
-    "id": "city:sm_1356751023",
-    "name": "Tuticorin",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-TN",
-    "continent": "Asia",
-    "subregion": "Tamil Nādu",
-    "lat": 8.78,
-    "lng": 78.13,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Tamil Nādu, India",
-    "population": 500000
-  },
-  {
     "id": "city:sm_1566322425",
     "name": "Asaba",
     "category": "city",
@@ -37478,20 +36204,6 @@
     "population": 496696
   },
   {
-    "id": "city:sm_1840000434",
-    "name": "Worcester",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "MA",
-    "continent": "North America",
-    "subregion": "Massachusetts",
-    "lat": 42.27,
-    "lng": -71.81,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Massachusetts, United States",
-    "population": 496386
-  },
-  {
     "id": "city:sm_1156571332",
     "name": "Chengjiao",
     "category": "city",
@@ -37534,22 +36246,8 @@
     "population": 494412
   },
   {
-    "id": "city:sm_1840000572",
-    "name": "Toledo",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "OH",
-    "continent": "North America",
-    "subregion": "Ohio",
-    "lat": 41.66,
-    "lng": -83.58,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Ohio, United States",
-    "population": 494010
-  },
-  {
     "id": "city:sm_1840015119",
-    "name": "Port St. Lucie",
+    "name": "Port St. Lucie, FL",
     "category": "city",
     "country_code": "US",
     "state_code": "FL",
@@ -37759,7 +36457,7 @@
   },
   {
     "id": "city:sm_1840057464",
-    "name": "Brookhaven",
+    "name": "Brookhaven, NY",
     "category": "city",
     "country_code": "US",
     "state_code": "NY",
@@ -37784,20 +36482,6 @@
     "flag_emoji": "🇷🇺",
     "description": "City in Kaliningradskaya Oblast’, Russia",
     "population": 488690
-  },
-  {
-    "id": "city:sm_1356390535",
-    "name": "Belgaum",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-KA",
-    "continent": "Asia",
-    "subregion": "Karnātaka",
-    "lat": 15.86,
-    "lng": 74.5,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Karnātaka, India",
-    "population": 488157
   },
   {
     "id": "city:sm_1643492830",
@@ -38416,22 +37100,8 @@
     "population": 471323
   },
   {
-    "id": "city:sm_1840002915",
-    "name": "Madison",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "WI",
-    "continent": "North America",
-    "subregion": "Wisconsin",
-    "lat": 43.08,
-    "lng": -89.39,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Wisconsin, United States",
-    "population": 470689
-  },
-  {
     "id": "city:sm_1840015109",
-    "name": "Kissimmee",
+    "name": "Kissimmee, FL",
     "category": "city",
     "country_code": "US",
     "state_code": "FL",
@@ -38514,20 +37184,6 @@
     "population": 467410
   },
   {
-    "id": "city:sm_1840020121",
-    "name": "Reno",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NV",
-    "continent": "North America",
-    "subregion": "Nevada",
-    "lat": 39.55,
-    "lng": -119.85,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Nevada, United States",
-    "population": 466706
-  },
-  {
     "id": "city:sm_1360696757",
     "name": "Kupang",
     "category": "city",
@@ -38554,20 +37210,6 @@
     "flag_emoji": "🇷🇺",
     "description": "City in Tul’skaya Oblast’, Russia",
     "population": 466609
-  },
-  {
-    "id": "city:sm_1840015509",
-    "name": "Little Rock",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "AR",
-    "continent": "North America",
-    "subregion": "Arkansas",
-    "lat": 34.73,
-    "lng": -92.36,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Arkansas, United States",
-    "population": 466334
   },
   {
     "id": "city:sm_1764752197",
@@ -38683,7 +37325,7 @@
   },
   {
     "id": "city:sm_1840019390",
-    "name": "Denton",
+    "name": "Denton, TX",
     "category": "city",
     "country_code": "US",
     "state_code": "TX",
@@ -38764,20 +37406,6 @@
     "flag_emoji": "🇪🇬",
     "description": "City in Qinā, Egypt",
     "population": 462787
-  },
-  {
-    "id": "city:sm_1840021093",
-    "name": "Spokane",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "WA",
-    "continent": "North America",
-    "subregion": "Washington",
-    "lat": 47.67,
-    "lng": -117.43,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Washington, United States",
-    "population": 462286
   },
   {
     "id": "city:sm_1600057911",
@@ -39018,34 +37646,6 @@
     "population": 455555
   },
   {
-    "id": "city:sm_1840020490",
-    "name": "Long Beach",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "CA",
-    "continent": "North America",
-    "subregion": "California",
-    "lat": 33.8,
-    "lng": -118.17,
-    "flag_emoji": "🇺🇸",
-    "description": "City in California, United States",
-    "population": 455548
-  },
-  {
-    "id": "city:sm_1458467506",
-    "name": "Melaka",
-    "category": "city",
-    "country_code": "MY",
-    "state_code": "",
-    "continent": "Asia",
-    "subregion": "Melaka",
-    "lat": 2.19,
-    "lng": 102.25,
-    "flag_emoji": "🇲🇾",
-    "description": "City in Melaka, Malaysia",
-    "population": 455300
-  },
-  {
     "id": "city:sm_1862418619",
     "name": "Barcelona",
     "category": "city",
@@ -39103,7 +37703,7 @@
   },
   {
     "id": "city:sm_1840014227",
-    "name": "Bonita Springs",
+    "name": "Bonita Springs, FL",
     "category": "city",
     "country_code": "US",
     "state_code": "FL",
@@ -39142,20 +37742,6 @@
     "flag_emoji": "🇹🇷",
     "description": "City in Batman, Turkey",
     "population": 452157
-  },
-  {
-    "id": "city:sm_1458441859",
-    "name": "Kota Kinabalu",
-    "category": "city",
-    "country_code": "MY",
-    "state_code": "",
-    "continent": "Asia",
-    "subregion": "Sabah",
-    "lat": 5.97,
-    "lng": 116.07,
-    "flag_emoji": "🇲🇾",
-    "description": "City in Sabah, Malaysia",
-    "population": 452058
   },
   {
     "id": "city:sm_1392003368",
@@ -39268,20 +37854,6 @@
     "flag_emoji": "🇻🇪",
     "description": "City in Miranda, Venezuela",
     "population": 448861
-  },
-  {
-    "id": "city:sm_1840027142",
-    "name": "Boise",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "ID",
-    "continent": "North America",
-    "subregion": "Idaho",
-    "lat": 43.6,
-    "lng": -116.23,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Idaho, United States",
-    "population": 448305
   },
   {
     "id": "city:sm_1364870126",
@@ -39424,20 +37996,6 @@
     "population": 443742
   },
   {
-    "id": "city:sm_1840015324",
-    "name": "Winston-Salem",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NC",
-    "continent": "North America",
-    "subregion": "North Carolina",
-    "lat": 36.1,
-    "lng": -80.26,
-    "flag_emoji": "🇺🇸",
-    "description": "City in North Carolina, United States",
-    "population": 443598
-  },
-  {
     "id": "city:sm_1484264138",
     "name": "San Nicolás de los Garza",
     "category": "city",
@@ -39522,20 +38080,6 @@
     "population": 439728
   },
   {
-    "id": "city:sm_1840020296",
-    "name": "Oakland",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "CA",
-    "continent": "North America",
-    "subregion": "California",
-    "lat": 37.79,
-    "lng": -122.22,
-    "flag_emoji": "🇺🇸",
-    "description": "City in California, United States",
-    "population": 439418
-  },
-  {
     "id": "city:sm_1156631720",
     "name": "Zhongxiang",
     "category": "city",
@@ -39548,34 +38092,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Hubei, China",
     "population": 439394
-  },
-  {
-    "id": "city:sm_1840029462",
-    "name": "Augusta",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "GA",
-    "continent": "North America",
-    "subregion": "Georgia",
-    "lat": 33.36,
-    "lng": -82.07,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Georgia, United States",
-    "population": 439238
-  },
-  {
-    "id": "city:sm_1840000466",
-    "name": "Springfield",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "MA",
-    "continent": "North America",
-    "subregion": "Massachusetts",
-    "lat": 42.12,
-    "lng": -72.54,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Massachusetts, United States",
-    "population": 439199
   },
   {
     "id": "city:sm_1124922301",
@@ -39688,20 +38204,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Shandong, China",
     "population": 435405
-  },
-  {
-    "id": "city:sm_1356445061",
-    "name": "Davangere",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-KA",
-    "continent": "Asia",
-    "subregion": "Karnātaka",
-    "lat": 14.47,
-    "lng": 75.92,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Karnātaka, India",
-    "population": 435125
   },
   {
     "id": "city:sm_1156949639",
@@ -40222,20 +38724,6 @@
     "population": 421075
   },
   {
-    "id": "city:sm_1840013364",
-    "name": "Durham",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NC",
-    "continent": "North America",
-    "subregion": "North Carolina",
-    "lat": 35.98,
-    "lng": -78.9,
-    "flag_emoji": "🇺🇸",
-    "description": "City in North Carolina, United States",
-    "population": 420564
-  },
-  {
     "id": "city:sm_1586136399",
     "name": "Rahimyar Khan",
     "category": "city",
@@ -40376,20 +38864,6 @@
     "population": 418608
   },
   {
-    "id": "city:sm_1840015005",
-    "name": "Pensacola",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "FL",
-    "continent": "North America",
-    "subregion": "Florida",
-    "lat": 30.44,
-    "lng": -87.19,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Florida, United States",
-    "population": 418489
-  },
-  {
     "id": "city:sm_1076843988",
     "name": "Petrolina",
     "category": "city",
@@ -40514,20 +38988,6 @@
     "flag_emoji": "🇱🇾",
     "description": "City in Al Wāḩāt, Libya",
     "population": 416000
-  },
-  {
-    "id": "city:sm_1840014569",
-    "name": "Chattanooga",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "TN",
-    "continent": "North America",
-    "subregion": "Tennessee",
-    "lat": 35.07,
-    "lng": -85.25,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Tennessee, United States",
-    "population": 415927
   },
   {
     "id": "city:sm_1392003304",
@@ -40782,20 +39242,6 @@
     "population": 410475
   },
   {
-    "id": "city:sm_1356209152",
-    "name": "Bellary",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-KA",
-    "continent": "Asia",
-    "subregion": "Karnātaka",
-    "lat": 15.14,
-    "lng": 76.92,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Karnātaka, India",
-    "population": 410445
-  },
-  {
     "id": "city:sm_1818038230",
     "name": "Samannūd",
     "category": "city",
@@ -40811,7 +39257,7 @@
   },
   {
     "id": "city:sm_1840021517",
-    "name": "Stockton",
+    "name": "Stockton, CA",
     "category": "city",
     "country_code": "US",
     "state_code": "CA",
@@ -40894,34 +39340,6 @@
     "population": 408487
   },
   {
-    "id": "city:sm_1840013368",
-    "name": "Fayetteville",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "AR",
-    "continent": "North America",
-    "subregion": "Arkansas",
-    "lat": 36.07,
-    "lng": -94.17,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Arkansas, United States",
-    "population": 408133
-  },
-  {
-    "id": "city:sm_1840003718",
-    "name": "Lancaster",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "PA",
-    "continent": "North America",
-    "subregion": "Pennsylvania",
-    "lat": 40.04,
-    "lng": -76.3,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Pennsylvania, United States",
-    "population": 407719
-  },
-  {
     "id": "city:sm_1156571429",
     "name": "Wanyuan",
     "category": "city",
@@ -40947,20 +39365,6 @@
     "lng": 38.58,
     "flag_emoji": "🇪🇹",
     "description": "City in Oromīya, Ethiopia",
-    "population": 407000
-  },
-  {
-    "id": "city:sm_1704497901",
-    "name": "Nha Trang",
-    "category": "city",
-    "country_code": "VN",
-    "state_code": "",
-    "continent": "Asia",
-    "subregion": "Khánh Hòa",
-    "lat": 12.24,
-    "lng": 109.19,
-    "flag_emoji": "🇻🇳",
-    "description": "City in Khánh Hòa, Vietnam",
     "population": 407000
   },
   {
@@ -41118,20 +39522,6 @@
     "population": 402678
   },
   {
-    "id": "city:sm_1840013501",
-    "name": "Greenville",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "SC",
-    "continent": "North America",
-    "subregion": "South Carolina",
-    "lat": 34.84,
-    "lng": -82.36,
-    "flag_emoji": "🇺🇸",
-    "description": "City in South Carolina, United States",
-    "population": 402612
-  },
-  {
     "id": "city:sm_1156960624",
     "name": "Baishan",
     "category": "city",
@@ -41144,20 +39534,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Jilin, China",
     "population": 402600
-  },
-  {
-    "id": "city:sm_1840000378",
-    "name": "Syracuse",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NY",
-    "continent": "North America",
-    "subregion": "New York",
-    "lat": 43.04,
-    "lng": -76.14,
-    "flag_emoji": "🇺🇸",
-    "description": "City in New York, United States",
-    "population": 402509
   },
   {
     "id": "city:sm_1792893915",
@@ -41426,20 +39802,6 @@
     "population": 397957
   },
   {
-    "id": "city:sm_1840019422",
-    "name": "Arlington",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "TX",
-    "continent": "North America",
-    "subregion": "Texas",
-    "lat": 32.7,
-    "lng": -97.12,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Texas, United States",
-    "population": 397742
-  },
-  {
     "id": "city:sm_1180518247",
     "name": "Kikwit",
     "category": "city",
@@ -41466,20 +39828,6 @@
     "flag_emoji": "🇯🇵",
     "description": "City in Miyazaki, Japan",
     "population": 397476
-  },
-  {
-    "id": "city:sm_1356304110",
-    "name": "Quilon",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-KL",
-    "continent": "Asia",
-    "subregion": "Kerala",
-    "lat": 8.89,
-    "lng": 76.59,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Kerala, India",
-    "population": 397419
   },
   {
     "id": "city:sm_1356160605",
@@ -41620,20 +39968,6 @@
     "flag_emoji": "🇲🇬",
     "description": "City in Mahajanga, Madagascar",
     "population": 394561
-  },
-  {
-    "id": "city:sm_1840018794",
-    "name": "Aurora",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "CO",
-    "continent": "North America",
-    "subregion": "Colorado",
-    "lat": 39.71,
-    "lng": -104.72,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Colorado, United States",
-    "population": 394432
   },
   {
     "id": "city:sm_1070966777",
@@ -42630,34 +40964,6 @@
     "population": 376000
   },
   {
-    "id": "city:sm_1356224695",
-    "name": "Dhūlia",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-MH",
-    "continent": "Asia",
-    "subregion": "Mahārāshtra",
-    "lat": 20.9,
-    "lng": 74.78,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Mahārāshtra, India",
-    "population": 375559
-  },
-  {
-    "id": "city:sm_1840001383",
-    "name": "Trenton",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NJ",
-    "continent": "North America",
-    "subregion": "New Jersey",
-    "lat": 40.22,
-    "lng": -74.76,
-    "flag_emoji": "🇺🇸",
-    "description": "City in New Jersey, United States",
-    "population": 375343
-  },
-  {
     "id": "city:sm_1076942224",
     "name": "Itaquaquecetuba",
     "category": "city",
@@ -42855,7 +41161,7 @@
   },
   {
     "id": "city:sm_1840020474",
-    "name": "Oxnard",
+    "name": "Oxnard, CA",
     "category": "city",
     "country_code": "US",
     "state_code": "CA",
@@ -42966,20 +41272,6 @@
     "population": 368132
   },
   {
-    "id": "city:sm_1840005061",
-    "name": "Huntsville",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "AL",
-    "continent": "North America",
-    "subregion": "Alabama",
-    "lat": 34.7,
-    "lng": -86.64,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Alabama, United States",
-    "population": 368074
-  },
-  {
     "id": "city:sm_1504000717",
     "name": "Safi",
     "category": "city",
@@ -43037,7 +41329,7 @@
   },
   {
     "id": "city:sm_1840019304",
-    "name": "Indio",
+    "name": "Indio, CA",
     "category": "city",
     "country_code": "US",
     "state_code": "CA",
@@ -43121,7 +41413,7 @@
   },
   {
     "id": "city:sm_1840003389",
-    "name": "Scranton",
+    "name": "Scranton, PA",
     "category": "city",
     "country_code": "US",
     "state_code": "PA",
@@ -43415,7 +41707,7 @@
   },
   {
     "id": "city:sm_1840021731",
-    "name": "Victorville",
+    "name": "Victorville, CA",
     "category": "city",
     "country_code": "US",
     "state_code": "CA",
@@ -43482,20 +41774,6 @@
     "flag_emoji": "🇪🇨",
     "description": "City in Azuay, Ecuador",
     "population": 361524
-  },
-  {
-    "id": "city:sm_1826362422",
-    "name": "Caerdydd",
-    "category": "city",
-    "country_code": "GB",
-    "state_code": "",
-    "continent": "Europe",
-    "subregion": "Cardiff",
-    "lat": 51.48,
-    "lng": -3.18,
-    "flag_emoji": "🇬🇧",
-    "description": "City in Cardiff, United Kingdom",
-    "population": 361469
   },
   {
     "id": "city:sm_1076618665",
@@ -43667,7 +41945,7 @@
   },
   {
     "id": "city:sm_1840020287",
-    "name": "Modesto",
+    "name": "Modesto, CA",
     "category": "city",
     "country_code": "US",
     "state_code": "CA",
@@ -43876,20 +42154,6 @@
     "population": 355968
   },
   {
-    "id": "city:sm_1356569354",
-    "name": "Brahmapur",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-OR",
-    "continent": "Asia",
-    "subregion": "Odisha",
-    "lat": 19.32,
-    "lng": 84.78,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Odisha, India",
-    "population": 355823
-  },
-  {
     "id": "city:sm_1076870058",
     "name": "Caucaia",
     "category": "city",
@@ -44086,20 +42350,6 @@
     "population": 351735
   },
   {
-    "id": "city:sm_1764492695",
-    "name": "Phatthaya",
-    "category": "city",
-    "country_code": "TH",
-    "state_code": "",
-    "continent": "Asia",
-    "subregion": "Chon Buri",
-    "lat": 12.95,
-    "lng": 100.89,
-    "flag_emoji": "🇹🇭",
-    "description": "City in Chon Buri, Thailand",
-    "population": 351391
-  },
-  {
     "id": "city:sm_1156900058",
     "name": "Yueqing",
     "category": "city",
@@ -44140,20 +42390,6 @@
     "flag_emoji": "🇾🇪",
     "description": "City in Ibb, Yemen",
     "population": 350864
-  },
-  {
-    "id": "city:sm_1356972679",
-    "name": "Ahmadnagar",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-MH",
-    "continent": "Asia",
-    "subregion": "Mahārāshtra",
-    "lat": 19.08,
-    "lng": 74.73,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Mahārāshtra, India",
-    "population": 350859
   },
   {
     "id": "city:sm_1364802450",
@@ -44308,20 +42544,6 @@
     "flag_emoji": "🇯🇵",
     "description": "City in Tōkyō, Japan",
     "population": 349385
-  },
-  {
-    "id": "city:sm_1840014717",
-    "name": "Myrtle Beach",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "SC",
-    "continent": "North America",
-    "subregion": "South Carolina",
-    "lat": 33.71,
-    "lng": -78.88,
-    "flag_emoji": "🇺🇸",
-    "description": "City in South Carolina, United States",
-    "population": 348669
   },
   {
     "id": "city:sm_1152734289",
@@ -44506,20 +42728,6 @@
     "population": 345000
   },
   {
-    "id": "city:sm_1356360140",
-    "name": "Cuddapah",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-AP",
-    "continent": "Asia",
-    "subregion": "Andhra Pradesh",
-    "lat": 14.47,
-    "lng": 78.82,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Andhra Pradesh, India",
-    "population": 344893
-  },
-  {
     "id": "city:sm_1392891845",
     "name": "Nakano",
     "category": "city",
@@ -44546,20 +42754,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Jiangxi, China",
     "population": 344793
-  },
-  {
-    "id": "city:sm_1840019322",
-    "name": "Anaheim",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "CA",
-    "continent": "North America",
-    "subregion": "California",
-    "lat": 33.84,
-    "lng": -117.86,
-    "flag_emoji": "🇺🇸",
-    "description": "City in California, United States",
-    "population": 344521
   },
   {
     "id": "city:sm_1608247694",
@@ -44730,34 +42924,6 @@
     "population": 342167
   },
   {
-    "id": "city:sm_1840013356",
-    "name": "Greensboro",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NC",
-    "continent": "North America",
-    "subregion": "North Carolina",
-    "lat": 36.1,
-    "lng": -79.83,
-    "flag_emoji": "🇺🇸",
-    "description": "City in North Carolina, United States",
-    "population": 342060
-  },
-  {
-    "id": "city:sm_1840019718",
-    "name": "Corpus Christi",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "TX",
-    "continent": "North America",
-    "subregion": "Texas",
-    "lat": 27.73,
-    "lng": -97.38,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Texas, United States",
-    "population": 341912
-  },
-  {
     "id": "city:sm_1392606124",
     "name": "Koshigaya",
     "category": "city",
@@ -44812,20 +42978,6 @@
     "flag_emoji": "🇵🇭",
     "description": "City in Manila, Philippines",
     "population": 341461
-  },
-  {
-    "id": "city:sm_1356570855",
-    "name": "Alwar",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-RJ",
-    "continent": "Asia",
-    "subregion": "Rājasthān",
-    "lat": 27.57,
-    "lng": 76.62,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Rājasthān, India",
-    "population": 341422
   },
   {
     "id": "city:sm_1566833788",
@@ -44954,20 +43106,6 @@
     "population": 340060
   },
   {
-    "id": "city:sm_1840008261",
-    "name": "Fort Wayne",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "IN",
-    "continent": "North America",
-    "subregion": "Indiana",
-    "lat": 41.09,
-    "lng": -85.14,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Indiana, United States",
-    "population": 339694
-  },
-  {
     "id": "city:sm_1752705818",
     "name": "Malmö",
     "category": "city",
@@ -44997,7 +43135,7 @@
   },
   {
     "id": "city:sm_1840058203",
-    "name": "Islip",
+    "name": "Islip, NY",
     "category": "city",
     "country_code": "US",
     "state_code": "NY",
@@ -45150,20 +43288,6 @@
     "population": 336545
   },
   {
-    "id": "city:sm_1840020151",
-    "name": "Fort Collins",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "CO",
-    "continent": "North America",
-    "subregion": "Colorado",
-    "lat": 40.55,
-    "lng": -105.07,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Colorado, United States",
-    "population": 336364
-  },
-  {
     "id": "city:sm_1392158088",
     "name": "Iwaki",
     "category": "city",
@@ -45207,7 +43331,7 @@
   },
   {
     "id": "city:sm_1840018903",
-    "name": "Antioch",
+    "name": "Antioch, CA",
     "category": "city",
     "country_code": "US",
     "state_code": "CA",
@@ -45290,20 +43414,6 @@
     "population": 333737
   },
   {
-    "id": "city:sm_1840014895",
-    "name": "Jackson",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "MS",
-    "continent": "North America",
-    "subregion": "Mississippi",
-    "lat": 32.32,
-    "lng": -90.21,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Mississippi, United States",
-    "population": 333212
-  },
-  {
     "id": "city:sm_1398371414",
     "name": "Öskemen",
     "category": "city",
@@ -45358,20 +43468,6 @@
     "flag_emoji": "🇻🇪",
     "description": "City in Miranda, Venezuela",
     "population": 332725
-  },
-  {
-    "id": "city:sm_1840020361",
-    "name": "Henderson",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NV",
-    "continent": "North America",
-    "subregion": "Nevada",
-    "lat": 36.01,
-    "lng": -115.04,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Nevada, United States",
-    "population": 332141
   },
   {
     "id": "city:sm_1484610487",
@@ -45752,20 +43848,6 @@
     "population": 328642
   },
   {
-    "id": "city:sm_1840003102",
-    "name": "Lansing",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "MI",
-    "continent": "North America",
-    "subregion": "Michigan",
-    "lat": 42.71,
-    "lng": -84.56,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Michigan, United States",
-    "population": 328527
-  },
-  {
     "id": "city:sm_1156703340",
     "name": "Aral",
     "category": "city",
@@ -45792,20 +43874,6 @@
     "flag_emoji": "🇷🇺",
     "description": "City in Sverdlovskaya Oblast’, Russia",
     "population": 328157
-  },
-  {
-    "id": "city:sm_1356499139",
-    "name": "Bijāpur",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-KA",
-    "continent": "Asia",
-    "subregion": "Karnātaka",
-    "lat": 16.82,
-    "lng": 75.72,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Karnātaka, India",
-    "population": 327427
   },
   {
     "id": "city:sm_1764003327",
@@ -45962,20 +44030,6 @@
     "population": 325248
   },
   {
-    "id": "city:sm_1458462262",
-    "name": "Kuching",
-    "category": "city",
-    "country_code": "MY",
-    "state_code": "",
-    "continent": "Asia",
-    "subregion": "Sarawak",
-    "lat": 1.55,
-    "lng": 110.33,
-    "flag_emoji": "🇲🇾",
-    "description": "City in Sarawak, Malaysia",
-    "population": 325132
-  },
-  {
     "id": "city:sm_1616454014",
     "name": "Bydgoszcz",
     "category": "city",
@@ -46002,20 +44056,6 @@
     "flag_emoji": "🇹🇷",
     "description": "City in Bursa, Turkey",
     "population": 324377
-  },
-  {
-    "id": "city:sm_1840015830",
-    "name": "Savannah",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "GA",
-    "continent": "North America",
-    "subregion": "Georgia",
-    "lat": 32.03,
-    "lng": -81.18,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Georgia, United States",
-    "population": 324227
   },
   {
     "id": "city:sm_1231826873",
@@ -46058,20 +44098,6 @@
     "flag_emoji": "🇰🇪",
     "description": "City in Kiambu, Kenya",
     "population": 323881
-  },
-  {
-    "id": "city:sm_1840015211",
-    "name": "Lexington",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "KY",
-    "continent": "North America",
-    "subregion": "Kentucky",
-    "lat": 38.04,
-    "lng": -84.46,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Kentucky, United States",
-    "population": 323725
   },
   {
     "id": "city:sm_1231468531",
@@ -46128,20 +44154,6 @@
     "flag_emoji": "🇩🇪",
     "description": "City in North Rhine-Westphalia, Germany",
     "population": 322904
-  },
-  {
-    "id": "city:sm_1356016156",
-    "name": "Shimoga",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-KA",
-    "continent": "Asia",
-    "subregion": "Karnātaka",
-    "lat": 13.92,
-    "lng": 75.57,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Karnātaka, India",
-    "population": 322650
   },
   {
     "id": "city:sm_1608186208",
@@ -46522,20 +44534,6 @@
     "population": 318733
   },
   {
-    "id": "city:sm_1840003172",
-    "name": "Ann Arbor",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "MI",
-    "continent": "North America",
-    "subregion": "Michigan",
-    "lat": 42.28,
-    "lng": -83.73,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Michigan, United States",
-    "population": 318688
-  },
-  {
     "id": "city:sm_1792090978",
     "name": "Güngören",
     "category": "city",
@@ -46562,20 +44560,6 @@
     "flag_emoji": "🇳🇬",
     "description": "City in Katsina, Nigeria",
     "population": 318459
-  },
-  {
-    "id": "city:sm_1840000500",
-    "name": "Poughkeepsie",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NY",
-    "continent": "North America",
-    "subregion": "New York",
-    "lat": 41.7,
-    "lng": -73.92,
-    "flag_emoji": "🇺🇸",
-    "description": "City in New York, United States",
-    "population": 318383
   },
   {
     "id": "city:sm_1410103113",
@@ -46690,20 +44674,6 @@
     "population": 316877
   },
   {
-    "id": "city:sm_1840006009",
-    "name": "Mobile",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "AL",
-    "continent": "North America",
-    "subregion": "Alabama",
-    "lat": 30.68,
-    "lng": -88.12,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Alabama, United States",
-    "population": 316714
-  },
-  {
     "id": "city:sm_1608455700",
     "name": "Puerto Princesa",
     "category": "city",
@@ -46772,20 +44742,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Guangdong, China",
     "population": 315820
-  },
-  {
-    "id": "city:sm_1356589298",
-    "name": "Trichūr",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-KL",
-    "continent": "Asia",
-    "subregion": "Kerala",
-    "lat": 10.52,
-    "lng": 76.21,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Kerala, India",
-    "population": 315596
   },
   {
     "id": "city:sm_1380991126",
@@ -46929,7 +44885,7 @@
   },
   {
     "id": "city:sm_1840003563",
-    "name": "Youngstown",
+    "name": "Youngstown, OH",
     "category": "city",
     "country_code": "US",
     "state_code": "OH",
@@ -47041,7 +44997,7 @@
   },
   {
     "id": "city:sm_1840021964",
-    "name": "Santa Ana",
+    "name": "Santa Ana, CA",
     "category": "city",
     "country_code": "US",
     "state_code": "CA",
@@ -47108,20 +45064,6 @@
     "flag_emoji": "🇷🇺",
     "description": "City in Sakha (Yakutiya), Russia",
     "population": 311760
-  },
-  {
-    "id": "city:sm_1840019325",
-    "name": "Irvine",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "CA",
-    "continent": "North America",
-    "subregion": "California",
-    "lat": 33.68,
-    "lng": -117.77,
-    "flag_emoji": "🇺🇸",
-    "description": "City in California, United States",
-    "population": 311690
   },
   {
     "id": "city:sm_1380562508",
@@ -47334,20 +45276,6 @@
     "population": 310240
   },
   {
-    "id": "city:sm_1840002791",
-    "name": "Newark",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NJ",
-    "continent": "North America",
-    "subregion": "New Jersey",
-    "lat": 40.72,
-    "lng": -74.17,
-    "flag_emoji": "🇺🇸",
-    "description": "City in New Jersey, United States",
-    "population": 310178
-  },
-  {
     "id": "city:sm_1484834149",
     "name": "Chalco",
     "category": "city",
@@ -47514,20 +45442,6 @@
     "flag_emoji": "🇰🇵",
     "description": "City in Hwangbuk, North Korea",
     "population": 307764
-  },
-  {
-    "id": "city:sm_1840008940",
-    "name": "St. Paul",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "MN",
-    "continent": "North America",
-    "subregion": "Minnesota",
-    "lat": 44.95,
-    "lng": -93.1,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Minnesota, United States",
-    "population": 307284
   },
   {
     "id": "city:sm_1356632842",
@@ -48007,7 +45921,7 @@
   },
   {
     "id": "city:sm_1840015970",
-    "name": "Winter Haven",
+    "name": "Winter Haven, FL",
     "category": "city",
     "country_code": "US",
     "state_code": "FL",
@@ -48273,7 +46187,7 @@
   },
   {
     "id": "city:sm_1840058379",
-    "name": "Oyster Bay",
+    "name": "Oyster Bay, NY",
     "category": "city",
     "country_code": "US",
     "state_code": "NY",
@@ -48396,20 +46310,6 @@
     "flag_emoji": "🇷🇺",
     "description": "City in Vologodskaya Oblast’, Russia",
     "population": 298160
-  },
-  {
-    "id": "city:sm_1840009357",
-    "name": "Lincoln",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NE",
-    "continent": "North America",
-    "subregion": "Nebraska",
-    "lat": 40.81,
-    "lng": -96.68,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Nebraska, United States",
-    "population": 298056
   },
   {
     "id": "city:sm_1484443585",
@@ -48693,7 +46593,7 @@
   },
   {
     "id": "city:sm_1840002949",
-    "name": "Flint",
+    "name": "Flint, MI",
     "category": "city",
     "country_code": "US",
     "state_code": "MI",
@@ -48718,20 +46618,6 @@
     "flag_emoji": "🇪🇨",
     "description": "City in Guayas, Ecuador",
     "population": 295211
-  },
-  {
-    "id": "city:sm_1840013411",
-    "name": "Asheville",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NC",
-    "continent": "North America",
-    "subregion": "North Carolina",
-    "lat": 35.57,
-    "lng": -82.55,
-    "flag_emoji": "🇺🇸",
-    "description": "City in North Carolina, United States",
-    "population": 295184
   },
   {
     "id": "city:sm_1643797198",
@@ -48888,34 +46774,6 @@
     "population": 294125
   },
   {
-    "id": "city:sm_1840003600",
-    "name": "Jersey City",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NJ",
-    "continent": "North America",
-    "subregion": "New Jersey",
-    "lat": 40.72,
-    "lng": -74.07,
-    "flag_emoji": "🇺🇸",
-    "description": "City in New Jersey, United States",
-    "population": 294078
-  },
-  {
-    "id": "city:sm_1356506584",
-    "name": "Sibsāgar",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-AS",
-    "continent": "Asia",
-    "subregion": "Assam",
-    "lat": 26.98,
-    "lng": 94.63,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Assam, India",
-    "population": 293871
-  },
-  {
     "id": "city:sm_1156910270",
     "name": "Xiaoyi",
     "category": "city",
@@ -49012,34 +46870,6 @@
     "flag_emoji": "🇦🇹",
     "description": "City in Steiermark, Austria",
     "population": 292630
-  },
-  {
-    "id": "city:sm_1840021488",
-    "name": "Santa Rosa",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "CA",
-    "continent": "North America",
-    "subregion": "California",
-    "lat": 38.45,
-    "lng": -122.71,
-    "flag_emoji": "🇺🇸",
-    "description": "City in California, United States",
-    "population": 292251
-  },
-  {
-    "id": "city:sm_1356140914",
-    "name": "Ghāndīnagar",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-GJ",
-    "continent": "Asia",
-    "subregion": "Gujarāt",
-    "lat": 23.22,
-    "lng": 72.65,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Gujarāt, India",
-    "population": 292167
   },
   {
     "id": "city:sm_1032720891",
@@ -49182,20 +47012,6 @@
     "population": 290645
   },
   {
-    "id": "city:sm_1840020662",
-    "name": "Plano",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "TX",
-    "continent": "North America",
-    "subregion": "Texas",
-    "lat": 33.05,
-    "lng": -96.75,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Texas, United States",
-    "population": 290594
-  },
-  {
     "id": "city:sm_1392981957",
     "name": "Morioka",
     "category": "city",
@@ -49211,7 +47027,7 @@
   },
   {
     "id": "city:sm_1840015108",
-    "name": "Lakeland",
+    "name": "Lakeland, FL",
     "category": "city",
     "country_code": "US",
     "state_code": "FL",
@@ -49519,7 +47335,7 @@
   },
   {
     "id": "city:sm_1840000963",
-    "name": "Canton",
+    "name": "Canton, OH",
     "category": "city",
     "country_code": "US",
     "state_code": "OH",
@@ -49658,20 +47474,6 @@
     "population": 285872
   },
   {
-    "id": "city:sm_1356343054",
-    "name": "Bhatinda",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-PB",
-    "continent": "Asia",
-    "subregion": "Punjab",
-    "lat": 30.21,
-    "lng": 74.95,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Punjab, India",
-    "population": 285813
-  },
-  {
     "id": "city:sm_1410672540",
     "name": "Kunp’o",
     "category": "city",
@@ -49684,20 +47486,6 @@
     "flag_emoji": "🇰🇷",
     "description": "City in Gyeonggi, South Korea",
     "population": 285721
-  },
-  {
-    "id": "city:sm_1840015576",
-    "name": "Wilmington",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NC",
-    "continent": "North America",
-    "subregion": "North Carolina",
-    "lat": 34.21,
-    "lng": -77.89,
-    "flag_emoji": "🇺🇸",
-    "description": "City in North Carolina, United States",
-    "population": 285611
   },
   {
     "id": "city:sm_1356730545",
@@ -49938,22 +47726,8 @@
     "population": 283835
   },
   {
-    "id": "city:sm_1840020604",
-    "name": "Lubbock",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "TX",
-    "continent": "North America",
-    "subregion": "Texas",
-    "lat": 33.57,
-    "lng": -101.89,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Texas, United States",
-    "population": 283565
-  },
-  {
     "id": "city:sm_1840001185",
-    "name": "Reading",
+    "name": "Reading, PA",
     "category": "city",
     "country_code": "US",
     "state_code": "PA",
@@ -50106,20 +47880,6 @@
     "population": 281489
   },
   {
-    "id": "city:sm_1840007081",
-    "name": "Davenport",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "IA",
-    "continent": "North America",
-    "subregion": "Iowa",
-    "lat": 41.56,
-    "lng": -90.61,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Iowa, United States",
-    "population": 281044
-  },
-  {
     "id": "city:sm_1364376065",
     "name": "Malārd",
     "category": "city",
@@ -50148,20 +47908,6 @@
     "population": 280695
   },
   {
-    "id": "city:sm_1840021947",
-    "name": "Gilbert",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "AZ",
-    "continent": "North America",
-    "subregion": "Arizona",
-    "lat": 33.31,
-    "lng": -111.75,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Arizona, United States",
-    "population": 280262
-  },
-  {
     "id": "city:sm_1860523678",
     "name": "Bukhara",
     "category": "city",
@@ -50174,20 +47920,6 @@
     "flag_emoji": "🇺🇿",
     "description": "City in Buxoro, Uzbekistan",
     "population": 280187
-  },
-  {
-    "id": "city:sm_1840019309",
-    "name": "Chandler",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "AZ",
-    "continent": "North America",
-    "subregion": "Arizona",
-    "lat": 33.28,
-    "lng": -111.85,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Arizona, United States",
-    "population": 280136
   },
   {
     "id": "city:sm_1566000091",
@@ -50216,20 +47948,6 @@
     "flag_emoji": "🇵🇰",
     "description": "City in Punjab, Pakistan",
     "population": 280000
-  },
-  {
-    "id": "city:sm_1840009241",
-    "name": "South Bend",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "IN",
-    "continent": "North America",
-    "subregion": "Indiana",
-    "lat": 41.68,
-    "lng": -86.27,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Indiana, United States",
-    "population": 279977
   },
   {
     "id": "city:sm_1076343513",
@@ -50428,20 +48146,6 @@
     "population": 278745
   },
   {
-    "id": "city:sm_1840020363",
-    "name": "North Las Vegas",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NV",
-    "continent": "North America",
-    "subregion": "Nevada",
-    "lat": 36.29,
-    "lng": -115.09,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Nevada, United States",
-    "population": 278595
-  },
-  {
     "id": "city:sm_1356644721",
     "name": "Bārāsat",
     "category": "city",
@@ -50597,7 +48301,7 @@
   },
   {
     "id": "city:sm_1840019350",
-    "name": "Chula Vista",
+    "name": "Chula Vista, CA",
     "category": "city",
     "country_code": "US",
     "state_code": "CA",
@@ -50622,20 +48326,6 @@
     "flag_emoji": "🇵🇪",
     "description": "City in Puno, Peru",
     "population": 276110
-  },
-  {
-    "id": "city:sm_1840015768",
-    "name": "Shreveport",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "LA",
-    "continent": "North America",
-    "subregion": "Louisiana",
-    "lat": 32.47,
-    "lng": -93.8,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Louisiana, United States",
-    "population": 276074
   },
   {
     "id": "city:sm_1360035814",
@@ -50720,20 +48410,6 @@
     "flag_emoji": "🇺🇿",
     "description": "City in Qashqadaryo, Uzbekistan",
     "population": 274891
-  },
-  {
-    "id": "city:sm_1356781800",
-    "name": "Saugor",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-MP",
-    "continent": "Asia",
-    "subregion": "Madhya Pradesh",
-    "lat": 23.84,
-    "lng": 78.74,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Madhya Pradesh, India",
-    "population": 274556
   },
   {
     "id": "city:sm_1804347108",
@@ -50946,20 +48622,6 @@
     "population": 272773
   },
   {
-    "id": "city:sm_1056062897",
-    "name": "Gent",
-    "category": "city",
-    "country_code": "BE",
-    "state_code": "",
-    "continent": "Europe",
-    "subregion": "Flanders",
-    "lat": 51.05,
-    "lng": 3.73,
-    "flag_emoji": "🇧🇪",
-    "description": "City in Flanders, Belgium",
-    "population": 272657
-  },
-  {
     "id": "city:sm_1348968301",
     "name": "Székesfehérvár",
     "category": "city",
@@ -50986,20 +48648,6 @@
     "flag_emoji": "🇸🇦",
     "description": "City in Makkah al Mukarramah, Saudi Arabia",
     "population": 272424
-  },
-  {
-    "id": "city:sm_1840020007",
-    "name": "Eugene",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "OR",
-    "continent": "North America",
-    "subregion": "Oregon",
-    "lat": 44.06,
-    "lng": -123.12,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Oregon, United States",
-    "population": 272404
   },
   {
     "id": "city:sm_1364532780",
@@ -51056,20 +48704,6 @@
     "flag_emoji": "🇷🇴",
     "description": "City in Iaşi, Romania",
     "population": 271692
-  },
-  {
-    "id": "city:sm_1840009132",
-    "name": "Rockford",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "IL",
-    "continent": "North America",
-    "subregion": "Illinois",
-    "lat": 42.26,
-    "lng": -89.06,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Illinois, United States",
-    "population": 271411
   },
   {
     "id": "city:sm_1398248334",
@@ -51143,7 +48777,7 @@
   },
   {
     "id": "city:sm_1840021864",
-    "name": "Santa Clarita",
+    "name": "Santa Clarita, CA",
     "category": "city",
     "country_code": "US",
     "state_code": "CA",
@@ -51308,34 +48942,6 @@
     "flag_emoji": "🇦🇷",
     "description": "City in Entre Ríos, Argentina",
     "population": 268889
-  },
-  {
-    "id": "city:sm_1356910418",
-    "name": "Drug",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-CT",
-    "continent": "Asia",
-    "subregion": "Chhattīsgarh",
-    "lat": 21.19,
-    "lng": 81.28,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Chhattīsgarh, India",
-    "population": 268806
-  },
-  {
-    "id": "city:sm_1840021224",
-    "name": "Salem",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "OR",
-    "continent": "North America",
-    "subregion": "Oregon",
-    "lat": 44.92,
-    "lng": -123.02,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Oregon, United States",
-    "population": 268719
   },
   {
     "id": "city:sm_1586802806",
@@ -51843,7 +49449,7 @@
   },
   {
     "id": "city:sm_1840011171",
-    "name": "Round Lake Beach",
+    "name": "Round Lake Beach, IL",
     "category": "city",
     "country_code": "US",
     "state_code": "IL",
@@ -51871,7 +49477,7 @@
   },
   {
     "id": "city:sm_1840020854",
-    "name": "Killeen",
+    "name": "Killeen, TX",
     "category": "city",
     "country_code": "US",
     "state_code": "TX",
@@ -52164,20 +49770,6 @@
     "population": 262791
   },
   {
-    "id": "city:sm_1840015977",
-    "name": "St. Petersburg",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "FL",
-    "continent": "North America",
-    "subregion": "Florida",
-    "lat": 27.79,
-    "lng": -82.67,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Florida, United States",
-    "population": 262732
-  },
-  {
     "id": "city:sm_1032880202",
     "name": "Quilmes",
     "category": "city",
@@ -52332,20 +49924,6 @@
     "population": 260699
   },
   {
-    "id": "city:sm_1840015913",
-    "name": "Tallahassee",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "FL",
-    "continent": "North America",
-    "subregion": "Florida",
-    "lat": 30.46,
-    "lng": -84.25,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Florida, United States",
-    "population": 260687
-  },
-  {
     "id": "city:sm_1156347994",
     "name": "Danjiangkou",
     "category": "city",
@@ -52473,7 +50051,7 @@
   },
   {
     "id": "city:sm_1840018481",
-    "name": "Kennewick",
+    "name": "Kennewick, WA",
     "category": "city",
     "country_code": "US",
     "state_code": "WA",
@@ -52669,7 +50247,7 @@
   },
   {
     "id": "city:sm_1840021002",
-    "name": "Laredo",
+    "name": "Laredo, TX",
     "category": "city",
     "country_code": "US",
     "state_code": "TX",
@@ -52764,20 +50342,6 @@
     "flag_emoji": "🇷🇺",
     "description": "City in Moskva, Russia",
     "population": 256684
-  },
-  {
-    "id": "city:sm_1840019438",
-    "name": "Irving",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "TX",
-    "continent": "North America",
-    "subregion": "Texas",
-    "lat": 32.86,
-    "lng": -96.97,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Texas, United States",
-    "population": 256492
   },
   {
     "id": "city:sm_1356687763",
@@ -52934,20 +50498,6 @@
     "population": 255109
   },
   {
-    "id": "city:sm_1840009373",
-    "name": "Peoria",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "IL",
-    "continent": "North America",
-    "subregion": "Illinois",
-    "lat": 40.75,
-    "lng": -89.62,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Illinois, United States",
-    "population": 255063
-  },
-  {
     "id": "city:sm_1024785067",
     "name": "Moçâmedes",
     "category": "city",
@@ -53002,20 +50552,6 @@
     "flag_emoji": "🇻🇪",
     "description": "City in Aragua, Venezuela",
     "population": 254880
-  },
-  {
-    "id": "city:sm_1840008353",
-    "name": "Montgomery",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "AL",
-    "continent": "North America",
-    "subregion": "Alabama",
-    "lat": 32.35,
-    "lng": -86.27,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Alabama, United States",
-    "population": 254752
   },
   {
     "id": "city:sm_1392795984",
@@ -53298,20 +50834,6 @@
     "population": 252844
   },
   {
-    "id": "city:sm_1840020563",
-    "name": "Glendale",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "AZ",
-    "continent": "North America",
-    "subregion": "Arizona",
-    "lat": 33.58,
-    "lng": -112.23,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Arizona, United States",
-    "population": 252833
-  },
-  {
     "id": "city:sm_1356512084",
     "name": "Nārnaul",
     "category": "city",
@@ -53397,7 +50919,7 @@
   },
   {
     "id": "city:sm_1840003874",
-    "name": "Chesapeake",
+    "name": "Chesapeake, VA",
     "category": "city",
     "country_code": "US",
     "state_code": "VA",
@@ -53436,20 +50958,6 @@
     "flag_emoji": "🇮🇩",
     "description": "City in Jawa Barat, Indonesia",
     "population": 252370
-  },
-  {
-    "id": "city:sm_1356168278",
-    "name": "Bharatpur",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-RJ",
-    "continent": "Asia",
-    "subregion": "Rājasthān",
-    "lat": 27.22,
-    "lng": 77.49,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Rājasthān, India",
-    "population": 252342
   },
   {
     "id": "city:sm_1356619346",
@@ -53844,20 +51352,6 @@
     "population": 250000
   },
   {
-    "id": "city:sm_1356431302",
-    "name": "Gangānagar",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-RJ",
-    "continent": "Asia",
-    "subregion": "Rājasthān",
-    "lat": 29.92,
-    "lng": 73.88,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Rājasthān, India",
-    "population": 249914
-  },
-  {
     "id": "city:sm_1376642268",
     "name": "Rishon LeZion",
     "category": "city",
@@ -53926,20 +51420,6 @@
     "flag_emoji": "🇨🇳",
     "description": "City in Inner Mongolia, China",
     "population": 249472
-  },
-  {
-    "id": "city:sm_1356964110",
-    "name": "Tiruvottiyūr",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-TN",
-    "continent": "Asia",
-    "subregion": "Tamil Nādu",
-    "lat": 13.17,
-    "lng": 80.3,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Tamil Nādu, India",
-    "population": 249446
   },
   {
     "id": "city:sm_1360268553",
@@ -54237,7 +51717,7 @@
   },
   {
     "id": "city:sm_1840020707",
-    "name": "Garland",
+    "name": "Garland, TX",
     "category": "city",
     "country_code": "US",
     "state_code": "TX",
@@ -54460,20 +51940,6 @@
     "population": 244807
   },
   {
-    "id": "city:sm_1840013947",
-    "name": "Gulfport",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "MS",
-    "continent": "North America",
-    "subregion": "Mississippi",
-    "lat": 30.43,
-    "lng": -89.07,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Mississippi, United States",
-    "population": 244766
-  },
-  {
     "id": "city:sm_1076976057",
     "name": "São José de Ribamar",
     "category": "city",
@@ -54489,7 +51955,7 @@
   },
   {
     "id": "city:sm_1840001472",
-    "name": "York",
+    "name": "York, PA",
     "category": "city",
     "country_code": "US",
     "state_code": "PA",
@@ -54542,20 +52008,6 @@
     "flag_emoji": "🇱🇰",
     "description": "City in Western, Sri Lanka",
     "population": 243842
-  },
-  {
-    "id": "city:sm_1840021940",
-    "name": "Scottsdale",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "AZ",
-    "continent": "North America",
-    "subregion": "Arizona",
-    "lat": 33.69,
-    "lng": -111.87,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Arizona, United States",
-    "population": 243821
   },
   {
     "id": "city:sm_1156769646",
@@ -54838,20 +52290,6 @@
     "population": 242172
   },
   {
-    "id": "city:sm_1840015044",
-    "name": "Lafayette",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "LA",
-    "continent": "North America",
-    "subregion": "Louisiana",
-    "lat": 30.21,
-    "lng": -92.03,
-    "flag_emoji": "🇺🇸",
-    "description": "City in Louisiana, United States",
-    "population": 242063
-  },
-  {
     "id": "city:sm_1076922153",
     "name": "Americana",
     "category": "city",
@@ -55034,20 +52472,6 @@
     "population": 241200
   },
   {
-    "id": "city:sm_1356293762",
-    "name": "Alleppey",
-    "category": "city",
-    "country_code": "IN",
-    "state_code": "IN-KL",
-    "continent": "Asia",
-    "subregion": "Kerala",
-    "lat": 9.5,
-    "lng": 76.33,
-    "flag_emoji": "🇮🇳",
-    "description": "City in Kerala, India",
-    "population": 240991
-  },
-  {
     "id": "city:sm_1643493938",
     "name": "Nizhnekamsk",
     "category": "city",
@@ -55090,20 +52514,6 @@
     "population": 240727
   },
   {
-    "id": "city:sm_1840002984",
-    "name": "Nashua",
-    "category": "city",
-    "country_code": "US",
-    "state_code": "NH",
-    "continent": "North America",
-    "subregion": "New Hampshire",
-    "lat": 42.75,
-    "lng": -71.49,
-    "flag_emoji": "🇺🇸",
-    "description": "City in New Hampshire, United States",
-    "population": 240705
-  },
-  {
     "id": "city:sm_1076042151",
     "name": "Marília",
     "category": "city",
@@ -55133,7 +52543,7 @@
   },
   {
     "id": "city:sm_1840033827",
-    "name": "Enterprise",
+    "name": "Enterprise, NV",
     "category": "city",
     "country_code": "US",
     "state_code": "NV",
@@ -55203,7 +52613,7 @@
   },
   {
     "id": "city:sm_1840014618",
-    "name": "Rock Hill",
+    "name": "Rock Hill, SC",
     "category": "city",
     "country_code": "US",
     "state_code": "SC",
@@ -55609,7 +53019,8 @@
     "lat": 12.2388,
     "lng": 109.1967,
     "flag_emoji": "🇻🇳",
-    "description": "Coastal resort city in southern Vietnam."
+    "description": "Coastal resort city in southern Vietnam.",
+    "population": 407000
   },
   {
     "id": "city:da_lat",
@@ -55648,7 +53059,8 @@
     "lat": 20.2506,
     "lng": 105.9745,
     "flag_emoji": "🇻🇳",
-    "description": "Gateway city to the Trang An and Tam Coc limestone karsts in northern Vietnam."
+    "description": "Gateway city to the Trang An and Tam Coc limestone karsts in northern Vietnam.",
+    "population": 4412264
   },
   {
     "id": "city:sa_pa",
@@ -55687,7 +53099,8 @@
     "lat": 4.5975,
     "lng": 101.0901,
     "flag_emoji": "🇲🇾",
-    "description": "Capital city of Perak state in Malaysia, known for limestone cave temples."
+    "description": "Capital city of Perak state in Malaysia, known for limestone cave temples.",
+    "population": 866772
   },
   {
     "id": "city:kota_kinabalu",
@@ -55700,7 +53113,8 @@
     "lat": 5.9804,
     "lng": 116.0735,
     "flag_emoji": "🇲🇾",
-    "description": "Capital of Sabah state in Malaysian Borneo and gateway to Mount Kinabalu."
+    "description": "Capital of Sabah state in Malaysian Borneo and gateway to Mount Kinabalu.",
+    "population": 452058
   },
   {
     "id": "city:kuching",
@@ -55713,6 +53127,21 @@
     "lat": 1.5533,
     "lng": 110.3592,
     "flag_emoji": "🇲🇾",
-    "description": "Capital of Sarawak state on the Sarawak River in Malaysian Borneo."
+    "description": "Capital of Sarawak state on the Sarawak River in Malaysian Borneo.",
+    "population": 325132
+  },
+  {
+    "id": "city:east_palo_alto_ca",
+    "name": "East Palo Alto, CA",
+    "category": "city",
+    "country_code": "US",
+    "state_code": "CA",
+    "continent": "North America",
+    "subregion": "California",
+    "lat": 37.4688,
+    "lng": -122.1411,
+    "flag_emoji": "🇺🇸",
+    "description": "City in California (CA), USA",
+    "population": 30000
   }
 ]

@@ -979,6 +979,138 @@ class TestPlacesTrackerSuite(unittest.TestCase):
                 self.assertIsInstance(payload, dict)
             self.assertTrue(os.path.exists(dashboard_out))
 
+    def test_13_eval_zero_catalog_and_extended_city_duplicates_and_variant_status_migration(self):
+        """Eval: Verifies zero 'City' vs 'City, ST' duplicates across catalog + extended cities, and preserves visited/want status across variants."""
+        # 1. Static catalog must have zero duplicate (country, state, base_name) cities and consistent 'City, ST' US city names
+        cities_path = os.path.join(ROOT_DIR, "data", "catalog", "cities.json")
+        aliases_path = os.path.join(ROOT_DIR, "data", "catalog", "aliases.json")
+        app_js_path = os.path.join(ROOT_DIR, "cloudflare", "src", "ui", "app.js")
+        with open(cities_path, "r", encoding="utf-8") as f:
+            cities = json.load(f)
+        with open(aliases_path, "r", encoding="utf-8") as f:
+            aliases = json.load(f)
+        with open(app_js_path, "r", encoding="utf-8") as f:
+            app_js = f.read()
+
+        import unicodedata
+
+        seen_city_keys = {}
+        for c in cities:
+            cc = c.get("country_code", "").upper()
+            sc = c.get("state_code", "").upper()
+            nm = c["name"].strip()
+            if cc == "US" and len(sc) == 2 and nm != "Washington, D.C.":
+                self.assertRegex(nm, r",\s*[A-Z]{2}$", f"US city '{nm}' ({c['id']}) must end with ', ST'")
+            deacc = "".join(ch for ch in unicodedata.normalize("NFD", nm) if unicodedata.category(ch) != "Mn").lower()
+            base = re.sub(r"\s*\([^)]*\)", "", deacc)
+            base = re.sub(r",\s*[a-z]{2,3}$", "", base).strip()
+            base = re.sub(r"[^a-z0-9]+", " ", base).strip()
+            key = (cc, sc, base)
+            if key in seen_city_keys:
+                prev_c = seen_city_keys[key]
+                if sc:
+                    self.fail(f"Duplicate static city for {key}: {c['id']} ('{nm}') vs {prev_c['id']} ('{prev_c['name']}')")
+                d_sq = (c.get("lat", 0) - prev_c.get("lat", 0)) ** 2 + (c.get("lng", 0) - prev_c.get("lng", 0)) ** 2
+                self.assertGreaterEqual(
+                    d_sq,
+                    0.14,
+                    f"Duplicate nearby static city for {key}: {c['id']} ('{nm}') vs {prev_c['id']} ('{prev_c['name']}')",
+                )
+            seen_city_keys[key] = c
+
+        # 2. Runtime CatalogService.getMergedCatalog must collapse 'Buford' (city:sm_1840013678) into 'Buford, GA' (city:buford)
+        #    and strictly preserve visited > bucket_list > unvisited across variants!
+        cls_only = app_js.split("const app = new PlacesTrackerClient")[0]
+        harness = (
+            """
+            const elements = {};
+            const makeEl = (id) => ({
+              id, value: '', textContent: '', innerHTML: '', style: {}, className: '',
+              classList: { _set: new Set(), add(){}, remove(){}, toggle(){}, contains(){ return false; } },
+              addEventListener() {},
+              getBoundingClientRect() { return { width: 800, height: 460 }; }
+            });
+            globalThis.window = {
+              __PLACE_ALIASES__: """
+            + json.dumps(aliases)
+            + """,
+              location: { hash: '', search: '', pathname: '/', reload() {} },
+              history: { pushState() {}, replaceState() {} },
+              addEventListener() {}
+            };
+            globalThis.document = {
+              getElementById(id) { if (!elements[id]) elements[id] = makeEl(id); return elements[id]; },
+              addEventListener() {}
+            };
+            globalThis.localStorage = { getItem() { return null; }, setItem() {}, removeItem() {} };
+            globalThis.sessionStorage = { getItem() { return null; }, setItem() {}, removeItem() {} };
+            try { Object.defineProperty(globalThis, 'navigator', { value: {}, configurable: true, writable: true }); } catch (_) {}
+            globalThis.requestAnimationFrame = () => {};
+            globalThis.setTimeout = () => 1;
+            globalThis.clearTimeout = () => {};
+            """
+            + self.js_bundle
+            + "\n"
+            + cls_only
+            + """
+            (() => {
+              let state = {
+                places: {
+                  'city:sm_1840013678': { status: 'visited', is_favorite: true },
+                  'city:buford': { status: 'bucket_list', is_favorite: false },
+                  'city:sm_1840014745': { status: 'bucket_list', is_favorite: false }
+                },
+                custom_catalog: [
+                  { id: 'city:sm_1840013678', name: 'Buford', category: 'city', country_code: 'US', state_code: 'GA', lat: 34.12, lng: -83.99 },
+                  { id: 'city:sm_1840014745', name: 'Lawrenceville', category: 'city', country_code: 'US', state_code: 'GA', lat: 33.95, lng: -83.99 }
+                ],
+                activity_log: []
+              };
+              const svc = new CatalogService({
+                loadUserState: async () => state,
+                saveUserState: async (next) => { state = next; }
+              });
+              const merged = svc.getMergedCatalog(state);
+              const bufordMatches = merged.filter(p => p.category === 'city' && p.name.toLowerCase().includes('buford'));
+
+              // Also test frontend mergeExtendedCitiesIntoPlaces with worldcities_compact rows
+              const client = Object.create(PlacesTrackerClient.prototype);
+              client.places = merged.map(p => ({ ...p }));
+              client.mergeExtendedCitiesIntoPlaces(
+                [
+                  [1840013678, 'Buford', 'US', 'GA', 34.12, -83.99, 17997],
+                  [1840099999, 'Testville Oaks', 'US', 'GA', 34.99, -83.55, 2500]
+                ],
+                { 'city:sm_1840013678': 'visited' },
+                {}
+              );
+              const clientBuford = client.places.filter(p => p.category === 'city' && p.name.toLowerCase().includes('buford'));
+              const newTown = client.places.find(p => p.id === 'city:sm_1840099999');
+              const lawrenceville = client.places.find(p => p.id === 'city:lawrenceville');
+
+              const out = JSON.stringify({
+                serverBufordCount: bufordMatches.length,
+                serverBufordName: bufordMatches[0] && bufordMatches[0].name,
+                serverBufordStatus: bufordMatches[0] && bufordMatches[0].status,
+                serverBufordFav: bufordMatches[0] && bufordMatches[0].is_favorite,
+                clientBufordCount: clientBuford.length,
+                lawrencevilleStatus: lawrenceville && lawrenceville.status,
+                newTownName: newTown && newTown.name
+              });
+              if (typeof console !== 'undefined' && console.log) console.log(out);
+              else if (typeof print !== 'undefined') print(out);
+            })();
+            """
+        )
+        res = run_js_eval(harness)
+        self.assertEqual(res["serverBufordCount"], 1, "Must return exactly 1 Buford entry (no Buford + Buford, GA duplicate)")
+        self.assertEqual(res["serverBufordName"], "Buford, GA")
+        self.assertEqual(res["serverBufordStatus"], "visited", "Visited status from variant must win over bucket_list/unvisited")
+        self.assertEqual(res["serverBufordFav"], 1)
+        self.assertEqual(res["clientBufordCount"], 1, "mergeExtendedCitiesIntoPlaces must not create duplicate Buford")
+        self.assertEqual(res["lawrencevilleStatus"], "bucket_list", "Want-to-go status from variant must transfer to canonical entry")
+        self.assertEqual(res["newTownName"], "Testville Oaks, GA", "New extended US towns must format as 'Town, ST'")
+
 
 if __name__ == "__main__":
     unittest.main()

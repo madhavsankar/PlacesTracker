@@ -5768,20 +5768,6 @@
     "description": "Commercial passenger airport serving Fayetteville, North Carolina."
   },
   {
-    "id": "airport:FRD",
-    "iata_code": "FRD",
-    "name": "FRD — Friday Harbor Airport",
-    "category": "airport",
-    "country_code": "US",
-    "state_code": "WA",
-    "continent": "North America",
-    "subregion": "Washington",
-    "lat": 48.5237,
-    "lng": -123.0246,
-    "flag_emoji": "🇺🇸",
-    "description": "Commercial passenger airport serving Friday Harbor, Washington."
-  },
-  {
     "id": "airport:FLL",
     "iata_code": "FLL",
     "name": "FLL — Fort Lauderdale Hollywood International Airport",
@@ -7712,20 +7698,6 @@
     "lng": -73.4681,
     "flag_emoji": "🇺🇸",
     "description": "Commercial passenger airport serving Plattsburgh, New York."
-  },
-  {
-    "id": "airport:DJT",
-    "iata_code": "DJT",
-    "name": "DJT — President Donald J. Trump International Airport (West Palm Beach)",
-    "category": "airport",
-    "country_code": "US",
-    "state_code": "FL",
-    "continent": "North America",
-    "subregion": "Florida",
-    "lat": 26.6832,
-    "lng": -80.0956,
-    "flag_emoji": "🇺🇸",
-    "description": "Commercial passenger airport serving West Palm Beach, Florida."
   },
   {
     "id": "airport:PDK",

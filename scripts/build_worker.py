@@ -103,10 +103,12 @@ export default {
         styles_css = self._read_text(os.path.join(self.ui_dir, "styles.css"))
         client_js = self._read_text(os.path.join(self.ui_dir, "app.js"))
         ne_map_json = json.dumps(self.catalog_loader.load_natural_earth_map(), ensure_ascii=False)
+        aliases_json = json.dumps(self.catalog_loader.load_aliases(), ensure_ascii=False)
 
         assembled_html = (
             template_html.replace("{{STYLES}}", styles_css)
             .replace("{{NATURAL_EARTH_MAP_JSON}}", ne_map_json)
+            .replace("{{PLACE_ALIASES_JSON}}", aliases_json)
             .replace("{{CLIENT_SCRIPT}}", client_js)
         )
         html_literal = json.dumps(assembled_html, ensure_ascii=False)
