@@ -44,7 +44,7 @@ class PlacesTrackerClient {
     this.worldSvgHeight = 400;
     this.viewportRaf = null;
     this.globeRotation = [-20, -20, 0];
-    this.activeStatsCircle = 'countries';
+    this.activeStatsCircle = null;
     this.statsCircleStatusFilter = 'all';
     this.statsCircleSearch = '';
     this.regionalZoomBehavior = null;
@@ -4722,6 +4722,23 @@ class PlacesTrackerClient {
       });
       const data = await res.json();
       if (!res.ok || data.error) {
+        if (data && data.wanderlog_help) {
+          const helperEl = document.getElementById('wanderlog-helper-details');
+          if (helperEl) helperEl.open = true;
+          if (resultsBox) {
+            resultsBox.classList.remove('hidden');
+            resultsBox.innerHTML =
+              '<div class="space-y-2">' +
+              '<div class="text-amber-300 font-semibold leading-relaxed">⚠️ ' +
+              (data.error || 'Could not read this Wanderlog link.') +
+              '</div>' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+              '<button type="button" onclick="app.copyWanderlogPrompt()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-semibold text-[11px] inline-flex items-center gap-1.5"><span>📋</span><span>Copy Prompt for Gemini / ChatGPT / Claude</span></button>' +
+              '</div>' +
+              '</div>';
+          }
+          return;
+        }
         throw new Error(data.error || 'Gemini request failed');
       }
 
@@ -4763,6 +4780,48 @@ class PlacesTrackerClient {
         btn.disabled = false;
         btn.innerHTML = '<span>✨</span><span>Log Places with Gemini</span>';
       }
+    }
+  }
+
+  buildWanderlogHelperPrompt(rawInput = '') {
+    const urlMatch = String(rawInput || '').match(/https?:\/\/(?:www\.)?wanderlog\.com\/[^\s"'<>]+/i);
+    const targetText = urlMatch
+      ? urlMatch[0]
+      : String(rawInput || '').trim() || '<PASTE WANDERLOG LINK OR COPIED ITINERARY TEXT HERE>';
+    return (
+      'Open the Wanderlog itinerary below (or read the pasted itinerary text) and extract every distinct place into a single plain-text line for my travel tracker.\n' +
+      'Rules:\n' +
+      '1. If you cannot access or read the actual itinerary stops from the link, reply ONLY with: "ERROR: Could not read this Wanderlog link. Set link sharing to Public (/view/...), or copy-paste the itinerary text here." Do NOT guess places.\n' +
+      '2. Include ONLY these place types (deduplicated):\n' +
+      '   - Cities / towns with 2-letter US state/Canadian province or country (e.g., "Seattle, WA", "Banff, AB", "Kyoto, Japan")\n' +
+      '   - Official National Park names (e.g., "Mount Rainier National Park", "Zion National Park")\n' +
+      '   - UNESCO World Heritage Sites & major landmarks (e.g., "Golden Gate Bridge", "Space Needle", "Colosseum")\n' +
+      '   - Airports as 3-letter IATA codes prefixed with airport: (e.g., "airport:SFO", "airport:NRT")\n' +
+      '3. Skip restaurants, cafés, hotels, grocery stores, and street addresses (keep the city/park/landmark they belong to instead).\n' +
+      '4. Output ONLY a single plain-text line in this exact format (use "I visited:" if past, or "Bucket list:" if upcoming):\n' +
+      'I visited: City 1, City 2, National Park 1, Landmark 1, airport:XXX\n\n' +
+      'Wanderlog link / text:\n' +
+      targetText
+    );
+  }
+
+  async copyWanderlogPrompt() {
+    const input = document.getElementById('csv-gemini-input');
+    const promptText = this.buildWanderlogHelperPrompt(input ? input.value : '');
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(promptText);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = promptText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      this.showMobileToast('📋 Copied prompt! Paste into Gemini / ChatGPT / Claude, then paste the result back here.');
+    } catch (_) {
+      this.showMobileToast('Select & copy the prompt from the box below.');
     }
   }
 

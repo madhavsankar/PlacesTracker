@@ -477,19 +477,50 @@
       <div class="card rounded-2xl p-4 max-w-2xl mx-auto space-y-3 border border-purple-500/25">
         <div>
           <h2 class="text-sm font-bold text-white flex items-center gap-1.5">✨ Gemini AI Travel Logger</h2>
-          <p class="text-[11px] text-slate-400">Tell Gemini the cities, national parks, UNESCO sites, landmarks, or airports you visited. Gemini will mark them as Been and show every place logged so you can review or remove any item.</p>
+          <p class="text-[11px] text-slate-400">Paste visited places in plain English, a public <strong>Wanderlog</strong> link (<code>wanderlog.com/view/...</code>), or copied itinerary text. Gemini marks them as Been (or Want to Go if you prefix with <em>"Bucket list:"</em>) with 1-tap undo controls.</p>
         </div>
 
-        <textarea id="csv-gemini-input" rows="4" placeholder="e.g. I visited Seattle, Space Needle, Mount Rainier National Park, Portland, Multnomah Falls, and San Francisco Golden Gate Bridge..." class="w-full bg-slate-950 text-white border border-slate-700 rounded-xl p-3 text-xs focus:outline-none focus:border-purple-400"></textarea>
+        <textarea id="csv-gemini-input" rows="4" placeholder="e.g. I visited Seattle, Space Needle, Mount Rainier National Park, airport:SEA — or paste a public https://wanderlog.com/view/... link or copied Wanderlog itinerary text..." class="w-full bg-slate-950 text-white border border-slate-700 rounded-xl p-3 text-xs focus:outline-none focus:border-purple-400"></textarea>
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <span class="text-[11px] text-slate-500">Extracts cities, parks, UNESCO sites, wonders &amp; airports</span>
+          <span class="text-[11px] text-slate-500">Extracts cities, parks, UNESCO sites, wonders, airports &amp; public Wanderlog trips</span>
           <button type="button" id="csv-gemini-btn" onclick="app.askGeminiFromCsvPage()" class="w-full sm:w-auto justify-center px-4 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-emerald-500 hover:opacity-95 active:scale-95 text-slate-950 font-bold text-xs shadow-lg inline-flex items-center gap-1.5 shrink-0">
             <span>✨</span><span>Log Places with Gemini</span>
           </button>
         </div>
 
         <div id="csv-gemini-results-box" class="hidden p-3.5 rounded-xl bg-slate-950/90 border border-purple-500/30 space-y-2.5 text-xs"></div>
+
+        <!-- Collapsible Wanderlog Helper Prompt (for private / JS-rendered Wanderlog links) -->
+        <details id="wanderlog-helper-details" class="rounded-xl border border-amber-500/25 bg-slate-950/75 p-3 text-xs space-y-2">
+          <summary class="cursor-pointer font-semibold text-amber-300 select-none flex items-center justify-between gap-2">
+            <span>🧭 Private or unreadable Wanderlog link? Get a 1-click prompt for Gemini / ChatGPT / Claude</span>
+          </summary>
+          <div class="pt-2 space-y-2 text-[11px] text-slate-300 leading-relaxed border-t border-white/10">
+            <p class="text-slate-400">
+              Private <code>/plan/...</code> or client-rendered Wanderlog links require browser login/JS, so PlacesTracker fails cleanly rather than guessing. Copy this prompt into any web-browsing AI (or paste your Wanderlog itinerary text with it), then paste its 1-line output back above:
+            </p>
+            <pre id="wanderlog-prompt-template" class="p-2.5 rounded-lg bg-slate-900 border border-white/10 text-[10px] text-slate-200 whitespace-pre-wrap font-mono overflow-x-auto select-all">Open the Wanderlog itinerary below (or read the pasted itinerary text) and extract every distinct place into a single plain-text line for my travel tracker.
+Rules:
+1. If you cannot access or read the actual itinerary stops from the link, reply ONLY with: "ERROR: Could not read this Wanderlog link. Set link sharing to Public (/view/...), or copy-paste the itinerary text here." Do NOT guess places.
+2. Include ONLY these place types (deduplicated):
+   - Cities / towns with 2-letter US state/Canadian province or country (e.g., "Seattle, WA", "Banff, AB", "Kyoto, Japan")
+   - Official National Park names (e.g., "Mount Rainier National Park", "Zion National Park")
+   - UNESCO World Heritage Sites &amp; major landmarks (e.g., "Golden Gate Bridge", "Space Needle", "Colosseum")
+   - Airports as 3-letter IATA codes prefixed with airport: (e.g., "airport:SFO", "airport:NRT")
+3. Skip restaurants, cafés, hotels, grocery stores, and street addresses (keep the city/park/landmark they belong to instead).
+4. Output ONLY a single plain-text line in this exact format (use "I visited:" if past, or "Bucket list:" if upcoming):
+I visited: City 1, City 2, National Park 1, Landmark 1, airport:XXX
+
+Wanderlog link / text:
+&lt;PASTE WANDERLOG LINK OR COPIED ITINERARY TEXT HERE&gt;</pre>
+            <div class="flex justify-end">
+              <button type="button" onclick="app.copyWanderlogPrompt()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-semibold text-[11px] inline-flex items-center gap-1.5">
+                <span>📋</span><span>Copy Prompt (Auto-inserts your link)</span>
+              </button>
+            </div>
+          </div>
+        </details>
       </div>
 
       <!-- Recent Updates List for Quick Verification -->

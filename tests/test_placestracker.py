@@ -1333,6 +1333,134 @@ class TestPlacesTrackerSuite(unittest.TestCase):
         self.assertEqual(res["projectId"], "places-demo")
         self.assertEqual(res["userId"], "alice")
 
+    def test_15_eval_stats_default_none_selected_and_wanderlog_clean_handling(self):
+        """Eval: Verifies Statistics page defaults to nothing selected and Wanderlog links parse readable trips or fail cleanly without guessing."""
+        template_path = os.path.join(ROOT_DIR, "cloudflare", "src", "ui", "template.html")
+        app_js_path = os.path.join(ROOT_DIR, "cloudflare", "src", "ui", "app.js")
+        with open(template_path, "r", encoding="utf-8") as f:
+            tpl = f.read()
+        with open(app_js_path, "r", encoding="utf-8") as f:
+            app_js = f.read()
+
+        self.assertIn('id="wanderlog-helper-details"', tpl)
+        self.assertIn("app.copyWanderlogPrompt()", tpl)
+        self.assertIn("this.activeStatsCircle = null;", app_js)
+
+        cls_only = app_js.split("const app = new PlacesTrackerClient")[0]
+        harness = (
+            """
+            const elements = {};
+            const makeEl = (id) => ({
+              id, value: '', textContent: '', innerHTML: '', style: {}, className: '', open: false,
+              classList: {
+                _set: new Set(['hidden']),
+                add(c){ this._set.add(c); },
+                remove(c){ this._set.delete(c); },
+                toggle(c){ if (this._set.has(c)) this._set.delete(c); else this._set.add(c); },
+                contains(c){ return this._set.has(c); }
+              },
+              addEventListener() {},
+              getBoundingClientRect() { return { width: 800, height: 460 }; }
+            });
+            globalThis.window = {
+              location: { hash: '', search: '', pathname: '/', reload() {} },
+              history: { pushState() {}, replaceState() {} },
+              addEventListener() {}
+            };
+            globalThis.document = {
+              getElementById(id) { if (!elements[id]) elements[id] = makeEl(id); return elements[id]; },
+              addEventListener() {}
+            };
+            globalThis.localStorage = { getItem() { return null; }, setItem() {}, removeItem() {} };
+            globalThis.sessionStorage = { getItem() { return null; }, setItem() {}, removeItem() {} };
+            try { Object.defineProperty(globalThis, 'navigator', { value: {}, configurable: true, writable: true }); } catch (_) {}
+            globalThis.requestAnimationFrame = () => {};
+            globalThis.setTimeout = () => 1;
+            globalThis.clearTimeout = () => {};
+
+            globalThis.fetch = async (url) => {
+              const u = String(url);
+              if (u.includes('wanderlog.com/view/readable123')) {
+                const html = '<html><head><meta property="og:title" content="Pacific Northwest Trip" /></head><body>' +
+                  '<script id="__NEXT_DATA__" type="application/json">' +
+                  JSON.stringify({
+                    props: {
+                      stops: [
+                        { placeName: 'Space Needle', city: 'Seattle', state: 'WA', country: 'US' },
+                        { placeName: 'Mount Rainier National Park', state: 'WA', country: 'US' },
+                        { iataCode: 'SEA', name: 'Seattle-Tacoma International Airport', lat: 47.45 }
+                      ]
+                    }
+                  }) +
+                  '</script></body></html>';
+                return { ok: true, status: 200, url: u, text: async () => html };
+              }
+              if (u.includes('wanderlog.com/plan/private999')) {
+                const shellHtml = '<html><head><meta property="og:title" content="Wanderlog: travel planner, vacation & road trip app" /></head>' +
+                  '<body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>';
+                return { ok: true, status: 200, url: u, text: async () => shellHtml };
+              }
+              return { ok: false, status: 404, url: u, text: async () => '' };
+            };
+            """
+            + self.js_bundle
+            + "\n"
+            + cls_only
+            + """
+            (async () => {
+              // 1. Verify PlacesTrackerClient defaults activeStatsCircle to null and keeps detail card hidden
+              const freshClient = new PlacesTrackerClient({});
+              const initialCircle = freshClient.activeStatsCircle;
+              freshClient.places = BASE_CATALOG.map(p => ({ ...p, status: 'unvisited' }));
+              freshClient.renderStatisticsPage();
+              const detailStayHidden = elements['stats-circle-detail'].classList.contains('hidden');
+              const helperPrompt = freshClient.buildWanderlogHelperPrompt('Check out https://wanderlog.com/plan/private999/trip-to-paris-and-tokyo');
+
+              // 2. Verify private/unreadable Wanderlog URL fails cleanly with ZERO guessed places (even though 'paris' and 'tokyo' are in the URL!)
+              let statePrivate = { places: {}, custom_catalog: [], activity_log: [] };
+              const repoPrivate = {
+                loadUserState: async () => statePrivate,
+                saveUserState: async (next) => { statePrivate = next; }
+              };
+              const catPrivate = new CatalogService(repoPrivate);
+              const gemPrivate = new GeminiAgentService({}, catPrivate, repoPrivate);
+              const failRes = await gemPrivate.processPrompt('https://wanderlog.com/plan/private999/trip-to-paris-and-tokyo');
+
+              // 3. Verify readable public Wanderlog URL extracts stops and marks them visited
+              let statePub = { places: {}, custom_catalog: [], activity_log: [] };
+              const repoPub = {
+                loadUserState: async () => statePub,
+                saveUserState: async (next) => { statePub = next; }
+              };
+              const catPub = new CatalogService(repoPub);
+              const gemPub = new GeminiAgentService({}, catPub, repoPub);
+              const okRes = await gemPub.processPrompt('https://wanderlog.com/view/readable123/pnw-adventure');
+
+              const out = JSON.stringify({
+                initialCircle,
+                detailStayHidden,
+                helperHasUrl: helperPrompt.includes('https://wanderlog.com/plan/private999/trip-to-paris-and-tokyo'),
+                failHasError: Boolean(failRes && failRes.error),
+                failWanderlogHelp: Boolean(failRes && failRes.wanderlog_help),
+                failTrackedCount: Object.keys(statePrivate.places).length,
+                okUpdatedIds: (okRes.updated || []).map(u => u.id)
+              });
+              if (typeof console !== 'undefined' && console.log) console.log(out);
+              else if (typeof print !== 'undefined') print(out);
+            })();
+            """
+        )
+        res = run_js_eval(harness)
+        self.assertIsNone(res["initialCircle"], "Statistics page must default to no circle selected (null)")
+        self.assertTrue(res["detailStayHidden"], "#stats-circle-detail must stay hidden when nothing is selected")
+        self.assertTrue(res["helperHasUrl"], "Helper prompt builder must auto-insert the user's Wanderlog link")
+        self.assertTrue(res["failHasError"], "Unreadable Wanderlog link must fail cleanly with an error")
+        self.assertTrue(res["failWanderlogHelp"], "Unreadable Wanderlog link must set wanderlog_help=True")
+        self.assertEqual(res["failTrackedCount"], 0, "Unreadable Wanderlog link must NEVER guess places from URL words")
+        self.assertIn("wonder:space_needle", res["okUpdatedIds"])
+        self.assertIn("np:mount_rainier", res["okUpdatedIds"])
+        self.assertIn("airport:SEA", res["okUpdatedIds"])
+
 
 if __name__ == "__main__":
     unittest.main()

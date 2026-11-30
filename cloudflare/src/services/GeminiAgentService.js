@@ -214,7 +214,8 @@ export class GeminiAgentService {
       "canadian_province",
     ]);
     const leafCatalog = catalog.filter((p) => !parentCats.has(p.category));
-    const clauses = String(promptText).split(/[.;\n]+/);
+    const urlStrippedText = String(promptText || "").replace(/https?:\/\/\S+/gi, " ");
+    const clauses = urlStrippedText.split(/[.;\n]+/);
 
     for (const rawClause of clauses) {
       const cl = rawClause.toLowerCase();
@@ -308,12 +309,247 @@ export class GeminiAgentService {
     };
   }
 
+  _parseWanderlogHtmlForPlaces(html) {
+    if (!html || typeof html !== "string") return "";
+    const extractedChunks = [];
+
+    const decodeEntities = (s) =>
+      String(s || "")
+        .replace(/&amp;/g, "&")
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;|&apos;/g, "'")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const isGenericBoilerplate = (txt) => {
+      const l = txt.toLowerCase();
+      if (!l || l.length < 3) return true;
+      return (
+        /^wanderlog\b/.test(l) &&
+        (l.includes("travel planner") ||
+          l.includes("road trip app") ||
+          l.includes("vacation planner") ||
+          l.includes("plan your next trip"))
+      );
+    };
+
+    // 1. Check OpenGraph / meta title & description (ignoring generic SPA shell defaults)
+    const metaRegex =
+      /<meta\s+[^>]*?(?:property|name)=["'](?:og:title|og:description|twitter:title|twitter:description|description)["'][^>]*?content=["']([^"']+)["'][^>]*?>|<meta\s+[^>]*?content=["']([^"']+)["'][^>]*?(?:property|name)=["'](?:og:title|og:description|twitter:title|twitter:description|description)["'][^>]*?>/gi;
+    let m;
+    while ((m = metaRegex.exec(html)) !== null) {
+      const val = decodeEntities(m[1] || m[2] || "");
+      if (val && !isGenericBoilerplate(val) && !/log in|sign in|sign up/i.test(val)) {
+        extractedChunks.push(val);
+      }
+    }
+
+    // 2. Recursively inspect embedded JSON inside <script> tags for place/stop objects
+    const collectFromJsonNode = (node, outSet, depth = 0) => {
+      if (!node || depth > 14 || outSet.size > 250) return;
+      if (Array.isArray(node)) {
+        for (const item of node) collectFromJsonNode(item, outSet, depth + 1);
+        return;
+      }
+      if (typeof node === "object") {
+        const placeName =
+          node.placeName ||
+          (node.place && (node.place.name || node.place.title)) ||
+          ((node.lat !== undefined ||
+            node.latitude !== undefined ||
+            node.placeId ||
+            node.googlePlaceId ||
+            node.address ||
+            node.formattedAddress) &&
+            (node.name || node.title));
+        if (typeof placeName === "string" && placeName.trim().length >= 2) {
+          const extra = [node.city, node.state, node.country, node.formattedAddress, node.address]
+            .filter((x) => typeof x === "string" && x.trim())
+            .join(", ");
+          outSet.add(extra ? `${placeName.trim()} (${extra})` : placeName.trim());
+        }
+        if (typeof node.iataCode === "string" && /^[A-Z]{3}$/.test(node.iataCode.trim())) {
+          outSet.add(`airport:${node.iataCode.trim()}`);
+        }
+        for (const v of Object.values(node)) {
+          if (v && typeof v === "object") collectFromJsonNode(v, outSet, depth + 1);
+        }
+      }
+    };
+
+    const jsonPlaces = new Set();
+    const scriptRegex = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
+    let sm;
+    while ((sm = scriptRegex.exec(html)) !== null) {
+      const rawScript = (sm[1] || "").trim();
+      if (!rawScript || rawScript.length > 1500000) continue;
+      const jsonCandidates = [];
+      if (rawScript.startsWith("{") || rawScript.startsWith("[")) {
+        jsonCandidates.push(rawScript);
+      } else {
+        const assignMatch = rawScript.match(
+          /(?:__NEXT_DATA__|__INITIAL_STATE__|window\.__\w+__)\s*=\s*(\{[\s\S]*\})\s*;?$/
+        );
+        if (assignMatch && assignMatch[1]) jsonCandidates.push(assignMatch[1]);
+      }
+      for (const jc of jsonCandidates) {
+        try {
+          collectFromJsonNode(JSON.parse(jc), jsonPlaces, 0);
+        } catch (_) {}
+      }
+    }
+    if (jsonPlaces.size > 0) {
+      extractedChunks.push("Itinerary stops: " + Array.from(jsonPlaces).join("; "));
+    }
+
+    // 3. Extract visible SSR text (excluding scripts, styles, SVGs, and generic shell copy)
+    const bodyText = decodeEntities(
+      html
+        .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+        .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+        .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, " ")
+        .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, " ")
+        .replace(/<[^>]+>/g, " ")
+    )
+      .replace(
+        /\b(enable javascript to run this app|you need to enable javascript|wanderlog: travel planner[^.]*|sign in to wanderlog|log in|sign up|get the app)\b/gi,
+        " "
+      )
+      .replace(/\s+/g, " ")
+      .trim();
+
+    if (bodyText.length >= 25 && !isGenericBoilerplate(bodyText)) {
+      extractedChunks.push(bodyText.slice(0, 12000));
+    }
+
+    return extractedChunks.join("\n").trim();
+  }
+
+  async extractWanderlogItinerary(rawUrl, apiKey = "") {
+    const cleanUrl = String(rawUrl || "").trim();
+    const isPrivatePlanUrl = /wanderlog\.com\/plan\//i.test(cleanUrl);
+    let extractedText = "";
+    let fetchStatus = 0;
+
+    try {
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 7000) : null;
+      try {
+        const res = await fetch(cleanUrl, {
+          method: "GET",
+          redirect: "follow",
+          signal: controller ? controller.signal : undefined,
+          headers: {
+            "User-Agent":
+              "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
+            Accept: "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+          },
+        });
+        fetchStatus = res.status;
+        if (res.ok) {
+          const finalUrl = String(res.url || "");
+          if (!/\/login\b|\/signin\b/i.test(finalUrl)) {
+            const html = await res.text();
+            extractedText = this._parseWanderlogHtmlForPlaces(html);
+          }
+        }
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    } catch (_) {
+      // Network or timeout error — fall through to clean check below
+    }
+
+    // Optional URL-context pass for public Wanderlog links if HTML was a thin client-rendered shell
+    if (!extractedText && apiKey && !isPrivatePlanUrl && fetchStatus !== 401 && fetchStatus !== 403 && fetchStatus !== 404) {
+      try {
+        const cleanKey = String(apiKey).trim();
+        const cascade = await GeminiAgentService.resolveModelCascade(cleanKey);
+        const modelName = cascade[0] || "gemini-2.5-flash";
+        const genUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+          modelName
+        )}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+        const urlRes = await fetch(genUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  {
+                    text: `Read the itinerary page at ${cleanUrl} and list ONLY the actual cities, national parks, UNESCO sites, landmarks, and 3-letter airport IATA codes explicitly present in the trip itinerary. NEVER guess or infer places from words in the URL slug itself. If the page requires login, is a blank JavaScript shell, or you cannot read the actual itinerary stops, reply with ONLY the exact token UNREADABLE_WANDERLOG.`,
+                  },
+                ],
+              },
+            ],
+            tools: [{ urlContext: {} }],
+            generationConfig: { temperature: 0.0 },
+          }),
+        });
+        if (urlRes.ok) {
+          const urlData = await urlRes.json();
+          const parts = urlData?.candidates?.[0]?.content?.parts || [];
+          const txt = parts
+            .filter((p) => !p.thought && typeof p.text === "string")
+            .map((p) => p.text)
+            .join("\n")
+            .trim();
+          if (txt && !txt.includes("UNREADABLE_WANDERLOG") && txt.length >= 4) {
+            extractedText = txt;
+          }
+        }
+      } catch (_) {}
+    }
+
+    if (!extractedText) {
+      return {
+        ok: false,
+        error: isPrivatePlanUrl
+          ? "Could not read this private Wanderlog '/plan/' link because it requires your Wanderlog login. Set trip sharing to Public ('/view/...'), paste the copied itinerary text directly, upload a screenshot, or click 'Copy Prompt for Gemini / ChatGPT' below!"
+          : "Could not read itinerary stops from this Wanderlog link (Wanderlog renders many trips dynamically via client-side JavaScript or login cookies). Copy-paste the itinerary text directly, upload a screenshot, or click 'Copy Prompt for Gemini / ChatGPT' below to generate a ready-to-paste list!",
+      };
+    }
+
+    return { ok: true, text: extractedText };
+  }
+
   async processPrompt(prompt, options = {}) {
     const apiKey = this.env.GEMINI_API_KEY;
     const imageBase64 = options.image_base64 || "";
     const imageMimeType = options.image_mime_type || "image/jpeg";
+    const rawPromptStr = String(prompt || "").trim();
+
+    // Detect Wanderlog link(s) and extract verified page content (or fail cleanly without guessing!)
+    const wanderlogMatch = rawPromptStr.match(/https?:\/\/(?:www\.)?wanderlog\.com\/[^\s"'<>]+/i);
+    const wanderlogUrl = wanderlogMatch ? wanderlogMatch[0].replace(/[),.;]+$/, "") : "";
+    let promptForExtraction = rawPromptStr;
+
+    if (wanderlogUrl) {
+      const nonUrlText = rawPromptStr.replace(/https?:\/\/\S+/gi, " ").replace(/\s+/g, " ").trim();
+      const wlResult = await this.extractWanderlogItinerary(wanderlogUrl, apiKey);
+      if (!wlResult.ok) {
+        // Only fail if the user didn't also paste full itinerary text alongside the link
+        if (nonUrlText.length < 25) {
+          return {
+            error: wlResult.error,
+            wanderlog_help: true,
+            wanderlog_url: wanderlogUrl,
+          };
+        }
+        promptForExtraction = nonUrlText;
+      } else {
+        const intentPrefix = /\b(bucket|want\s+to|plan\s+to|upcoming|wishlist)\b/i.test(nonUrlText)
+          ? "Bucket list places from Wanderlog itinerary: "
+          : "Visited places from Wanderlog itinerary: ";
+        promptForExtraction = `${intentPrefix}${nonUrlText ? nonUrlText + "\n" : ""}${wlResult.text}`;
+      }
+    }
+
     const effectivePrompt =
-      prompt ||
+      promptForExtraction ||
       (imageBase64
         ? "Scan this flight ticket, boarding pass, or travel itinerary screenshot. Extract every departure, layover, and arrival 3-letter IATA airport code as visited (e.g. 'airport:SFO') and extract the destination cities, national parks, UNESCO sites, and landmarks."
         : "");
@@ -414,7 +650,7 @@ export class GeminiAgentService {
     if (!parsed) {
       const userState = await this.storageRepo.loadUserState();
       const catalog = this.catalogService.getMergedCatalog(userState);
-      const fb = this.extractLocalFallback(prompt, catalog);
+      const fb = this.extractLocalFallback(promptForExtraction, catalog);
       if (fb.visited.length || fb.bucket_list.length || fb.unvisited.length) {
         parsed = {
           ...fb,
@@ -480,6 +716,15 @@ export class GeminiAgentService {
       } else {
         summaryUpdated.push(item);
       }
+    }
+
+    if (wanderlogUrl && summaryUpdated.length === 0 && alreadyMarkedCount === 0) {
+      return {
+        error:
+          "Read the Wanderlog page metadata, but could not find specific itinerary stops (Wanderlog renders full stop lists client-side in your browser). Copy-paste the itinerary text directly or click 'Copy Prompt for Gemini / ChatGPT' below!",
+        wanderlog_help: true,
+        wanderlog_url: wanderlogUrl,
+      };
     }
 
     const replyText = parsed.reply || "Updated your map!";
