@@ -3191,7 +3191,7 @@ class PlacesTrackerClient {
           isParent: true,
         }));
     }
-    if (circleKey === 'us_states') {
+    if (circleKey === 'us_states' || circleKey === 'us_electoral') {
       return this.places
         .filter((p) => p.category === 'us_state')
         .map((p) => {
@@ -3204,10 +3204,11 @@ class PlacesTrackerClient {
             subText:
               (ev ? '🗳️ ' + ev + ' Electoral Votes · ' : '') + (p.description || 'US State'),
             isParent: true,
+            weightDesc: circleKey === 'us_electoral' ? ev : 0,
           };
         });
     }
-    if (circleKey === 'indian_states') {
+    if (circleKey === 'indian_states' || circleKey === 'india_lok_sabha') {
       return this.places
         .filter((p) => p.category === 'indian_state')
         .map((p) => {
@@ -3221,6 +3222,7 @@ class PlacesTrackerClient {
               (ls ? '🏛️ ' + ls + ' Lok Sabha seat' + (ls === 1 ? '' : 's') + ' · ' : '') +
               (p.description || 'Indian State / UT'),
             isParent: true,
+            weightDesc: circleKey === 'india_lok_sabha' ? ls : 0,
           };
         });
     }
@@ -3279,6 +3281,7 @@ class PlacesTrackerClient {
       const sa = statusOrder[a.status] ?? 2;
       const sb = statusOrder[b.status] ?? 2;
       if (sa !== sb) return sa - sb;
+      if (a.weightDesc || b.weightDesc) return (b.weightDesc || 0) - (a.weightDesc || 0);
       return a.name.localeCompare(b.name);
     });
 
@@ -3383,11 +3386,21 @@ class PlacesTrackerClient {
         ' Total Places Visited';
     }
 
-    const makeDonut = (key, label, vis, tot, colorHex, subBadgeHtml = '') => {
+    const makeDonut = (
+      key,
+      label,
+      vis,
+      tot,
+      colorHex,
+      extraCls = '',
+      subBadgeHtml = '',
+      pctTextOverride = ''
+    ) => {
       const pct = tot > 0 ? Math.min(100, Math.round((vis / tot) * 100)) : 0;
+      const exactRatio = tot > 0 ? Math.min(1, vis / tot) : 0;
       const r = 30;
       const circ = 2 * Math.PI * r;
-      const dash = (pct / 100) * circ;
+      const dash = (pctTextOverride ? exactRatio : pct / 100) * circ;
       const isSelected = this.activeStatsCircle === key;
       const borderCls = isSelected
         ? 'border-emerald-400 bg-emerald-500/10 ring-1 ring-emerald-400/50'
@@ -3397,6 +3410,7 @@ class PlacesTrackerClient {
         key +
         '\')" class="p-3 rounded-2xl border transition flex flex-col items-center justify-between text-center cursor-pointer ' +
         borderCls +
+        (extraCls ? ' ' + extraCls : '') +
         '">' +
         '<div class="text-[11px] font-semibold text-slate-200 truncate w-full mb-1.5">' +
         label +
@@ -3423,14 +3437,12 @@ class PlacesTrackerClient {
         tot +
         '</span>' +
         '<span class="text-[9px] text-slate-400">' +
-        pct +
-        '%</span>' +
+        (pctTextOverride || pct + '%') +
+        '</span>' +
         '</div>' +
         '</div>' +
         (subBadgeHtml
-          ? '<div class="mt-2 pt-1.5 border-t border-white/10 w-full leading-tight">' +
-            subBadgeHtml +
-            '</div>'
+          ? '<div class="mt-1.5 w-full leading-tight">' + subBadgeHtml + '</div>'
           : '') +
         '</button>'
       );
@@ -3439,50 +3451,64 @@ class PlacesTrackerClient {
     const usMajorityDone = totUSElectoral > 0 && visUSElectoral > totUSElectoral / 2;
     const indiaMajorityDone = totIndiaLokSabha > 0 && visIndiaLokSabha > totIndiaLokSabha / 2;
 
-    const usElectoralBadge =
-      '<div class="text-[10px] font-bold ' +
-      (usMajorityDone ? 'text-emerald-300' : 'text-sky-300') +
-      '">🗳️ ' +
-      usElectoralPct +
-      '% Electoral</div>' +
-      '<div class="text-[9px] text-slate-400">' +
-      visUSElectoral +
-      '/' +
-      totUSElectoral +
-      ' votes</div>' +
-      (usMajorityDone
-        ? '<div class="mt-1 inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[9px] font-bold text-emerald-300">🏆 Majority Completed ✓</div>'
-        : '');
+    const usElectoralSub = usMajorityDone
+      ? '<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[9px] font-bold text-emerald-300">🏆 Majority Completed ✓</span>'
+      : '<span class="text-[9px] text-slate-400">270 for majority</span>';
 
-    const indiaLokSabhaBadge =
-      '<div class="text-[10px] font-bold ' +
-      (indiaMajorityDone ? 'text-emerald-300' : 'text-purple-300') +
-      '">🏛️ ' +
-      indiaLokSabhaPct +
-      '% Lok Sabha</div>' +
-      '<div class="text-[9px] text-slate-400">' +
-      visIndiaLokSabha +
-      '/' +
-      totIndiaLokSabha +
-      ' seats</div>' +
-      (indiaMajorityDone
-        ? '<div class="mt-1 inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[9px] font-bold text-emerald-300">🏆 Majority Completed ✓</div>'
-        : '');
+    const indiaLokSabhaSub = indiaMajorityDone
+      ? '<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[9px] font-bold text-emerald-300">🏆 Majority Completed ✓</span>'
+      : '<span class="text-[9px] text-slate-400">272 for majority</span>';
 
+    // Mobile (grid-cols-2): US Electoral & India Lok Sabha sit directly below US States & Indian States;
+    // Desktop (sm:grid-cols-4 via sm:order-*): US Electoral & India Lok Sabha sit in cols 3-4 directly below US States & Indian States!
     donutsEl.innerHTML = [
-      makeDonut('continents', 'Continents', visContinents, 7, '#f59e0b'),
-      makeDonut('countries', 'Countries', visCountries.length, totCountries, this.visitedColor),
-      makeDonut('us_states', 'US States', visUSStates, totUSStates, '#38bdf8', usElectoralBadge),
+      makeDonut('continents', 'Continents', visContinents, 7, '#f59e0b', 'sm:order-1'),
+      makeDonut(
+        'countries',
+        'Countries',
+        visCountries.length,
+        totCountries,
+        this.visitedColor,
+        'sm:order-2'
+      ),
+      makeDonut('us_states', 'US States', visUSStates, totUSStates, '#38bdf8', 'sm:order-3'),
       makeDonut(
         'indian_states',
         'Indian States',
         visIndiaStates,
         totIndiaStates,
         '#a855f7',
-        indiaLokSabhaBadge
+        'sm:order-4'
       ),
-      makeDonut('national_parks', 'National Parks', visNP, totNP, '#10b981'),
-      makeDonut('top25_airports', 'Top 25 Airports', visTop25Airports, 25, '#06b6d4'),
+      makeDonut(
+        'us_electoral',
+        'US Electoral Votes',
+        visUSElectoral,
+        totUSElectoral,
+        usMajorityDone ? '#10b981' : '#0ea5e9',
+        'sm:order-7',
+        usElectoralSub,
+        usElectoralPct + '%'
+      ),
+      makeDonut(
+        'india_lok_sabha',
+        'India Lok Sabha',
+        visIndiaLokSabha,
+        totIndiaLokSabha,
+        indiaMajorityDone ? '#10b981' : '#c084fc',
+        'sm:order-8',
+        indiaLokSabhaSub,
+        indiaLokSabhaPct + '%'
+      ),
+      makeDonut('national_parks', 'National Parks', visNP, totNP, '#10b981', 'sm:order-5'),
+      makeDonut(
+        'top25_airports',
+        'Top 25 Airports',
+        visTop25Airports,
+        25,
+        '#06b6d4',
+        'sm:order-6'
+      ),
     ].join('');
 
     if (detailEl) {
@@ -3494,31 +3520,27 @@ class PlacesTrackerClient {
         const titles = {
           continents: '🌍 Continents (7)',
           countries: '🌍 Countries (195)',
-          us_states:
-            '🇺🇸 US States (' +
-            visUSStates +
-            '/' +
-            totUSStates +
-            ' · ' +
-            usElectoralPct +
-            '% Electoral Votes: ' +
+          us_states: '🇺🇸 US States (' + visUSStates + '/' + totUSStates + ')',
+          indian_states: '🇮🇳 Indian States & UTs (' + visIndiaStates + '/' + totIndiaStates + ')',
+          us_electoral:
+            '🗳️ US Electoral Votes (' +
             visUSElectoral +
             '/' +
             totUSElectoral +
-            (usMajorityDone ? ' · 🏆 Majority Completed' : '') +
-            ')',
-          indian_states:
-            '🇮🇳 Indian States & UTs (' +
-            visIndiaStates +
-            '/' +
-            totIndiaStates +
             ' · ' +
-            indiaLokSabhaPct +
-            '% Lok Sabha: ' +
+            usElectoralPct +
+            '%' +
+            (usMajorityDone ? ' · 🏆 Majority Completed' : ' · 270 to win') +
+            ')',
+          india_lok_sabha:
+            '🏛️ India Lok Sabha Seats (' +
             visIndiaLokSabha +
             '/' +
             totIndiaLokSabha +
-            (indiaMajorityDone ? ' · 🏆 Majority Completed' : '') +
+            ' · ' +
+            indiaLokSabhaPct +
+            '%' +
+            (indiaMajorityDone ? ' · 🏆 Majority Completed' : ' · 272 to win') +
             ')',
           national_parks: '🌲 National Parks (' + totNP + ')',
           top25_airports: '✈️ World Top 25 Airports (by Passenger Traffic)',

@@ -1233,22 +1233,34 @@ class TestPlacesTrackerSuite(unittest.TestCase):
             """
         )
         res = run_js_eval(harness)
-        # CA (54) + GA (16) = 70 / 538 = 13.0% (not majority)
+        # CA (54) + GA (16) = 70 / 538 = 13.0% (separate US Electoral Votes circle below US States)
         self.assertEqual(res["usEv"]["visited"], 70)
         self.assertEqual(res["usEv"]["total"], 538)
         self.assertEqual(res["usEv"]["percent"], 13.0)
         self.assertFalse(res["usEv"]["majority_completed"])
-        self.assertIn("13.0% Electoral", res["donutsHtml"])
-        self.assertIn("70/538 votes", res["donutsHtml"])
+        self.assertIn("selectStatsCircle('us_electoral')", res["donutsHtml"])
+        self.assertIn("US Electoral Votes", res["donutsHtml"])
+        self.assertIn("70/538", res["donutsHtml"])
+        self.assertIn("13.0%", res["donutsHtml"])
+        self.assertLess(
+            res["donutsHtml"].index("selectStatsCircle('us_states')"),
+            res["donutsHtml"].index("selectStatsCircle('us_electoral')"),
+        )
         self.assertNotIn("Majority Completed", res["donutsHtml"])
 
-        # MH (48) + TN (39) = 87 / 543 = 16.0% (not majority)
+        # MH (48) + TN (39) = 87 / 543 = 16.0% (separate India Lok Sabha circle below Indian States)
         self.assertEqual(res["inLs"]["visited"], 87)
         self.assertEqual(res["inLs"]["total"], 543)
         self.assertEqual(res["inLs"]["percent"], 16.0)
         self.assertFalse(res["inLs"]["majority_completed"])
-        self.assertIn("16.0% Lok Sabha", res["donutsHtml"])
-        self.assertIn("87/543 seats", res["donutsHtml"])
+        self.assertIn("selectStatsCircle('india_lok_sabha')", res["donutsHtml"])
+        self.assertIn("India Lok Sabha", res["donutsHtml"])
+        self.assertIn("87/543", res["donutsHtml"])
+        self.assertIn("16.0%", res["donutsHtml"])
+        self.assertLess(
+            res["donutsHtml"].index("selectStatsCircle('indian_states')"),
+            res["donutsHtml"].index("selectStatsCircle('india_lok_sabha')"),
+        )
 
         # Above 50% (>269 EV and >271 Lok Sabha seats) must show Majority Completed badge!
         self.assertTrue(res["usEvMaj"]["majority_completed"])
