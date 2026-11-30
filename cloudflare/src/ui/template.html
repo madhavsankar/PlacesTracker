@@ -294,21 +294,23 @@
         <div id="stats-world-sub" class="text-[11px] text-slate-400 mt-1"></div>
       </div>
 
-      <!-- Geographical Extremes (Northernmost / Easternmost / Southernmost / Westernmost) -->
+      <!-- 1. Travel Statistics Donut Ring Charts -->
+      <div class="card rounded-2xl p-4 space-y-3">
+        <div class="text-center space-y-0.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-300">📊 Travel Statistics</div>
+          <div class="text-[11px] text-slate-400">Tap any circle to view its full list below (Visited · Want to Go · Not Visited)</div>
+        </div>
+        <div id="stats-donuts-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- 2. Geographical Extremes (Northernmost / Easternmost / Southernmost / Westernmost) -->
       <div class="card rounded-2xl p-4 space-y-2.5">
         <div class="text-xs font-bold uppercase tracking-wider text-slate-400 text-center">🧭 Geographical Statistics</div>
         <div id="stats-geo-extremes" class="divide-y divide-white/5 text-xs"></div>
       </div>
 
-      <!-- Donut Ring Charts + Click-to-View Full List -->
-      <div class="card rounded-2xl p-4 space-y-3">
-        <div class="text-center space-y-0.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-300">📊 Travel Statistics</div>
-          <div class="text-[11px] text-slate-400">Tap any circle to view its full list (Visited · Want to Go · Not Visited)</div>
-        </div>
-        <div id="stats-donuts-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
-        <div id="stats-circle-detail" class="hidden pt-3 border-t border-white/10 space-y-2.5"></div>
-      </div>
+      <!-- 3. Country / Selected Circle Full List -->
+      <div id="stats-circle-detail" class="hidden card rounded-2xl p-4 space-y-2.5"></div>
     </div>
 
     <!-- =================================================================== -->

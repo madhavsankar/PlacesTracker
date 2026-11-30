@@ -1255,11 +1255,12 @@ class TestPlacesTrackerSuite(unittest.TestCase):
         self.assertTrue(res["inLsMaj"]["majority_completed"])
         self.assertEqual(res["aboveMajorityHtml"].count("Majority Completed"), 2)
 
-        # Geographical Statistics (#stats-geo-extremes) must appear above the Countries/Travel Statistics donuts (#stats-donuts-grid)
+        # Order on Statistics page: Travel Statistics (#stats-donuts-grid) -> Geographical Statistics (#stats-geo-extremes) -> Country/Circle List (#stats-circle-detail)
         template_path = os.path.join(ROOT_DIR, "cloudflare", "src", "ui", "template.html")
         with open(template_path, "r", encoding="utf-8") as f:
             tpl = f.read()
-        self.assertLess(tpl.index('id="stats-geo-extremes"'), tpl.index('id="stats-donuts-grid"'))
+        self.assertLess(tpl.index('id="stats-donuts-grid"'), tpl.index('id="stats-geo-extremes"'))
+        self.assertLess(tpl.index('id="stats-geo-extremes"'), tpl.index('id="stats-circle-detail"'))
 
     def test_12_eval_storage_repository_service_account_iam_auth(self):
         """Eval: Verifies StorageRepository parses both raw and base64 Service Account JSON and attaches IAM auth headers."""
