@@ -167,11 +167,11 @@
         <div class="bg-emerald-950/60 border-y border-emerald-500/25 px-2.5 py-2 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 min-w-0 flex-1">
             <span class="text-xs text-emerald-400 shrink-0">🎛️</span>
-            <!-- Status Filter for Viewport List (Visited Only default, Want to Go, Unvisited Only, All) -->
+            <!-- Status Filter for Viewport List (Unvisited Only default, Visited Only, Want to Go, All) -->
             <select id="home-status-filter" onchange="app.onHomeSubfilterChange()" class="h-7 max-w-[128px] sm:max-w-none bg-slate-900/95 text-slate-100 border border-white/15 rounded-lg px-2 text-[11px] font-medium focus:outline-none shrink-0">
-              <option value="visited" selected>Visited Only</option>
+              <option value="unvisited" selected>Unvisited Only</option>
+              <option value="visited">Visited Only</option>
               <option value="bucket_list">Want to Go</option>
-              <option value="unvisited">Unvisited Only</option>
               <option value="all">All Places</option>
             </select>
             <span id="viewport-count-label" class="text-[11px] text-slate-400 truncate"></span>

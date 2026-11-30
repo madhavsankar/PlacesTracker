@@ -384,9 +384,9 @@ class TestPlacesTrackerSuite(unittest.TestCase):
         self.assertNotIn("pull-refresh-indicator", template_html)
         self.assertNotIn("setupPullToRefresh", app_js)
 
-        # 2. Home status filter must default to Visited Only
-        self.assertIn('<option value="visited" selected>Visited Only</option>', template_html)
-        self.assertIn("document.getElementById('home-status-filter').value) ||\n      'visited'", app_js)
+        # 2. Home status filter must default to Unvisited Only
+        self.assertIn('<option value="unvisited" selected>Unvisited Only</option>', template_html)
+        self.assertIn("document.getElementById('home-status-filter').value) ||\n      'unvisited'", app_js)
 
         # 3. Top 3-column category bar must show only logos + counts on mobile (hidden sm:inline for text)
         self.assertIn('<span class="hidden sm:inline font-medium text-slate-300 truncate">Cities</span>', template_html)
@@ -906,8 +906,9 @@ class TestPlacesTrackerSuite(unittest.TestCase):
             main_activity_kt = f.read()
 
         # 1. Home Status Filter options & Map Projection Selector wiring
+        self.assertIn('<option value="unvisited" selected>Unvisited Only</option>', template_html)
+        self.assertIn('<option value="visited">Visited Only</option>', template_html)
         self.assertIn('<option value="bucket_list">Want to Go</option>', template_html)
-        self.assertIn('<option value="unvisited">Unvisited Only</option>', template_html)
         self.assertIn('<option value="all">All Places</option>', template_html)
         self.assertIn('onclick="app.toggleSettingsDrawer(false)"', template_html)
         self.assertIn('id="map-proj-select" onchange="app.drawUSVectorMap(true)"', template_html)

@@ -1441,7 +1441,7 @@ class PlacesTrackerClient {
     const statusFilter =
       (document.getElementById('home-status-filter') &&
         document.getElementById('home-status-filter').value) ||
-      'visited';
+      'unvisited';
 
     const matchesCat = (p) => {
       if (cat === 'country') return p.category === 'country';
