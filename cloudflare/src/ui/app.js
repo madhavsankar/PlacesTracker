@@ -4694,13 +4694,46 @@ class PlacesTrackerClient {
     });
   }
 
+  onCsvGeminiFileChange(fileInput) {
+    const file = fileInput && fileInput.files && fileInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result || '');
+      const commaIdx = dataUrl.indexOf(',');
+      this.csvPendingImageBase64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : '';
+      this.csvPendingImageMime = file.type || 'image/jpeg';
+      const pill = document.getElementById('csv-gemini-attachment-pill');
+      const nameEl = document.getElementById('csv-gemini-attachment-name');
+      if (nameEl) nameEl.textContent = file.name || 'screenshot.jpg';
+      if (pill) {
+        pill.classList.remove('hidden');
+        pill.classList.add('flex');
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  clearCsvGeminiAttachment() {
+    this.csvPendingImageBase64 = '';
+    this.csvPendingImageMime = '';
+    const fileInput = document.getElementById('csv-gemini-file');
+    if (fileInput) fileInput.value = '';
+    const pill = document.getElementById('csv-gemini-attachment-pill');
+    if (pill) {
+      pill.classList.add('hidden');
+      pill.classList.remove('flex');
+    }
+  }
+
   async askGeminiFromCsvPage() {
     const input = document.getElementById('csv-gemini-input');
     const btn = document.getElementById('csv-gemini-btn');
     const resultsBox = document.getElementById('csv-gemini-results-box');
     const prompt = ((input && input.value) || '').trim();
-    if (!prompt) {
-      alert('Please enter the places you visited (cities, national parks, landmarks, etc.).');
+    const hasImage = Boolean(this.csvPendingImageBase64);
+    if (!prompt && !hasImage) {
+      alert('Please enter visited places, paste a Wanderlog link/itinerary, or attach a screenshot.');
       return;
     }
 
@@ -4711,14 +4744,23 @@ class PlacesTrackerClient {
     if (resultsBox) {
       resultsBox.classList.remove('hidden');
       resultsBox.innerHTML =
-        '<div class="text-purple-300 font-semibold flex items-center gap-2"><span>✨</span><span>Gemini is extracting places and marking them as Been...</span></div>';
+        '<div class="text-purple-300 font-semibold flex items-center gap-2"><span>✨</span><span>' +
+        (hasImage
+          ? 'Gemini Vision is scanning your screenshot and marking places...'
+          : 'Gemini is extracting places and marking them as Been...') +
+        '</span></div>';
     }
 
     try {
+      const reqPayload = { prompt };
+      if (hasImage) {
+        reqPayload.image_base64 = this.csvPendingImageBase64;
+        reqPayload.image_mime_type = this.csvPendingImageMime || 'image/jpeg';
+      }
       const res = await fetch('/api/gemini', {
         method: 'POST',
         headers: this.getHeaders({ 'Content-Type': 'application/json' }),
-        body: JSON.stringify({ prompt }),
+        body: JSON.stringify(reqPayload),
       });
       const data = await res.json();
       if (!res.ok || data.error) {
@@ -4727,19 +4769,28 @@ class PlacesTrackerClient {
           if (helperEl) helperEl.open = true;
           if (resultsBox) {
             resultsBox.classList.remove('hidden');
+            const safeErr = String(data.error || 'Could not read this Wanderlog link.')
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;');
             resultsBox.innerHTML =
               '<div class="space-y-2">' +
               '<div class="text-amber-300 font-semibold leading-relaxed">⚠️ ' +
-              (data.error || 'Could not read this Wanderlog link.') +
+              safeErr +
               '</div>' +
               '<div class="flex flex-wrap items-center gap-2">' +
               '<button type="button" onclick="app.copyWanderlogPrompt()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-semibold text-[11px] inline-flex items-center gap-1.5"><span>📋</span><span>Copy Prompt for Gemini / ChatGPT / Claude</span></button>' +
+              '<button type="button" onclick="document.getElementById(\'csv-gemini-file\').click()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 font-semibold text-[11px] inline-flex items-center gap-1.5"><span>📸</span><span>Or Upload Trip Screenshot</span></button>' +
               '</div>' +
               '</div>';
           }
           return;
         }
         throw new Error(data.error || 'Gemini request failed');
+      }
+
+      if (hasImage) {
+        this.clearCsvGeminiAttachment();
       }
 
       this.lastGeminiReply = data.reply || '';

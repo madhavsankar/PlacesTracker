@@ -531,8 +531,8 @@ export class GeminiAgentService {
       const nonUrlText = rawPromptStr.replace(/https?:\/\/\S+/gi, " ").replace(/\s+/g, " ").trim();
       const wlResult = await this.extractWanderlogItinerary(wanderlogUrl, apiKey);
       if (!wlResult.ok) {
-        // Only fail if the user didn't also paste full itinerary text alongside the link
-        if (nonUrlText.length < 25) {
+        // Only fail if the user didn't also paste full itinerary text or attach a screenshot alongside the link
+        if (nonUrlText.length < 25 && !imageBase64) {
           return {
             error: wlResult.error,
             wanderlog_help: true,
@@ -718,7 +718,7 @@ export class GeminiAgentService {
       }
     }
 
-    if (wanderlogUrl && summaryUpdated.length === 0 && alreadyMarkedCount === 0) {
+    if (wanderlogUrl && !imageBase64 && summaryUpdated.length === 0 && alreadyMarkedCount === 0) {
       return {
         error:
           "Read the Wanderlog page metadata, but could not find specific itinerary stops (Wanderlog renders full stop lists client-side in your browser). Copy-paste the itinerary text directly or click 'Copy Prompt for Gemini / ChatGPT' below!",
