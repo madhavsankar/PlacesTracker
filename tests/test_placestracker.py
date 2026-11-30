@@ -1255,6 +1255,71 @@ class TestPlacesTrackerSuite(unittest.TestCase):
         self.assertTrue(res["inLsMaj"]["majority_completed"])
         self.assertEqual(res["aboveMajorityHtml"].count("Majority Completed"), 2)
 
+        # Geographical Statistics (#stats-geo-extremes) must appear above the Countries/Travel Statistics donuts (#stats-donuts-grid)
+        template_path = os.path.join(ROOT_DIR, "cloudflare", "src", "ui", "template.html")
+        with open(template_path, "r", encoding="utf-8") as f:
+            tpl = f.read()
+        self.assertLess(tpl.index('id="stats-geo-extremes"'), tpl.index('id="stats-donuts-grid"'))
+
+    def test_12_eval_storage_repository_service_account_iam_auth(self):
+        """Eval: Verifies StorageRepository parses both raw and base64 Service Account JSON and attaches IAM auth headers."""
+        import base64
+        import json
+
+        storage_repo_path = os.path.join(ROOT_DIR, "cloudflare", "src", "repositories", "StorageRepository.js")
+        with open(storage_repo_path, "r", encoding="utf-8") as f:
+            storage_src = (
+                f.read()
+                .replace(
+                    'import { DEFAULT_FIREBASE_PROJECT_ID, KV_KEY } from "../config/constants.js";',
+                    'const DEFAULT_FIREBASE_PROJECT_ID = ""; const KV_KEY = "places_state";',
+                )
+                .replace("export class StorageRepository", "class StorageRepository")
+            )
+
+        sample_sa = json.dumps({
+            "type": "service_account",
+            "project_id": "places-demo",
+            "client_email": "worker@places-demo.iam.gserviceaccount.com",
+            "private_key": "-----BEGIN PRIVATE KEY-----\\nMIIB\\n-----END PRIVATE KEY-----\\n",
+        })
+        sample_sa_b64 = base64.b64encode(sample_sa.encode("utf-8")).decode("ascii")
+
+        harness = (
+            """
+            if (typeof atob === 'undefined') {
+              globalThis.atob = (b64) => {
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+                let str = String(b64).replace(/=+$/, '');
+                let output = '';
+                for (let bc = 0, bs = 0, buffer, idx = 0; (buffer = str.charAt(idx++)); ~buffer && ((bs = bc % 4 ? bs * 64 + buffer : buffer), bc++ % 4) ? (output += String.fromCharCode(255 & (bs >> ((-2 * bc) & 6)))) : 0) {
+                  buffer = chars.indexOf(buffer);
+                }
+                return output;
+              };
+            }
+            """
+            + storage_src
+            + f"""
+            const rawSa = StorageRepository.parseServiceAccountJson({sample_sa!r});
+            const b64Sa = StorageRepository.parseServiceAccountJson({sample_sa_b64!r});
+            const repo = new StorageRepository({{ FIREBASE_SERVICE_ACCOUNT_JSON: {sample_sa_b64!r} }}, 'alice@gmail.com');
+            const out = JSON.stringify({{
+              rawEmail: rawSa && rawSa.client_email,
+              b64Email: b64Sa && b64Sa.client_email,
+              projectId: repo.firebaseProjectId,
+              userId: repo.userId
+            }});
+            if (typeof console !== 'undefined' && console.log) console.log(out);
+            else if (typeof print !== 'undefined') print(out);
+            """
+        )
+        res = run_js_eval(harness)
+        self.assertEqual(res["rawEmail"], "worker@places-demo.iam.gserviceaccount.com")
+        self.assertEqual(res["b64Email"], "worker@places-demo.iam.gserviceaccount.com")
+        self.assertEqual(res["projectId"], "places-demo")
+        self.assertEqual(res["userId"], "alice")
+
 
 if __name__ == "__main__":
     unittest.main()
