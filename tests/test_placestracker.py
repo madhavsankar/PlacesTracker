@@ -1112,6 +1112,105 @@ class TestPlacesTrackerSuite(unittest.TestCase):
         self.assertEqual(res["lawrencevilleStatus"], "bucket_list", "Want-to-go status from variant must transfer to canonical entry")
         self.assertEqual(res["newTownName"], "Testville Oaks, GA", "New extended US towns must format as 'Town, ST'")
 
+    def test_14_eval_us_electoral_votes_and_india_lok_sabha_stats(self):
+        """Eval: Verifies US 538 Electoral Votes and India 543 Lok Sabha seats totals and Statistics page percentages."""
+        us_path = os.path.join(ROOT_DIR, "data", "catalog", "us_states.json")
+        in_path = os.path.join(ROOT_DIR, "data", "catalog", "indian_states.json")
+        app_js_path = os.path.join(ROOT_DIR, "cloudflare", "src", "ui", "app.js")
+        with open(us_path, "r", encoding="utf-8") as f:
+            us_states = json.load(f)
+        with open(in_path, "r", encoding="utf-8") as f:
+            in_states = json.load(f)
+        with open(app_js_path, "r", encoding="utf-8") as f:
+            app_js = f.read()
+
+        self.assertEqual(len(us_states), 51)
+        self.assertEqual(sum(s.get("electoral_votes", 0) for s in us_states), 538)
+        self.assertTrue(all(s.get("electoral_votes", 0) >= 3 for s in us_states))
+
+        self.assertEqual(len(in_states), 36)
+        self.assertEqual(sum(s.get("lok_sabha_seats", 0) for s in in_states), 543)
+        self.assertTrue(all(s.get("lok_sabha_seats", 0) >= 1 for s in in_states))
+
+        cls_only = app_js.split("const app = new PlacesTrackerClient")[0]
+        harness = (
+            """
+            const elements = {};
+            const makeEl = (id) => ({
+              id, value: '', textContent: '', innerHTML: '', style: {}, className: '',
+              classList: { _set: new Set(), add(){}, remove(){}, toggle(){}, contains(){ return false; } },
+              addEventListener() {},
+              getBoundingClientRect() { return { width: 800, height: 460 }; }
+            });
+            globalThis.window = {
+              location: { hash: '', search: '', pathname: '/', reload() {} },
+              history: { pushState() {}, replaceState() {} },
+              addEventListener() {}
+            };
+            globalThis.document = {
+              getElementById(id) { if (!elements[id]) elements[id] = makeEl(id); return elements[id]; },
+              addEventListener() {}
+            };
+            globalThis.localStorage = { getItem() { return null; }, setItem() {}, removeItem() {} };
+            globalThis.sessionStorage = { getItem() { return null; }, setItem() {}, removeItem() {} };
+            try { Object.defineProperty(globalThis, 'navigator', { value: {}, configurable: true, writable: true }); } catch (_) {}
+            globalThis.requestAnimationFrame = () => {};
+            globalThis.setTimeout = () => 1;
+            globalThis.clearTimeout = () => {};
+            """
+            + self.js_bundle
+            + "\n"
+            + cls_only
+            + """
+            (() => {
+              const state = {
+                places: {
+                  'city:san_francisco': { status: 'visited' },
+                  'city:buford': { status: 'visited' },
+                  'city:mumbai': { status: 'visited' },
+                  'city:chennai': { status: 'visited' }
+                },
+                custom_catalog: [],
+                activity_log: []
+              };
+              const svc = new CatalogService({
+                loadUserState: async () => state,
+                saveUserState: async () => {}
+              });
+              const merged = svc.getMergedCatalog(state);
+              const stats = svc.computeStats(merged);
+
+              const client = Object.create(PlacesTrackerClient.prototype);
+              client.places = merged;
+              client.visitedColor = '#10b981';
+              client.activeStatsCircle = null;
+              client.renderStatisticsPage();
+
+              const out = JSON.stringify({
+                usEv: stats.summary.us_electoral_votes,
+                inLs: stats.summary.india_lok_sabha_seats,
+                donutsHtml: elements['stats-donuts-grid'].innerHTML
+              });
+              if (typeof console !== 'undefined' && console.log) console.log(out);
+              else if (typeof print !== 'undefined') print(out);
+            })();
+            """
+        )
+        res = run_js_eval(harness)
+        # CA (54) + GA (16) = 70 / 538 = 13.0%
+        self.assertEqual(res["usEv"]["visited"], 70)
+        self.assertEqual(res["usEv"]["total"], 538)
+        self.assertEqual(res["usEv"]["percent"], 13.0)
+        self.assertIn("13.0% Electoral", res["donutsHtml"])
+        self.assertIn("70/538 votes", res["donutsHtml"])
+
+        # MH (48) + TN (39) = 87 / 543 = 16.0%
+        self.assertEqual(res["inLs"]["visited"], 87)
+        self.assertEqual(res["inLs"]["total"], 543)
+        self.assertEqual(res["inLs"]["percent"], 16.0)
+        self.assertIn("16.0% Lok Sabha", res["donutsHtml"])
+        self.assertIn("87/543 seats", res["donutsHtml"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -3194,26 +3194,35 @@ class PlacesTrackerClient {
     if (circleKey === 'us_states') {
       return this.places
         .filter((p) => p.category === 'us_state')
-        .map((p) => ({
-          id: p.id,
-          name: p.name + (p.state_code ? ' (' + p.state_code + ')' : ''),
-          flag_emoji: '🇺🇸',
-          status: p.status || 'unvisited',
-          subText: p.description || 'US State',
-          isParent: true,
-        }));
+        .map((p) => {
+          const ev = Number(p.electoral_votes || 0);
+          return {
+            id: p.id,
+            name: p.name + (p.state_code ? ' (' + p.state_code + ')' : ''),
+            flag_emoji: '🇺🇸',
+            status: p.status || 'unvisited',
+            subText:
+              (ev ? '🗳️ ' + ev + ' Electoral Votes · ' : '') + (p.description || 'US State'),
+            isParent: true,
+          };
+        });
     }
     if (circleKey === 'indian_states') {
       return this.places
         .filter((p) => p.category === 'indian_state')
-        .map((p) => ({
-          id: p.id,
-          name: p.name,
-          flag_emoji: '🇮🇳',
-          status: p.status || 'unvisited',
-          subText: (p.state_code ? p.state_code + ' · ' : '') + (p.description || 'Indian State / UT'),
-          isParent: true,
-        }));
+        .map((p) => {
+          const ls = Number(p.lok_sabha_seats || 0);
+          return {
+            id: p.id,
+            name: p.name,
+            flag_emoji: '🇮🇳',
+            status: p.status || 'unvisited',
+            subText:
+              (ls ? '🏛️ ' + ls + ' Lok Sabha seat' + (ls === 1 ? '' : 's') + ' · ' : '') +
+              (p.description || 'Indian State / UT'),
+            isParent: true,
+          };
+        });
     }
     if (circleKey === 'national_parks') {
       return this.places
@@ -3331,10 +3340,27 @@ class PlacesTrackerClient {
     const totCountries = this.countByCat('country') || 195;
     const visContinents = new Set(visCountries.map((c) => c.continent).filter(Boolean)).size;
     const visCities = this.places.filter((p) => p.category === 'city' && p.status === 'visited');
-    const visUSStates = this.countByCat('us_state', 'visited');
-    const totUSStates = this.countByCat('us_state') || 51;
-    const visIndiaStates = this.countByCat('indian_state', 'visited');
-    const totIndiaStates = this.countByCat('indian_state') || 36;
+    const usStateItems = this.places.filter((p) => p.category === 'us_state');
+    const visUSStates = usStateItems.filter((p) => p.status === 'visited').length;
+    const totUSStates = usStateItems.length || 51;
+    const totUSElectoral =
+      usStateItems.reduce((sum, p) => sum + Number(p.electoral_votes || 0), 0) || 538;
+    const visUSElectoral = usStateItems
+      .filter((p) => p.status === 'visited')
+      .reduce((sum, p) => sum + Number(p.electoral_votes || 0), 0);
+    const usElectoralPct =
+      totUSElectoral > 0 ? ((visUSElectoral / totUSElectoral) * 100).toFixed(1) : '0.0';
+
+    const indiaStateItems = this.places.filter((p) => p.category === 'indian_state');
+    const visIndiaStates = indiaStateItems.filter((p) => p.status === 'visited').length;
+    const totIndiaStates = indiaStateItems.length || 36;
+    const totIndiaLokSabha =
+      indiaStateItems.reduce((sum, p) => sum + Number(p.lok_sabha_seats || 0), 0) || 543;
+    const visIndiaLokSabha = indiaStateItems
+      .filter((p) => p.status === 'visited')
+      .reduce((sum, p) => sum + Number(p.lok_sabha_seats || 0), 0);
+    const indiaLokSabhaPct =
+      totIndiaLokSabha > 0 ? ((visIndiaLokSabha / totIndiaLokSabha) * 100).toFixed(1) : '0.0';
     const visNP = this.countByCat('national_park', 'visited');
     const totNP = this.countByCat('national_park') || 1;
     const top25Airports = this.getTop25Airports();
@@ -3357,7 +3383,7 @@ class PlacesTrackerClient {
         ' Total Places Visited';
     }
 
-    const makeDonut = (key, label, vis, tot, colorHex) => {
+    const makeDonut = (key, label, vis, tot, colorHex, subBadgeHtml = '') => {
       const pct = tot > 0 ? Math.min(100, Math.round((vis / tot) * 100)) : 0;
       const r = 30;
       const circ = 2 * Math.PI * r;
@@ -3369,7 +3395,7 @@ class PlacesTrackerClient {
       return (
         '<button type="button" onclick="app.selectStatsCircle(\'' +
         key +
-        '\')" class="p-3 rounded-2xl border transition flex flex-col items-center text-center cursor-pointer ' +
+        '\')" class="p-3 rounded-2xl border transition flex flex-col items-center justify-between text-center cursor-pointer ' +
         borderCls +
         '">' +
         '<div class="text-[11px] font-semibold text-slate-200 truncate w-full mb-1.5">' +
@@ -3401,15 +3427,47 @@ class PlacesTrackerClient {
         '%</span>' +
         '</div>' +
         '</div>' +
+        (subBadgeHtml
+          ? '<div class="mt-2 pt-1.5 border-t border-white/10 w-full leading-tight">' +
+            subBadgeHtml +
+            '</div>'
+          : '') +
         '</button>'
       );
     };
 
+    const usElectoralBadge =
+      '<div class="text-[10px] font-bold text-sky-300">🗳️ ' +
+      usElectoralPct +
+      '% Electoral</div>' +
+      '<div class="text-[9px] text-slate-400">' +
+      visUSElectoral +
+      '/' +
+      totUSElectoral +
+      ' votes</div>';
+
+    const indiaLokSabhaBadge =
+      '<div class="text-[10px] font-bold text-purple-300">🏛️ ' +
+      indiaLokSabhaPct +
+      '% Lok Sabha</div>' +
+      '<div class="text-[9px] text-slate-400">' +
+      visIndiaLokSabha +
+      '/' +
+      totIndiaLokSabha +
+      ' seats</div>';
+
     donutsEl.innerHTML = [
       makeDonut('continents', 'Continents', visContinents, 7, '#f59e0b'),
       makeDonut('countries', 'Countries', visCountries.length, totCountries, this.visitedColor),
-      makeDonut('us_states', 'US States', visUSStates, totUSStates, '#38bdf8'),
-      makeDonut('indian_states', 'Indian States', visIndiaStates, totIndiaStates, '#a855f7'),
+      makeDonut('us_states', 'US States', visUSStates, totUSStates, '#38bdf8', usElectoralBadge),
+      makeDonut(
+        'indian_states',
+        'Indian States',
+        visIndiaStates,
+        totIndiaStates,
+        '#a855f7',
+        indiaLokSabhaBadge
+      ),
       makeDonut('national_parks', 'National Parks', visNP, totNP, '#10b981'),
       makeDonut('top25_airports', 'Top 25 Airports', visTop25Airports, 25, '#06b6d4'),
     ].join('');
@@ -3423,8 +3481,30 @@ class PlacesTrackerClient {
         const titles = {
           continents: '🌍 Continents (7)',
           countries: '🌍 Countries (195)',
-          us_states: '🇺🇸 US States (51)',
-          indian_states: '🇮🇳 Indian States & UTs (36)',
+          us_states:
+            '🇺🇸 US States (' +
+            visUSStates +
+            '/' +
+            totUSStates +
+            ' · ' +
+            usElectoralPct +
+            '% Electoral Votes: ' +
+            visUSElectoral +
+            '/' +
+            totUSElectoral +
+            ')',
+          indian_states:
+            '🇮🇳 Indian States & UTs (' +
+            visIndiaStates +
+            '/' +
+            totIndiaStates +
+            ' · ' +
+            indiaLokSabhaPct +
+            '% Lok Sabha: ' +
+            visIndiaLokSabha +
+            '/' +
+            totIndiaLokSabha +
+            ')',
           national_parks: '🌲 National Parks (' + totNP + ')',
           top25_airports: '✈️ World Top 25 Airports (by Passenger Traffic)',
         };

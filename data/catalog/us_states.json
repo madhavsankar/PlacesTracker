@@ -10,7 +10,8 @@
     "lat": 32.81,
     "lng": -86.79,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (AL) · Capital: Montgomery"
+    "description": "U.S. State (AL) · Capital: Montgomery",
+    "electoral_votes": 9
   },
   {
     "id": "us_state:AK",
@@ -23,7 +24,8 @@
     "lat": 61.37,
     "lng": -152.4,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (AK) · Capital: Juneau"
+    "description": "U.S. State (AK) · Capital: Juneau",
+    "electoral_votes": 3
   },
   {
     "id": "us_state:AZ",
@@ -36,7 +38,8 @@
     "lat": 33.73,
     "lng": -111.43,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (AZ) · Capital: Phoenix"
+    "description": "U.S. State (AZ) · Capital: Phoenix",
+    "electoral_votes": 11
   },
   {
     "id": "us_state:AR",
@@ -49,7 +52,8 @@
     "lat": 34.97,
     "lng": -92.37,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (AR) · Capital: Little Rock"
+    "description": "U.S. State (AR) · Capital: Little Rock",
+    "electoral_votes": 6
   },
   {
     "id": "us_state:CA",
@@ -62,7 +66,8 @@
     "lat": 36.12,
     "lng": -119.68,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (CA) · Capital: Sacramento"
+    "description": "U.S. State (CA) · Capital: Sacramento",
+    "electoral_votes": 54
   },
   {
     "id": "us_state:CO",
@@ -75,7 +80,8 @@
     "lat": 39.06,
     "lng": -105.31,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (CO) · Capital: Denver"
+    "description": "U.S. State (CO) · Capital: Denver",
+    "electoral_votes": 10
   },
   {
     "id": "us_state:CT",
@@ -88,7 +94,8 @@
     "lat": 41.6,
     "lng": -72.76,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (CT) · Capital: Hartford"
+    "description": "U.S. State (CT) · Capital: Hartford",
+    "electoral_votes": 7
   },
   {
     "id": "us_state:DE",
@@ -101,7 +108,8 @@
     "lat": 39.32,
     "lng": -75.51,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (DE) · Capital: Dover"
+    "description": "U.S. State (DE) · Capital: Dover",
+    "electoral_votes": 3
   },
   {
     "id": "us_state:FL",
@@ -114,7 +122,8 @@
     "lat": 27.77,
     "lng": -81.69,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (FL) · Capital: Tallahassee"
+    "description": "U.S. State (FL) · Capital: Tallahassee",
+    "electoral_votes": 30
   },
   {
     "id": "us_state:GA",
@@ -127,7 +136,8 @@
     "lat": 33.04,
     "lng": -83.64,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (GA) · Capital: Atlanta"
+    "description": "U.S. State (GA) · Capital: Atlanta",
+    "electoral_votes": 16
   },
   {
     "id": "us_state:HI",
@@ -140,7 +150,8 @@
     "lat": 21.09,
     "lng": -157.5,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (HI) · Capital: Honolulu"
+    "description": "U.S. State (HI) · Capital: Honolulu",
+    "electoral_votes": 4
   },
   {
     "id": "us_state:ID",
@@ -153,7 +164,8 @@
     "lat": 44.24,
     "lng": -114.48,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (ID) · Capital: Boise"
+    "description": "U.S. State (ID) · Capital: Boise",
+    "electoral_votes": 4
   },
   {
     "id": "us_state:IL",
@@ -166,7 +178,8 @@
     "lat": 40.35,
     "lng": -88.99,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (IL) · Capital: Springfield"
+    "description": "U.S. State (IL) · Capital: Springfield",
+    "electoral_votes": 19
   },
   {
     "id": "us_state:IN",
@@ -179,7 +192,8 @@
     "lat": 39.85,
     "lng": -86.26,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (IN) · Capital: Indianapolis"
+    "description": "U.S. State (IN) · Capital: Indianapolis",
+    "electoral_votes": 11
   },
   {
     "id": "us_state:IA",
@@ -192,7 +206,8 @@
     "lat": 42.01,
     "lng": -93.21,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (IA) · Capital: Des Moines"
+    "description": "U.S. State (IA) · Capital: Des Moines",
+    "electoral_votes": 6
   },
   {
     "id": "us_state:KS",
@@ -205,7 +220,8 @@
     "lat": 38.53,
     "lng": -96.73,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (KS) · Capital: Topeka"
+    "description": "U.S. State (KS) · Capital: Topeka",
+    "electoral_votes": 6
   },
   {
     "id": "us_state:KY",
@@ -218,7 +234,8 @@
     "lat": 37.67,
     "lng": -84.67,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (KY) · Capital: Frankfort"
+    "description": "U.S. State (KY) · Capital: Frankfort",
+    "electoral_votes": 8
   },
   {
     "id": "us_state:LA",
@@ -231,7 +248,8 @@
     "lat": 31.17,
     "lng": -91.87,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (LA) · Capital: Baton Rouge"
+    "description": "U.S. State (LA) · Capital: Baton Rouge",
+    "electoral_votes": 8
   },
   {
     "id": "us_state:ME",
@@ -244,7 +262,8 @@
     "lat": 44.69,
     "lng": -69.38,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (ME) · Capital: Augusta"
+    "description": "U.S. State (ME) · Capital: Augusta",
+    "electoral_votes": 4
   },
   {
     "id": "us_state:MD",
@@ -257,7 +276,8 @@
     "lat": 39.06,
     "lng": -76.8,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (MD) · Capital: Annapolis"
+    "description": "U.S. State (MD) · Capital: Annapolis",
+    "electoral_votes": 10
   },
   {
     "id": "us_state:MA",
@@ -270,7 +290,8 @@
     "lat": 42.23,
     "lng": -71.53,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (MA) · Capital: Boston"
+    "description": "U.S. State (MA) · Capital: Boston",
+    "electoral_votes": 11
   },
   {
     "id": "us_state:MI",
@@ -283,7 +304,8 @@
     "lat": 43.33,
     "lng": -84.54,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (MI) · Capital: Lansing"
+    "description": "U.S. State (MI) · Capital: Lansing",
+    "electoral_votes": 15
   },
   {
     "id": "us_state:MN",
@@ -296,7 +318,8 @@
     "lat": 45.69,
     "lng": -93.9,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (MN) · Capital: Saint Paul"
+    "description": "U.S. State (MN) · Capital: Saint Paul",
+    "electoral_votes": 10
   },
   {
     "id": "us_state:MS",
@@ -309,7 +332,8 @@
     "lat": 32.74,
     "lng": -89.68,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (MS) · Capital: Jackson"
+    "description": "U.S. State (MS) · Capital: Jackson",
+    "electoral_votes": 6
   },
   {
     "id": "us_state:MO",
@@ -322,7 +346,8 @@
     "lat": 38.46,
     "lng": -92.29,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (MO) · Capital: Jefferson City"
+    "description": "U.S. State (MO) · Capital: Jefferson City",
+    "electoral_votes": 10
   },
   {
     "id": "us_state:MT",
@@ -335,7 +360,8 @@
     "lat": 46.92,
     "lng": -110.45,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (MT) · Capital: Helena"
+    "description": "U.S. State (MT) · Capital: Helena",
+    "electoral_votes": 4
   },
   {
     "id": "us_state:NE",
@@ -348,7 +374,8 @@
     "lat": 41.13,
     "lng": -98.27,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (NE) · Capital: Lincoln"
+    "description": "U.S. State (NE) · Capital: Lincoln",
+    "electoral_votes": 5
   },
   {
     "id": "us_state:NV",
@@ -361,7 +388,8 @@
     "lat": 38.31,
     "lng": -117.06,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (NV) · Capital: Carson City"
+    "description": "U.S. State (NV) · Capital: Carson City",
+    "electoral_votes": 6
   },
   {
     "id": "us_state:NH",
@@ -374,7 +402,8 @@
     "lat": 43.45,
     "lng": -71.56,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (NH) · Capital: Concord"
+    "description": "U.S. State (NH) · Capital: Concord",
+    "electoral_votes": 4
   },
   {
     "id": "us_state:NJ",
@@ -387,7 +416,8 @@
     "lat": 40.3,
     "lng": -74.52,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (NJ) · Capital: Trenton"
+    "description": "U.S. State (NJ) · Capital: Trenton",
+    "electoral_votes": 14
   },
   {
     "id": "us_state:NM",
@@ -400,7 +430,8 @@
     "lat": 34.84,
     "lng": -106.25,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (NM) · Capital: Santa Fe"
+    "description": "U.S. State (NM) · Capital: Santa Fe",
+    "electoral_votes": 5
   },
   {
     "id": "us_state:NY",
@@ -413,7 +444,8 @@
     "lat": 42.17,
     "lng": -74.95,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (NY) · Capital: Albany"
+    "description": "U.S. State (NY) · Capital: Albany",
+    "electoral_votes": 28
   },
   {
     "id": "us_state:NC",
@@ -426,7 +458,8 @@
     "lat": 35.63,
     "lng": -79.81,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (NC) · Capital: Raleigh"
+    "description": "U.S. State (NC) · Capital: Raleigh",
+    "electoral_votes": 16
   },
   {
     "id": "us_state:ND",
@@ -439,7 +472,8 @@
     "lat": 47.53,
     "lng": -99.78,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (ND) · Capital: Bismarck"
+    "description": "U.S. State (ND) · Capital: Bismarck",
+    "electoral_votes": 3
   },
   {
     "id": "us_state:OH",
@@ -452,7 +486,8 @@
     "lat": 40.39,
     "lng": -82.76,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (OH) · Capital: Columbus"
+    "description": "U.S. State (OH) · Capital: Columbus",
+    "electoral_votes": 17
   },
   {
     "id": "us_state:OK",
@@ -465,7 +500,8 @@
     "lat": 35.57,
     "lng": -96.93,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (OK) · Capital: Oklahoma City"
+    "description": "U.S. State (OK) · Capital: Oklahoma City",
+    "electoral_votes": 7
   },
   {
     "id": "us_state:OR",
@@ -478,7 +514,8 @@
     "lat": 44.57,
     "lng": -122.07,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (OR) · Capital: Salem"
+    "description": "U.S. State (OR) · Capital: Salem",
+    "electoral_votes": 8
   },
   {
     "id": "us_state:PA",
@@ -491,7 +528,8 @@
     "lat": 40.59,
     "lng": -77.21,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (PA) · Capital: Harrisburg"
+    "description": "U.S. State (PA) · Capital: Harrisburg",
+    "electoral_votes": 19
   },
   {
     "id": "us_state:RI",
@@ -504,7 +542,8 @@
     "lat": 41.68,
     "lng": -71.51,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (RI) · Capital: Providence"
+    "description": "U.S. State (RI) · Capital: Providence",
+    "electoral_votes": 4
   },
   {
     "id": "us_state:SC",
@@ -517,7 +556,8 @@
     "lat": 33.86,
     "lng": -80.95,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (SC) · Capital: Columbia"
+    "description": "U.S. State (SC) · Capital: Columbia",
+    "electoral_votes": 9
   },
   {
     "id": "us_state:SD",
@@ -530,7 +570,8 @@
     "lat": 44.3,
     "lng": -99.44,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (SD) · Capital: Pierre"
+    "description": "U.S. State (SD) · Capital: Pierre",
+    "electoral_votes": 3
   },
   {
     "id": "us_state:TN",
@@ -543,7 +584,8 @@
     "lat": 35.75,
     "lng": -86.69,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (TN) · Capital: Nashville"
+    "description": "U.S. State (TN) · Capital: Nashville",
+    "electoral_votes": 11
   },
   {
     "id": "us_state:TX",
@@ -556,7 +598,8 @@
     "lat": 31.05,
     "lng": -97.56,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (TX) · Capital: Austin"
+    "description": "U.S. State (TX) · Capital: Austin",
+    "electoral_votes": 40
   },
   {
     "id": "us_state:UT",
@@ -569,7 +612,8 @@
     "lat": 40.15,
     "lng": -111.86,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (UT) · Capital: Salt Lake City"
+    "description": "U.S. State (UT) · Capital: Salt Lake City",
+    "electoral_votes": 6
   },
   {
     "id": "us_state:VT",
@@ -582,7 +626,8 @@
     "lat": 44.05,
     "lng": -72.71,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (VT) · Capital: Montpelier"
+    "description": "U.S. State (VT) · Capital: Montpelier",
+    "electoral_votes": 3
   },
   {
     "id": "us_state:VA",
@@ -595,7 +640,8 @@
     "lat": 37.77,
     "lng": -78.17,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (VA) · Capital: Richmond"
+    "description": "U.S. State (VA) · Capital: Richmond",
+    "electoral_votes": 13
   },
   {
     "id": "us_state:WA",
@@ -608,7 +654,8 @@
     "lat": 47.4,
     "lng": -121.49,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (WA) · Capital: Olympia"
+    "description": "U.S. State (WA) · Capital: Olympia",
+    "electoral_votes": 12
   },
   {
     "id": "us_state:WV",
@@ -621,7 +668,8 @@
     "lat": 38.49,
     "lng": -80.95,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (WV) · Capital: Charleston"
+    "description": "U.S. State (WV) · Capital: Charleston",
+    "electoral_votes": 4
   },
   {
     "id": "us_state:WI",
@@ -634,7 +682,8 @@
     "lat": 44.27,
     "lng": -89.62,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (WI) · Capital: Madison"
+    "description": "U.S. State (WI) · Capital: Madison",
+    "electoral_votes": 10
   },
   {
     "id": "us_state:WY",
@@ -647,7 +696,8 @@
     "lat": 42.76,
     "lng": -107.3,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (WY) · Capital: Cheyenne"
+    "description": "U.S. State (WY) · Capital: Cheyenne",
+    "electoral_votes": 3
   },
   {
     "id": "us_state:DC",
@@ -660,6 +710,7 @@
     "lat": 38.9,
     "lng": -77.04,
     "flag_emoji": "🇺🇸",
-    "description": "U.S. State (DC) · Capital: Washington, D.C."
+    "description": "U.S. State (DC) · Capital: Washington, D.C.",
+    "electoral_votes": 3
   }
 ]

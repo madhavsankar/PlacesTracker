@@ -953,6 +953,28 @@ export class CatalogService {
       percent: usNp.length ? Math.round((usNpVis / usNp.length) * 1000) / 10 : 0,
     };
 
+    const usStates = catalog.filter((p) => p.category === "us_state");
+    const totUsEv = usStates.reduce((acc, s) => acc + Number(s.electoral_votes || 0), 0) || 538;
+    const visUsEv = usStates
+      .filter((s) => s.status === "visited")
+      .reduce((acc, s) => acc + Number(s.electoral_votes || 0), 0);
+    summary.us_electoral_votes = {
+      total: totUsEv,
+      visited: visUsEv,
+      percent: totUsEv ? Math.round((visUsEv / totUsEv) * 1000) / 10 : 0,
+    };
+
+    const inStates = catalog.filter((p) => p.category === "indian_state");
+    const totInLs = inStates.reduce((acc, s) => acc + Number(s.lok_sabha_seats || 0), 0) || 543;
+    const visInLs = inStates
+      .filter((s) => s.status === "visited")
+      .reduce((acc, s) => acc + Number(s.lok_sabha_seats || 0), 0);
+    summary.india_lok_sabha_seats = {
+      total: totInLs,
+      visited: visInLs,
+      percent: totInLs ? Math.round((visInLs / totInLs) * 1000) / 10 : 0,
+    };
+
     const continents = CONTINENT_NAMES.map((cName) => {
       const cItems = catalog.filter((p) => p.category === "country" && p.continent === cName);
       const vis = cItems.filter((p) => p.status === "visited").length;

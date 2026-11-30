@@ -10,7 +10,8 @@
     "lat": 15.91,
     "lng": 79.74,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (AP) · Capital: Amaravati"
+    "description": "Indian State (AP) · Capital: Amaravati",
+    "lok_sabha_seats": 25
   },
   {
     "id": "in_state:AR",
@@ -23,7 +24,8 @@
     "lat": 28.22,
     "lng": 94.73,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (AR) · Capital: Itanagar"
+    "description": "Indian State (AR) · Capital: Itanagar",
+    "lok_sabha_seats": 2
   },
   {
     "id": "in_state:AS",
@@ -36,7 +38,8 @@
     "lat": 26.2,
     "lng": 92.94,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (AS) · Capital: Dispur"
+    "description": "Indian State (AS) · Capital: Dispur",
+    "lok_sabha_seats": 14
   },
   {
     "id": "in_state:BR",
@@ -49,7 +52,8 @@
     "lat": 25.1,
     "lng": 85.31,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (BR) · Capital: Patna"
+    "description": "Indian State (BR) · Capital: Patna",
+    "lok_sabha_seats": 40
   },
   {
     "id": "in_state:CT",
@@ -62,7 +66,8 @@
     "lat": 21.28,
     "lng": 81.87,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (CT) · Capital: Raipur"
+    "description": "Indian State (CT) · Capital: Raipur",
+    "lok_sabha_seats": 11
   },
   {
     "id": "in_state:GA",
@@ -75,7 +80,8 @@
     "lat": 15.3,
     "lng": 74.12,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (GA) · Capital: Panaji"
+    "description": "Indian State (GA) · Capital: Panaji",
+    "lok_sabha_seats": 2
   },
   {
     "id": "in_state:GJ",
@@ -88,7 +94,8 @@
     "lat": 22.26,
     "lng": 71.19,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (GJ) · Capital: Gandhinagar"
+    "description": "Indian State (GJ) · Capital: Gandhinagar",
+    "lok_sabha_seats": 26
   },
   {
     "id": "in_state:HR",
@@ -101,7 +108,8 @@
     "lat": 29.06,
     "lng": 76.09,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (HR) · Capital: Chandigarh"
+    "description": "Indian State (HR) · Capital: Chandigarh",
+    "lok_sabha_seats": 10
   },
   {
     "id": "in_state:HP",
@@ -114,7 +122,8 @@
     "lat": 31.1,
     "lng": 77.17,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (HP) · Capital: Shimla"
+    "description": "Indian State (HP) · Capital: Shimla",
+    "lok_sabha_seats": 4
   },
   {
     "id": "in_state:JH",
@@ -127,7 +136,8 @@
     "lat": 23.61,
     "lng": 85.28,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (JH) · Capital: Ranchi"
+    "description": "Indian State (JH) · Capital: Ranchi",
+    "lok_sabha_seats": 14
   },
   {
     "id": "in_state:KA",
@@ -140,7 +150,8 @@
     "lat": 15.32,
     "lng": 75.71,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (KA) · Capital: Bengaluru"
+    "description": "Indian State (KA) · Capital: Bengaluru",
+    "lok_sabha_seats": 28
   },
   {
     "id": "in_state:KL",
@@ -153,7 +164,8 @@
     "lat": 10.85,
     "lng": 76.27,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (KL) · Capital: Thiruvananthapuram"
+    "description": "Indian State (KL) · Capital: Thiruvananthapuram",
+    "lok_sabha_seats": 20
   },
   {
     "id": "in_state:MP",
@@ -166,7 +178,8 @@
     "lat": 22.97,
     "lng": 78.66,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (MP) · Capital: Bhopal"
+    "description": "Indian State (MP) · Capital: Bhopal",
+    "lok_sabha_seats": 29
   },
   {
     "id": "in_state:MH",
@@ -179,7 +192,8 @@
     "lat": 19.75,
     "lng": 75.71,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (MH) · Capital: Mumbai"
+    "description": "Indian State (MH) · Capital: Mumbai",
+    "lok_sabha_seats": 48
   },
   {
     "id": "in_state:MN",
@@ -192,7 +206,8 @@
     "lat": 24.66,
     "lng": 93.91,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (MN) · Capital: Imphal"
+    "description": "Indian State (MN) · Capital: Imphal",
+    "lok_sabha_seats": 2
   },
   {
     "id": "in_state:ML",
@@ -205,7 +220,8 @@
     "lat": 25.47,
     "lng": 91.37,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (ML) · Capital: Shillong"
+    "description": "Indian State (ML) · Capital: Shillong",
+    "lok_sabha_seats": 2
   },
   {
     "id": "in_state:MZ",
@@ -218,7 +234,8 @@
     "lat": 23.16,
     "lng": 92.94,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (MZ) · Capital: Aizawl"
+    "description": "Indian State (MZ) · Capital: Aizawl",
+    "lok_sabha_seats": 1
   },
   {
     "id": "in_state:NL",
@@ -231,7 +248,8 @@
     "lat": 26.16,
     "lng": 94.56,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (NL) · Capital: Kohima"
+    "description": "Indian State (NL) · Capital: Kohima",
+    "lok_sabha_seats": 1
   },
   {
     "id": "in_state:OR",
@@ -244,7 +262,8 @@
     "lat": 20.95,
     "lng": 85.1,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (OR) · Capital: Bhubaneswar"
+    "description": "Indian State (OR) · Capital: Bhubaneswar",
+    "lok_sabha_seats": 21
   },
   {
     "id": "in_state:PB",
@@ -257,7 +276,8 @@
     "lat": 31.15,
     "lng": 75.34,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (PB) · Capital: Chandigarh"
+    "description": "Indian State (PB) · Capital: Chandigarh",
+    "lok_sabha_seats": 13
   },
   {
     "id": "in_state:RJ",
@@ -270,7 +290,8 @@
     "lat": 27.02,
     "lng": 74.22,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (RJ) · Capital: Jaipur"
+    "description": "Indian State (RJ) · Capital: Jaipur",
+    "lok_sabha_seats": 25
   },
   {
     "id": "in_state:SK",
@@ -283,7 +304,8 @@
     "lat": 27.53,
     "lng": 88.51,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (SK) · Capital: Gangtok"
+    "description": "Indian State (SK) · Capital: Gangtok",
+    "lok_sabha_seats": 1
   },
   {
     "id": "in_state:TN",
@@ -296,7 +318,8 @@
     "lat": 11.13,
     "lng": 78.66,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (TN) · Capital: Chennai"
+    "description": "Indian State (TN) · Capital: Chennai",
+    "lok_sabha_seats": 39
   },
   {
     "id": "in_state:TG",
@@ -309,7 +332,8 @@
     "lat": 18.11,
     "lng": 79.02,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (TG) · Capital: Hyderabad"
+    "description": "Indian State (TG) · Capital: Hyderabad",
+    "lok_sabha_seats": 17
   },
   {
     "id": "in_state:TR",
@@ -322,7 +346,8 @@
     "lat": 23.94,
     "lng": 91.99,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (TR) · Capital: Agartala"
+    "description": "Indian State (TR) · Capital: Agartala",
+    "lok_sabha_seats": 2
   },
   {
     "id": "in_state:UP",
@@ -335,7 +360,8 @@
     "lat": 26.85,
     "lng": 80.95,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (UP) · Capital: Lucknow"
+    "description": "Indian State (UP) · Capital: Lucknow",
+    "lok_sabha_seats": 80
   },
   {
     "id": "in_state:UT",
@@ -348,7 +374,8 @@
     "lat": 30.07,
     "lng": 79.02,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (UT) · Capital: Dehradun"
+    "description": "Indian State (UT) · Capital: Dehradun",
+    "lok_sabha_seats": 5
   },
   {
     "id": "in_state:WB",
@@ -361,7 +388,8 @@
     "lat": 22.99,
     "lng": 87.86,
     "flag_emoji": "🇮🇳",
-    "description": "Indian State (WB) · Capital: Kolkata"
+    "description": "Indian State (WB) · Capital: Kolkata",
+    "lok_sabha_seats": 42
   },
   {
     "id": "in_state:AN",
@@ -374,7 +402,8 @@
     "lat": 11.74,
     "lng": 92.66,
     "flag_emoji": "🇮🇳",
-    "description": "Indian Union Territory (AN) · Capital: Port Blair"
+    "description": "Indian Union Territory (AN) · Capital: Port Blair",
+    "lok_sabha_seats": 1
   },
   {
     "id": "in_state:CH",
@@ -387,7 +416,8 @@
     "lat": 30.73,
     "lng": 76.78,
     "flag_emoji": "🇮🇳",
-    "description": "Indian Union Territory (CH) · Capital: Chandigarh"
+    "description": "Indian Union Territory (CH) · Capital: Chandigarh",
+    "lok_sabha_seats": 1
   },
   {
     "id": "in_state:DN",
@@ -400,7 +430,8 @@
     "lat": 20.43,
     "lng": 72.83,
     "flag_emoji": "🇮🇳",
-    "description": "Indian Union Territory (DN) · Capital: Daman"
+    "description": "Indian Union Territory (DN) · Capital: Daman",
+    "lok_sabha_seats": 2
   },
   {
     "id": "in_state:DL",
@@ -413,7 +444,8 @@
     "lat": 28.61,
     "lng": 77.21,
     "flag_emoji": "🇮🇳",
-    "description": "Indian Union Territory (DL) · Capital: New Delhi"
+    "description": "Indian Union Territory (DL) · Capital: New Delhi",
+    "lok_sabha_seats": 7
   },
   {
     "id": "in_state:JK",
@@ -426,7 +458,8 @@
     "lat": 33.78,
     "lng": 76.58,
     "flag_emoji": "🇮🇳",
-    "description": "Indian Union Territory (JK) · Capital: Srinagar / Jammu"
+    "description": "Indian Union Territory (JK) · Capital: Srinagar / Jammu",
+    "lok_sabha_seats": 5
   },
   {
     "id": "in_state:LA",
@@ -439,7 +472,8 @@
     "lat": 34.15,
     "lng": 77.58,
     "flag_emoji": "🇮🇳",
-    "description": "Indian Union Territory (LA) · Capital: Leh"
+    "description": "Indian Union Territory (LA) · Capital: Leh",
+    "lok_sabha_seats": 1
   },
   {
     "id": "in_state:LD",
@@ -452,7 +486,8 @@
     "lat": 10.57,
     "lng": 72.64,
     "flag_emoji": "🇮🇳",
-    "description": "Indian Union Territory (LD) · Capital: Kavaratti"
+    "description": "Indian Union Territory (LD) · Capital: Kavaratti",
+    "lok_sabha_seats": 1
   },
   {
     "id": "in_state:PY",
@@ -465,6 +500,7 @@
     "lat": 11.94,
     "lng": 79.81,
     "flag_emoji": "🇮🇳",
-    "description": "Indian Union Territory (PY) · Capital: Puducherry"
+    "description": "Indian Union Territory (PY) · Capital: Puducherry",
+    "lok_sabha_seats": 1
   }
 ]
