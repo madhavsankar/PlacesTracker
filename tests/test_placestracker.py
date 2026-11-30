@@ -1185,11 +1185,47 @@ class TestPlacesTrackerSuite(unittest.TestCase):
               client.visitedColor = '#10b981';
               client.activeStatsCircle = null;
               client.renderStatisticsPage();
+              const belowMajorityHtml = elements['stats-donuts-grid'].innerHTML;
+
+              // Now mark enough US & Indian states to cross >50% (270+ EV and 272+ Lok Sabha seats)
+              const majorityState = {
+                places: {
+                  'city:san_francisco': { status: 'visited' }, // CA 54
+                  'city:austin': { status: 'visited' },        // TX 40
+                  'city:miami': { status: 'visited' },         // FL 30
+                  'city:new_york': { status: 'visited' },      // NY 28
+                  'city:philadelphia': { status: 'visited' },  // PA 19
+                  'city:chicago': { status: 'visited' },       // IL 19
+                  'city:columbus': { status: 'visited' },      // OH 17
+                  'city:buford': { status: 'visited' },        // GA 16
+                  'city:charlotte': { status: 'visited' },     // NC 16
+                  'city:detroit': { status: 'visited' },       // MI 15
+                  'city:boston': { status: 'visited' },        // MA 11
+                  'city:phoenix': { status: 'visited' },       // AZ 11
+                  'city:seattle': { status: 'visited' },       // WA 12 -> total > 270/538 (>50%)
+                  'city:lucknow': { status: 'visited' },       // UP 80
+                  'city:mumbai': { status: 'visited' },        // MH 48
+                  'city:kolkata': { status: 'visited' },       // WB 42
+                  'city:patna': { status: 'visited' },         // BR 40
+                  'city:chennai': { status: 'visited' },       // TN 39
+                  'city:bhopal': { status: 'visited' }         // MP 29 -> total 278/543 (>50%)
+                },
+                custom_catalog: [],
+                activity_log: []
+              };
+              const mergedMaj = svc.getMergedCatalog(majorityState);
+              const statsMaj = svc.computeStats(mergedMaj);
+              client.places = mergedMaj;
+              client.renderStatisticsPage();
+              const aboveMajorityHtml = elements['stats-donuts-grid'].innerHTML;
 
               const out = JSON.stringify({
                 usEv: stats.summary.us_electoral_votes,
                 inLs: stats.summary.india_lok_sabha_seats,
-                donutsHtml: elements['stats-donuts-grid'].innerHTML
+                donutsHtml: belowMajorityHtml,
+                usEvMaj: statsMaj.summary.us_electoral_votes,
+                inLsMaj: statsMaj.summary.india_lok_sabha_seats,
+                aboveMajorityHtml
               });
               if (typeof console !== 'undefined' && console.log) console.log(out);
               else if (typeof print !== 'undefined') print(out);
@@ -1197,19 +1233,27 @@ class TestPlacesTrackerSuite(unittest.TestCase):
             """
         )
         res = run_js_eval(harness)
-        # CA (54) + GA (16) = 70 / 538 = 13.0%
+        # CA (54) + GA (16) = 70 / 538 = 13.0% (not majority)
         self.assertEqual(res["usEv"]["visited"], 70)
         self.assertEqual(res["usEv"]["total"], 538)
         self.assertEqual(res["usEv"]["percent"], 13.0)
+        self.assertFalse(res["usEv"]["majority_completed"])
         self.assertIn("13.0% Electoral", res["donutsHtml"])
         self.assertIn("70/538 votes", res["donutsHtml"])
+        self.assertNotIn("Majority Completed", res["donutsHtml"])
 
-        # MH (48) + TN (39) = 87 / 543 = 16.0%
+        # MH (48) + TN (39) = 87 / 543 = 16.0% (not majority)
         self.assertEqual(res["inLs"]["visited"], 87)
         self.assertEqual(res["inLs"]["total"], 543)
         self.assertEqual(res["inLs"]["percent"], 16.0)
+        self.assertFalse(res["inLs"]["majority_completed"])
         self.assertIn("16.0% Lok Sabha", res["donutsHtml"])
         self.assertIn("87/543 seats", res["donutsHtml"])
+
+        # Above 50% (>269 EV and >271 Lok Sabha seats) must show Majority Completed badge!
+        self.assertTrue(res["usEvMaj"]["majority_completed"])
+        self.assertTrue(res["inLsMaj"]["majority_completed"])
+        self.assertEqual(res["aboveMajorityHtml"].count("Majority Completed"), 2)
 
 
 if __name__ == "__main__":

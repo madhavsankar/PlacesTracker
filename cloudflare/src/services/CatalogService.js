@@ -958,10 +958,13 @@ export class CatalogService {
     const visUsEv = usStates
       .filter((s) => s.status === "visited")
       .reduce((acc, s) => acc + Number(s.electoral_votes || 0), 0);
+    const usEvMajority = Math.floor(totUsEv / 2) + 1;
     summary.us_electoral_votes = {
       total: totUsEv,
       visited: visUsEv,
       percent: totUsEv ? Math.round((visUsEv / totUsEv) * 1000) / 10 : 0,
+      majority_threshold: usEvMajority,
+      majority_completed: visUsEv >= usEvMajority,
     };
 
     const inStates = catalog.filter((p) => p.category === "indian_state");
@@ -969,10 +972,13 @@ export class CatalogService {
     const visInLs = inStates
       .filter((s) => s.status === "visited")
       .reduce((acc, s) => acc + Number(s.lok_sabha_seats || 0), 0);
+    const inLsMajority = Math.floor(totInLs / 2) + 1;
     summary.india_lok_sabha_seats = {
       total: totInLs,
       visited: visInLs,
       percent: totInLs ? Math.round((visInLs / totInLs) * 1000) / 10 : 0,
+      majority_threshold: inLsMajority,
+      majority_completed: visInLs >= inLsMajority,
     };
 
     const continents = CONTINENT_NAMES.map((cName) => {

@@ -3436,25 +3436,38 @@ class PlacesTrackerClient {
       );
     };
 
+    const usMajorityDone = totUSElectoral > 0 && visUSElectoral > totUSElectoral / 2;
+    const indiaMajorityDone = totIndiaLokSabha > 0 && visIndiaLokSabha > totIndiaLokSabha / 2;
+
     const usElectoralBadge =
-      '<div class="text-[10px] font-bold text-sky-300">🗳️ ' +
+      '<div class="text-[10px] font-bold ' +
+      (usMajorityDone ? 'text-emerald-300' : 'text-sky-300') +
+      '">🗳️ ' +
       usElectoralPct +
       '% Electoral</div>' +
       '<div class="text-[9px] text-slate-400">' +
       visUSElectoral +
       '/' +
       totUSElectoral +
-      ' votes</div>';
+      ' votes</div>' +
+      (usMajorityDone
+        ? '<div class="mt-1 inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[9px] font-bold text-emerald-300">🏆 Majority Completed ✓</div>'
+        : '');
 
     const indiaLokSabhaBadge =
-      '<div class="text-[10px] font-bold text-purple-300">🏛️ ' +
+      '<div class="text-[10px] font-bold ' +
+      (indiaMajorityDone ? 'text-emerald-300' : 'text-purple-300') +
+      '">🏛️ ' +
       indiaLokSabhaPct +
       '% Lok Sabha</div>' +
       '<div class="text-[9px] text-slate-400">' +
       visIndiaLokSabha +
       '/' +
       totIndiaLokSabha +
-      ' seats</div>';
+      ' seats</div>' +
+      (indiaMajorityDone
+        ? '<div class="mt-1 inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[9px] font-bold text-emerald-300">🏆 Majority Completed ✓</div>'
+        : '');
 
     donutsEl.innerHTML = [
       makeDonut('continents', 'Continents', visContinents, 7, '#f59e0b'),
@@ -3492,6 +3505,7 @@ class PlacesTrackerClient {
             visUSElectoral +
             '/' +
             totUSElectoral +
+            (usMajorityDone ? ' · 🏆 Majority Completed' : '') +
             ')',
           indian_states:
             '🇮🇳 Indian States & UTs (' +
@@ -3504,6 +3518,7 @@ class PlacesTrackerClient {
             visIndiaLokSabha +
             '/' +
             totIndiaLokSabha +
+            (indiaMajorityDone ? ' · 🏆 Majority Completed' : '') +
             ')',
           national_parks: '🌲 National Parks (' + totNP + ')',
           top25_airports: '✈️ World Top 25 Airports (by Passenger Traffic)',
